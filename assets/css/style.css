@@ -1141,3 +1141,22 @@ body.lang-bn .btn,body.lang-bn .filter-btn,body.lang-bn .faq-q{line-height:1.5}
   .js .reveal.in.tech:hover,.fp-card:hover .fp-media img,.brand:hover .brand-mark{
     transform:none!important}
 }
+
+/* Live Demos section */
+.demos-section{background:linear-gradient(180deg,#F4F7FC,#fff)}
+.demo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.demo-card{background:var(--white);border:1px solid var(--line,#E2E8F0);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.demo-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(7,20,38,.12)}
+.demo-visual{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:#fff;text-align:center;padding:1rem;position:relative}
+.demo-visual--db{background:linear-gradient(120deg,#0B1E3A 15%,#123A6E 55%,#F57224 135%)}
+.demo-visual--shop{background:linear-gradient(120deg,#0A0F2B 15%,#121A45 55%,#0EA5E9 135%)}
+.demo-visual .dv-title{font-size:1.55rem;font-weight:800;line-height:1.2}
+.demo-visual .dv-sub{opacity:.9;font-size:.92rem}
+.demo-badge{position:absolute;top:14px;left:14px;background:#E62E04;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.08em;border-radius:6px;padding:.22rem .6rem}
+.demo-body{padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.demo-body h3{margin:0;font-size:1.25rem}
+.demo-body p{margin:0;color:var(--text-muted);line-height:1.65}
+.demo-copy{display:flex;align-items:center;gap:.55rem;font-size:.85rem;color:var(--text-muted);border-top:1px dashed var(--line,#E2E8F0);padding-top:.8rem}
+.demo-copy img{height:26px;width:auto}
+.demo-actions{margin-top:auto;display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:760px){.demo-grid{grid-template-columns:1fr}}
