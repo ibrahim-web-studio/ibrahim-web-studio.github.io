@@ -1,0 +1,5 @@
+# IBRAHIM WEB STUDIO — robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://ibrahim-web-studio.github.io/sitemap.xml
