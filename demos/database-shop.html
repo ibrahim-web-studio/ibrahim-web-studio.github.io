@@ -1,0 +1,252 @@
+<!doctype html>
+<!--
+  ============================================================
+  © 2026 IBRAHIM WEB STUDIO — All Rights Reserved.
+  This website, its design, layout, logo and content are the
+  exclusive property of IBRAHIM WEB STUDIO.
+  Unauthorized copying, modification, redistribution or reuse
+  of this source code or design is strictly prohibited.
+  Official website: https://ibrahim-web-studio.github.io/
+  ============================================================
+-->
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="IBRAHIM WEB STUDIO">
+<meta name="copyright" content="© 2026 IBRAHIM WEB STUDIO — All rights reserved. Unauthorized copying, modification or reuse of this website, its design or source code is strictly prohibited.">
+<meta name="description" content="Database Shop live demo — Daraz-style e-commerce website with database and admin panel, by IBRAHIM WEB STUDIO. © IBRAHIM WEB STUDIO, সর্বস্বত্ব সংরক্ষিত।">
+<title>Database Shop — Live Demo | IBRAHIM WEB STUDIO</title>
+<link rel="icon" href="../assets/logo/favicon-32.png">
+<style>
+*{box-sizing:border-box}
+:root{--orange:#f57224;--orange-d:#d95d12;--navy:#0b1e3a;--ink:#212121;--mut:#757575;--bg:#f4f4f6;--card:#fff;--line:#e8e8ec;--red:#e62e04;--green:#0a8a4d}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+.announce{background:var(--navy);color:#fff;text-align:center;font-size:.85rem;padding:.45rem 10px}
+.announce b{color:#ffb27a}
+header{background:var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hbar{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}.hbar>*{min-width:0}.logo,.cartbtn{flex:none}
+.logo{color:#fff;font-weight:800;font-size:1.25rem;line-height:1.1;white-space:nowrap}
+.logo small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.14em;opacity:.92}
+.search{flex:1;display:flex;background:#fff;border-radius:999px;overflow:hidden;min-width:0}
+.search input{flex:1;border:0;outline:0;padding:.68rem 1rem;font:inherit;font-size:.95rem;min-width:0}
+.search button{border:0;background:var(--navy);color:#fff;padding:0 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+.cartbtn{position:relative;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:.55rem .8rem;font-size:1.25rem;cursor:pointer;line-height:1}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.demo-strip{background:#fff3e8;border-bottom:1px solid #ffd9bd;color:#8a4a12;text-align:center;font-size:.88rem;padding:.5rem 12px}
+.demo-badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.08em;border-radius:6px;padding:.12rem .5rem;margin-right:.45rem;vertical-align:middle}
+.hero{margin:16px 0;border-radius:18px;background:linear-gradient(120deg,var(--navy) 20%,#123a6e 55%,var(--orange) 130%);color:#fff;padding:34px 26px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15}
+.hero h1 span{color:#ffb27a}
+.hero p{margin:0 0 18px;opacity:.92;max-width:34rem}
+.hero .cta{display:inline-block;background:var(--orange);color:#fff;font-weight:800;border-radius:999px;padding:.7rem 1.5rem}
+.hero .cta:hover{background:var(--orange-d)}
+section{margin:26px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:1.35rem}
+.sec-head .sub{color:var(--mut);font-size:.9rem}
+.cats{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;font:inherit;transition:.15s}
+.cat:hover{border-color:var(--orange);transform:translateY(-2px)}
+.cat.active{border-color:var(--orange);background:#fff3e8;box-shadow:0 0 0 1px var(--orange) inset}
+.cat .ic{font-size:1.7rem;display:block;margin-bottom:6px}
+.cat .nm{font-size:.8rem;font-weight:600;line-height:1.25;display:block}
+.flash-head{background:linear-gradient(90deg,#fff,#fff3e8);border:1px solid #ffd9bd;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.flash-head h2{margin:0;color:var(--red);font-size:1.4rem}
+.flash-head .ends{color:var(--mut);font-size:.9rem}
+.timer{display:flex;gap:6px;margin-left:auto}
+.timer span{background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:.3rem .55rem;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.pcard:hover{box-shadow:0 10px 26px rgba(0,0,0,.1);transform:translateY(-3px)}
+.pimg{height:150px;display:flex;align-items:center;justify-content:center;font-size:4.2rem;position:relative}
+.off{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;border-radius:6px;padding:.15rem .45rem}
+.pbody{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pname{font-weight:600;font-size:.95rem;line-height:1.35;min-height:2.55em}
+.price{color:var(--orange);font-weight:800;font-size:1.12rem}
+.old{color:var(--mut);text-decoration:line-through;font-size:.85rem;margin-left:6px;font-weight:500}
+.add{margin-top:auto;border:0;background:var(--orange);color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:.6rem;cursor:pointer}
+.add:hover{background:var(--orange-d)}
+.add.added{background:var(--green)}
+.empty{display:none;text-align:center;color:var(--mut);padding:34px 10px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.7}
+.note b{color:var(--orange-d)}
+footer{background:var(--navy);color:#c9d6ea;margin-top:36px;padding:34px 0 26px;text-align:center}
+footer .flogo{height:54px;width:auto}
+footer .fname{color:#fff;font-weight:800;letter-spacing:.06em;margin:8px 0 2px}
+footer p{margin:.35rem auto;max-width:40rem;font-size:.92rem;line-height:1.65}
+footer a{color:#ffb27a;font-weight:700}
+.back{display:inline-block;margin:14px 0 0;color:var(--orange-d);font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--navy);color:#fff;border-radius:999px;padding:.7rem 1.3rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.cats{grid-template-columns:repeat(3,1fr)}.hbar{gap:8px}.logo{font-size:.92rem}.logo small{font-size:.6rem}.search input{padding:.6rem .7rem;font-size:.88rem}.search button{padding:0 .65rem;font-size:.9rem}.cartbtn{padding:.5rem .6rem;font-size:1.1rem}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pimg{height:118px;font-size:3.2rem}.hero{padding:26px 18px}}
+.watermark{position:fixed;inset:-25%;z-index:40;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;transform:rotate(-24deg)}
+.watermark span{font-size:26px;font-weight:800;letter-spacing:3px;color:rgba(11,42,91,.15);padding:44px 34px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span><span>IBRAHIM WEB STUDIO</span></div>
+<div class="announce">🚚 সারা বাংলাদেশে <b>ক্যাশ অন ডেলিভারি</b> — পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন</div>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#">DARK IBRAHIM<small>অনলাইন শপ</small></a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="পণ্য খুঁজুন… যেমন: স্মার্ট ওয়াচ" aria-label="পণ্য খুঁজুন">
+      <button type="submit">খুঁজুন</button>
+    </form>
+    <button type="button" class="cartbtn" id="cartBtn" aria-label="কার্ট">🛒<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+<div class="demo-strip"><span class="demo-badge">DEMO</span>এটি IBRAHIM WEB STUDIO-র একটি লাইভ ডেমো — এখানে অর্ডার করা যাবে না, শুধু ডিজাইন ও ফিচার দেখুন।</div>
+
+<main class="wrap">
+  <a class="back" href="../index.html">← IBRAHIM WEB STUDIO-তে ফিরে যান</a>
+
+  <div class="hero">
+    <h1>বড় সেল চলছে! <span>সর্বোচ্চ ৫০% ছাড়</span></h1>
+    <p>গ্যাজেট, ফ্যাশন, হোম লাইফস্টাইলসহ সব ক্যাটাগরিতে ধামাকা অফার। ডাটাবেস ও অ্যাডমিন প্যানেলসহ সম্পূর্ণ ই-কমার্স ওয়েবসাইটের ডেমো।</p>
+    <a class="cta" href="#flash">অফার দেখুন</a>
+  </div>
+
+  <section aria-label="ক্যাটাগরি">
+    <div class="sec-head"><h2>ক্যাটাগরি</h2><span class="sub">ক্যাটাগরিতে ক্লিক করলে পণ্য ফিল্টার হবে</span></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section id="flash" aria-label="Flash Sale">
+    <div class="flash-head">
+      <h2>⚡ Flash Sale</h2><span class="ends">সীমিত সময়ের অফার</span>
+      <div class="timer" aria-hidden="true"><span id="tH">05</span><span id="tM">59</span><span id="tS">59</span></div>
+    </div>
+    <div class="grid" id="flashGrid"></div>
+  </section>
+
+  <section aria-label="Just For You">
+    <div class="sec-head"><h2>Just For You</h2><span class="sub" id="countLabel"></span></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">এই ক্যাটাগরিতে কোনো পণ্য পাওয়া যায় নি।</div>
+  </section>
+
+  <section class="note" aria-label="ডেমো সম্পর্কে">
+    <b>এই ডেমো সম্পর্কে:</b> এটি IBRAHIM WEB STUDIO-র Database Shop-এর ডেমো সংস্করণ। আসল সংস্করণে ডাটাবেস, অ্যাডমিন প্যানেল, অর্ডার ম্যানেজমেন্ট, Flash Sale ও কাস্টমার ট্র্যাকিংসহ সব ফিচার থাকে। ডেমোতে কার্ট ও ফিল্টার কাজ করবে, কিন্তু অর্ডার সম্পন্ন করা যাবে না। আপনার ব্যবসার জন্য এমন ওয়েবসাইট চাইলে <a href="https://ibrahim-web-studio.github.io/contact.html" style="color:var(--orange-d);font-weight:700">যোগাযোগ করুন</a>।
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="flogo" src="../assets/logo/ref-monogram.png" alt="IBRAHIM WEB STUDIO logo">
+    <p class="fname">IBRAHIM WEB STUDIO</p>
+    <p>© 2026 IBRAHIM WEB STUDIO — All Rights Reserved.</p>
+    <p>এই ওয়েবসাইটের ডিজাইন, লোগো, কন্টেন্ট ও সোর্স কোড IBRAHIM WEB STUDIO-র একচ্ছত্র সম্পত্তি। অনুমতি ছাড়া কপি, পরিবর্তন, পুনঃব্যবহার বা বিতরণ সম্পূর্ণ নিষিদ্ধ।</p>
+    <p>Designed &amp; Developed by <a href="https://ibrahim-web-studio.github.io/">IBRAHIM WEB STUDIO</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var CATS=[
+ {id:"lehenga",icon:"👗",name:"লেহেঙ্গা পার্টি"},
+ {id:"gadget",icon:"🎧",name:"গ্যাজেট & ইলেকট্রনিক"},
+ {id:"winter",icon:"🧥",name:"শীতের কালেকশন"},
+ {id:"men",icon:"👔",name:"ছেলেদের কালেকশন"},
+ {id:"women",icon:"👚",name:"মেয়েদের কালেকশন"},
+ {id:"gift",icon:"🎁",name:"গিফট আইটেম"},
+ {id:"home",icon:"🏠",name:"হোম এন্ড লাইফ স্টাইল"},
+ {id:"jewelry",icon:"💎",name:"জুয়েলারি এন্ড কসমেটিক"},
+ {id:"baby",icon:"🧸",name:"বেবি ও কিডস আইটেম"}
+];
+var PRODUCTS=[
+ {name:"AMOLED Smart Watch",price:1899,old:2999,icon:"⌚",cat:"gadget",bg:"linear-gradient(135deg,#e0f2fe,#bae6fd)",flash:true},
+ {name:"Wireless Earbuds Pro",price:999,old:1650,icon:"🎧",cat:"gadget",bg:"linear-gradient(135deg,#ede9fe,#ddd6fe)",flash:true},
+ {name:"Mini Bluetooth Speaker",price:750,old:1200,icon:"🔊",cat:"gadget",bg:"linear-gradient(135deg,#dcfce7,#bbf7d0)",flash:true},
+ {name:"Rechargeable Hair Trimmer",price:850,old:1350,icon:"✂️",cat:"gadget",bg:"linear-gradient(135deg,#fef9c3,#fde68a)",flash:true},
+ {name:"প্রিমিয়াম হুডি",price:950,old:1500,icon:"🧥",cat:"winter",bg:"linear-gradient(135deg,#ffe4e6,#fecdd3)",flash:true},
+ {name:"প্রিমিয়াম লেডিস হ্যান্ডব্যাগ",price:1350,old:2100,icon:"👜",cat:"women",bg:"linear-gradient(135deg,#fae8ff,#f5d0fe)",flash:true},
+ {name:"Electric Kettle ১.৮ লিটার",price:1050,old:1650,icon:"🫖",cat:"home",bg:"linear-gradient(135deg,#ffedd5,#fed7aa)",flash:true},
+ {name:"প্রিমিয়াম পার্টি লেহেঙ্গা",price:4999,old:7500,icon:"👗",cat:"lehenga",bg:"linear-gradient(135deg,#ffe4e6,#fda4af)"},
+ {name:"এমব্রয়ডারি পার্টি লেহেঙ্গা",price:3850,old:5900,icon:"🥻",cat:"lehenga",bg:"linear-gradient(135deg,#fef3c7,#fcd34d)"},
+ {name:"Men's Winter Puffer Jacket",price:1650,old:2600,icon:"🧥",cat:"men",bg:"linear-gradient(135deg,#e0e7ff,#c7d2fe)"},
+ {name:"Stylish Sneakers",price:1750,old:2800,icon:"👟",cat:"men",bg:"linear-gradient(135deg,#dcfce7,#86efac)"},
+ {name:"এলিগ্যান্ট পার্টি শাড়ি",price:2450,old:3800,icon:"🥻",cat:"women",bg:"linear-gradient(135deg,#fae8ff,#e9d5ff)"},
+ {name:"Luxury Perfume",price:1250,old:1950,icon:"🌸",cat:"gift",bg:"linear-gradient(135deg,#ffe4e6,#fbcfe8)"},
+ {name:"Vintage Table Lamp",price:890,old:1400,icon:"💡",cat:"home",bg:"linear-gradient(135deg,#fef9c3,#fde047)"},
+ {name:"Gold Plated Necklace",price:650,old:1100,icon:"📿",cat:"jewelry",bg:"linear-gradient(135deg,#fef3c7,#fbbf24)"},
+ {name:"Luxury Women's Watch",price:1450,old:2300,icon:"⌚",cat:"women",bg:"linear-gradient(135deg,#e0f2fe,#7dd3fc)"},
+ {name:"Kids Winter Set",price:1150,old:1800,icon:"🧸",cat:"baby",bg:"linear-gradient(135deg,#ffedd5,#fdba74)"}
+];
+var cart=0, activeCat="all", query="";
+var $=function(id){return document.getElementById(id)};
+function fmt(n){return "৳"+n.toLocaleString("en-IN")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2400)}
+function card(p){
+  var off=Math.round((1-p.price/p.old)*100);
+  var el=document.createElement("article");el.className="pcard";
+  el.innerHTML='<div class="pimg" style="background:'+p.bg+'"><span class="off">-'+off+'%</span><span aria-hidden="true">'+p.icon+'</span></div>'+
+    '<div class="pbody"><div class="pname"></div><div><span class="price">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span></div>'+
+    '<button type="button" class="add">কার্টে যোগ করুন</button></div>';
+  el.querySelector(".pname").textContent=p.name;
+  var btn=el.querySelector(".add");
+  btn.addEventListener("click",function(){
+    cart++;$("cartCount").textContent=cart;
+    btn.textContent="✓ কার্টে যোগ হয়েছে";btn.classList.add("added");
+    setTimeout(function(){btn.textContent="কার্টে যোগ করুন";btn.classList.remove("added")},1600);
+    toast("কার্টে যোগ হয়েছে: "+p.name+" (ডেমো — অর্ডার করা যাবে না)");
+  });
+  return el;
+}
+function renderCats(){
+  var box=$("cats");box.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.className="cat"+(activeCat===c.id?" active":"");
+    b.dataset.cat=c.id;b.innerHTML='<span class="ic" aria-hidden="true">'+c.icon+'</span><span class="nm"></span>';
+    b.querySelector(".nm").textContent=c.name;
+    b.addEventListener("click",function(){setCat(activeCat===c.id?"all":c.id);document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"})});
+    box.appendChild(b);
+  });
+  var chips=$("chips");chips.innerHTML="";
+  [{id:"all",name:"সব পণ্য"}].concat(CATS).forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.className="chip"+(activeCat===c.id?" active":"");
+    b.dataset.cat=c.id;b.textContent=c.name;
+    b.addEventListener("click",function(){setCat(c.id)});
+    chips.appendChild(b);
+  });
+}
+function renderGrid(){
+  var list=PRODUCTS.filter(function(p){
+    return (activeCat==="all"||p.cat===activeCat)&&(!query||p.name.toLowerCase().indexOf(query)>-1);
+  });
+  var g=$("grid");g.innerHTML="";
+  list.forEach(function(p){g.appendChild(card(p))});
+  $("empty").style.display=list.length?"none":"block";
+  $("countLabel").textContent=list.length+"টি পণ্য";
+}
+function setCat(id){activeCat=id;renderCats();renderGrid()}
+$("flashGrid").innerHTML="";
+PRODUCTS.filter(function(p){return p.flash}).forEach(function(p){$("flashGrid").appendChild(card(p))});
+renderCats();renderGrid();
+$("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();query=$("searchInput").value.trim().toLowerCase();renderGrid();
+  document.getElementById("grid").scrollIntoView({behavior:"smooth"});
+});
+$("cartBtn").addEventListener("click",function(){
+  toast(cart?("কার্টে "+cart+"টি পণ্য আছে (ডেমো — অর্ডার সম্পন্ন করা যাবে না)"):"কার্ট খালি — পছন্দের পণ্য যোগ করুন (ডেমো)");
+});
+var end=Date.now()+(5*3600+59*60+59)*1000;
+setInterval(function(){
+  var s=Math.max(0,Math.floor((end-Date.now())/1000));
+  var p=function(n){return String(n).padStart(2,"0")};
+  $("tH").textContent=p(Math.floor(s/3600));$("tM").textContent=p(Math.floor(s%3600/60));$("tS").textContent=p(s%60);
+},1000);
+</script>
+</body>
+</html>
