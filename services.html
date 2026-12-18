@@ -211,7 +211,136 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x165" href="assets/logo/ref-monogram.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><!-- SVG sprite: IWS monogram + icons (no external assets) -->
+<link rel="stylesheet" href="assets/css/style.css"><style>
+/* Premium Services page — page-specific dark theme (matte black / charcoal) */
+body.services-premium{background:#0A0A0C;color:#F5F7FA}
+.services-premium .page-hero{background:radial-gradient(900px 420px at 85% -10%,rgba(22,119,255,.28),transparent 60%),radial-gradient(700px 380px at 5% 110%,rgba(56,189,248,.14),transparent 60%),linear-gradient(180deg,#101014,#0A0A0C);color:#fff;padding:4.2rem 0 3.4rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.services-premium .page-hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;letter-spacing:-.02em;max-width:20ch}
+.services-premium .hero-lead{color:#C3CAD6;max-width:44rem;font-size:1.08rem;line-height:1.7}
+.services-premium .breadcrumb{color:#9AA6B8}.services-premium .breadcrumb a{color:#C3CAD6}
+.svc-hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.services-premium .section{background:#0A0A0C}
+.services-premium .section-head h2{color:#fff}
+.services-premium .section-head p{color:#AEB8C8}
+.services-premium .eyebrow{color:#7CC4FF;background:rgba(22,119,255,.14)}
+.svc-overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.svc-card{background:linear-gradient(180deg,#16161B,#101014);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;gap:.65rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.svc-card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.svc-card .svc-ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(22,119,255,.25),rgba(56,189,248,.12));display:flex;align-items:center;justify-content:center;color:#7CC4FF}
+.svc-card .svc-ic svg{width:26px;height:26px}
+.svc-card h3{margin:0;color:#fff;font-size:1.08rem;line-height:1.35}
+.svc-card p{margin:0;color:#AEB8C8;font-size:.93rem;line-height:1.6}
+.svc-card ul{margin:.2rem 0;padding:0;list-style:none}
+.svc-card li{color:#D7DEE9;font-size:.9rem;padding-left:1.35rem;position:relative;margin-bottom:.35rem;line-height:1.45}
+.svc-card li::before{content:"✓";position:absolute;left:0;color:#38BDF8;font-weight:800}
+.svc-card .svc-benefit{color:#E8EEF7;font-size:.9rem;border-top:1px dashed rgba(255,255,255,.14);padding-top:.7rem}
+.svc-card .svc-benefit strong{color:#7CC4FF}
+.svc-explore{margin-top:auto;display:inline-flex;align-items:center;gap:.45rem;color:#7CC4FF;font-weight:700;padding:.55rem 0;min-height:44px}
+.svc-explore svg{width:17px;height:17px;transition:transform .2s}
+.svc-explore:hover{color:#BFE3FF}.svc-explore:hover svg{transform:translateX(4px)}
+.services-premium .svc-chip{background:#141419;border-color:rgba(255,255,255,.12);color:#E8EEF7}
+.services-premium .svc-chip:hover{border-color:#38BDF8;color:#7CC4FF}
+.services-premium .svc-detail{border-top:1px solid rgba(255,255,255,.08)}
+.services-premium .svc-detail h2{color:#fff}
+.services-premium .svc-desc{color:#AEB8C8}
+.services-premium .svc-sub{color:#E8EEF7}
+.services-premium .check-list li{color:#D7DEE9}
+.services-premium .benefit-box{background:rgba(22,119,255,.1);border:1px solid rgba(56,189,248,.3);color:#E8EEF7}
+.services-premium .btn--outline{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.services-premium .btn--outline:hover{border-color:#38BDF8;color:#7CC4FF}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.why-card{background:#121216;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.5rem;transition:transform .2s,border-color .2s}
+.why-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
+.why-card .svc-ic{width:48px;height:48px;border-radius:13px;background:rgba(22,119,255,.16);display:flex;align-items:center;justify-content:center;color:#7CC4FF;margin-bottom:.9rem}
+.why-card .svc-ic svg{width:24px;height:24px}
+.why-card h3{margin:0 0 .5rem;color:#fff;font-size:1.05rem}
+.why-card p{margin:0;color:#AEB8C8;line-height:1.65;font-size:.94rem}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;position:relative}
+.proc-step{background:#121216;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.5rem;position:relative}
+.proc-step .num{font-size:2rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px #38BDF8;line-height:1}
+.proc-step h3{color:#fff;margin:.8rem 0 .5rem;font-size:1.05rem}
+.proc-step p{color:#AEB8C8;margin:0;line-height:1.65;font-size:.94rem}
+.tech-badges{display:flex;flex-wrap:wrap;gap:.7rem}
+.tech-badge{border:1px solid rgba(255,255,255,.14);background:#141419;color:#E8EEF7;border-radius:999px;padding:.6rem 1.15rem;font-weight:650;font-size:.94rem}
+.tech-badge:hover{border-color:#38BDF8;color:#7CC4FF}
+.services-premium .faq-item{background:#121216;border-color:rgba(255,255,255,.1)}
+.services-premium .faq-item:hover,.services-premium .faq-item.open{border-color:rgba(56,189,248,.55)}
+.services-premium .faq-q{color:#fff;background:transparent}
+.services-premium .faq-a{color:#AEB8C8;line-height:1.7}
+.services-premium .faq-a a{color:#7CC4FF;font-weight:700}
+.final-cta{background:radial-gradient(700px 340px at 50% -20%,rgba(22,119,255,.35),transparent 65%),linear-gradient(180deg,#14141A,#0D0D10);border:1px solid rgba(56,189,248,.3);border-radius:24px;padding:3rem 2rem;text-align:center}
+.final-cta h2{color:#fff;font-size:clamp(1.7rem,4vw,2.5rem);margin:.6rem 0 .8rem}
+.final-cta p{color:#AEB8C8;max-width:38rem;margin:0 auto 1.7rem;line-height:1.7}
+.final-cta .hero-actions{justify-content:center;display:flex;gap:.8rem;flex-wrap:wrap}
+@media(max-width:1024px){.svc-overview-grid{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}.proc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc-overview-grid,.why-grid,.proc-grid{grid-template-columns:1fr}.services-premium .page-hero{padding:3.8rem 0 2.4rem}.final-cta{padding:2.2rem 1.2rem}}
+@media(prefers-reduced-motion:reduce){.svc-card,.why-card,.svc-explore svg{transition:none}.svc-card:hover,.why-card:hover{transform:none}}
+
+/* Phase 16 — premium service visual showcase: CSS website mockups (decorative) */
+.mock{font-size:9px;background:#fff;color:#172033;border-radius:12px;overflow:hidden;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.08);line-height:1.35;font-family:inherit}
+.mock--lg{font-size:12.5px;border-radius:14px;width:100%}
+.svc-card .mock{margin:-.35rem -.35rem .35rem}
+.mock-bar{display:flex;align-items:center;gap:.45em;background:#0D1F38;padding:.65em .9em}
+.mock-bar i{width:.75em;height:.75em;border-radius:50%;background:#38BDF8;flex:none}
+.mock-bar i:nth-child(1){background:#F87171}.mock-bar i:nth-child(2){background:#FBBF24}.mock-bar i:nth-child(3){background:#34D399}
+.mock-url{margin-left:.6em;background:rgba(255,255,255,.14);color:#DCE9F7;border-radius:999px;padding:.28em 1em;font-size:.92em;white-space:nowrap;overflow:hidden}
+.mock-body{padding:1.1em 1.2em 1.2em;display:flex;flex-direction:column;gap:.9em;background:linear-gradient(180deg,#FFFFFF,#F4F7FC)}
+.m-nav{display:flex;align-items:center;gap:1em}
+.m-logo{display:flex;align-items:center;gap:.5em;font-weight:800;color:#071426;white-space:nowrap}
+.m-logo b{width:1.7em;height:1.7em;border-radius:.45em;background:linear-gradient(135deg,#1677FF,#38BDF8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95em}
+.m-links{margin-left:auto;display:flex;gap:1.1em;color:#5B6B82;font-weight:600;white-space:nowrap;overflow:hidden}
+.m-cta{background:#1677FF;color:#fff;font-weight:700;border-radius:999px;padding:.45em 1.1em;white-space:nowrap}
+.m-hero{border-radius:1em;padding:1.3em;color:#fff;background:radial-gradient(16em 9em at 90% 0%,rgba(56,189,248,.55),transparent 65%),linear-gradient(120deg,#071426,#0D2B52)}
+.m-hero h4{margin:0 0 .35em;font-size:1.65em;line-height:1.18;letter-spacing:-.01em}
+.m-hero p{margin:0;color:#C7D6EA;font-size:1em}
+.m-btns{display:flex;gap:.6em;margin-top:.9em;flex-wrap:wrap}
+.m-btn{background:#1677FF;color:#fff;font-weight:700;border-radius:999px;padding:.55em 1.2em;white-space:nowrap}
+.m-btn.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.m-row{display:flex;gap:.8em}
+.m-box{flex:1;background:#fff;border:1px solid #E3EAF4;border-radius:.9em;padding:.85em;box-shadow:0 .4em 1.2em rgba(7,20,38,.06);min-width:0}
+.m-box b{display:block;color:#071426;font-size:1.02em;margin:.45em 0 .2em}
+.m-box span{color:#68788F;font-size:.94em}
+.m-ic{width:2.2em;height:2.2em;border-radius:.65em;background:#E7F0FF;color:#1677FF;display:flex;align-items:center;justify-content:center;font-size:1.15em}
+.m-tag{display:inline-block;background:#E7F0FF;color:#0F66D6;font-weight:700;border-radius:999px;padding:.3em .9em;font-size:.9em}
+.m-strip{display:flex;align-items:center;gap:1em;background:#071426;color:#DCE9F7;border-radius:.9em;padding:.8em 1.1em;font-weight:600;white-space:nowrap;overflow:hidden}
+.m-strip .m-cta{margin-left:auto}
+.m-stat{flex:1;text-align:center;background:#0D1F38;color:#fff;border-radius:.9em;padding:.85em .4em}
+.m-stat b{display:block;font-size:1.55em;color:#38BDF8}
+.m-stat span{color:#B9C9DE;font-size:.92em}
+.m-input{background:#fff;border:1px solid #D8E2EF;border-radius:.7em;padding:.65em .9em;color:#8494AA;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.m-doc{flex:1;text-align:center;background:#fff;border:1px solid #E3EAF4;border-radius:.9em;padding:.9em .4em;min-width:0}
+.m-avatar{width:3.4em;height:3.4em;border-radius:50%;margin:0 auto .5em;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0E9F6E,#38BDF8);font-size:1.05em}
+.m-doc b{display:block;color:#071426}.m-doc span{color:#0B7A63;font-size:.92em;font-weight:600}
+.m-chips{display:flex;gap:.55em;flex-wrap:wrap}
+.m-chip{background:#E7F0FF;color:#0F66D6;font-weight:700;border-radius:999px;padding:.4em 1em;white-space:nowrap}
+.m-chip.on{background:#1677FF;color:#fff}
+.m-prod{flex:1;background:#fff;border:1px solid #E3EAF4;border-radius:.9em;overflow:hidden;min-width:0;box-shadow:0 .4em 1.2em rgba(7,20,38,.06)}
+.m-prod-img{height:4.6em;display:flex;align-items:center;justify-content:center;font-size:2em;position:relative}
+.m-sale{position:absolute;top:.5em;left:.5em;background:#E11D48;color:#fff;font-size:.42em;font-weight:800;border-radius:999px;padding:.35em .8em}
+.m-prod-in{padding:.7em .8em}.m-prod-in b{display:block;color:#071426;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-price{color:#F57224;font-weight:800}.m-price s{color:#9AA6B8;font-weight:500;font-size:.9em}
+.m-add{margin-top:.5em;background:#1677FF;color:#fff;text-align:center;font-weight:700;border-radius:.6em;padding:.5em}
+.m-search{flex:1;background:#F1F5FA;border-radius:999px;padding:.55em 1.1em;color:#8494AA;white-space:nowrap;overflow:hidden}
+.m-cart{position:relative;font-size:1.5em}.m-cart em{position:absolute;top:-.5em;right:-.7em;background:#E11D48;color:#fff;font-style:normal;font-size:.55em;font-weight:800;border-radius:999px;padding:.15em .55em}
+.mock--dark .mock-body{background:linear-gradient(180deg,#101826,#0A1220);color:#E8EEF7}
+.mock--dark .m-logo{color:#fff}.mock--dark .m-links{color:#9FB2C9}
+.mock--dark .m-box{background:#16233A;border-color:rgba(255,255,255,.1)}
+.mock--dark .m-box b{color:#fff}.mock--dark .m-box span{color:#9FB2C9}
+.m-skill{display:flex;align-items:center;gap:.8em;color:#D7DEE9;font-weight:600}
+.m-skill span{width:4.6em;flex:none}
+.m-bar2{flex:1;height:.65em;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
+.m-bar2 i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1677FF,#38BDF8)}
+.m-phone{width:6.2em;flex:none;border:.45em solid #0D1F38;border-radius:1.4em;background:linear-gradient(160deg,#1677FF,#38BDF8);color:#fff;padding:1em .7em;text-align:center;box-shadow:0 1em 2.4em rgba(22,119,255,.35)}
+.m-phone .big{font-size:2.4em;display:block}
+.m-check{color:#0B7A63;font-weight:700}
+.mock--hospital .m-hero{background:radial-gradient(16em 9em at 90% 0%,rgba(45,212,191,.5),transparent 65%),linear-gradient(120deg,#063B3A,#0B5C57)}
+.mock--hospital .m-cta,.mock--hospital .m-btn{background:#0E9F6E}
+.mock--landing .m-hero{background:radial-gradient(16em 10em at 85% -10%,rgba(56,189,248,.6),transparent 65%),linear-gradient(120deg,#071426,#123B7A)}
+.svc-card .m-links{display:none}.svc-card .m-strip>span:nth-child(2){display:none}
+@media(max-width:420px){.mock{font-size:8.2px}.mock--lg{font-size:10.5px}.m-links{display:none}}
+@media(prefers-reduced-motion:no-preference){.svc-card .mock{transition:transform .25s}.svc-card:hover .mock{transform:translateY(-3px)}}
+</style>
+</head><body class="services-premium"><a class="skip-link" href="#main">Skip to main content</a><!-- SVG sprite: IWS monogram + icons (no external assets) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -249,97 +378,192 @@
 <header class="site-header" id="siteHeader"><div class="container nav">
 <a class="brand" href="index.html" aria-label="Ibrahim Web Studio — Home"><img class="brand-mark" src="assets/logo/ref-monogram.png" alt="" aria-hidden="true" width="50" height="43">
 <span class="brand-text"><span class="brand-name">IBRAHIM</span><span class="brand-sub">WEB STUDIO</span></span></a>
-<nav class="nav-links" aria-label="Primary"><a href="index.html">Home</a><a href="services.html" class="active" aria-current="page">Services</a><a href="portfolio.html">Portfolio</a><a href="index.html#about">About</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a></nav>
+<nav class="nav-links" aria-label="Primary"><a href="index.html">Home</a><a href="services.html" class="active" aria-current="page">Services</a><a href="portfolio.html">Portfolio</a><a href="index.html#demos">Demos</a><a href="index.html#about">About</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a></nav>
 <div class="nav-cta"><div class="lang-switch" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" lang="en">EN</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button></div><a class="btn btn--primary btn--sm" href="contact.html">Get a Quote</a>
 <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg aria-hidden="true"><use href="#i-menu" id="menuIconUse"/></svg></button></div>
 </div></header>
-<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="index.html">Home</a><a href="services.html" class="active" aria-current="page">Services</a><a href="portfolio.html">Portfolio</a><a href="index.html#about">About</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a><a class="btn btn--primary" href="contact.html">Get a Quote</a><div class="lang-switch lang-switch--mobile" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" lang="en">EN</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button></div></nav><main id="main" tabindex="-1"><section class="page-hero"><div class="container">
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><a href="index.html">Home</a><a href="services.html" class="active" aria-current="page">Services</a><a href="portfolio.html">Portfolio</a><a href="index.html#demos">Demos</a><a href="index.html#about">About</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a><a class="btn btn--primary" href="contact.html">Get a Quote</a><div class="lang-switch lang-switch--mobile" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" lang="en">EN</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button></div></nav><main id="main" tabindex="-1"><section class="page-hero"><div class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Services</span></nav>
-<span class="hero-badge"><span class="dot"></span>OUR SERVICES</span>
-<h1>Services built to grow your business</h1><p class="hero-lead">Eight focused services, one standard: premium design, clean code, honest communication — and a preview you can check before delivery.</p></div></section>
+<span class="hero-badge"><span class="dot"></span>WHAT WE DO</span>
+<h1>Digital Solutions That Move Your Business Forward.</h1><p class="hero-lead">Premium websites for businesses, hospitals, shops and professionals — designed to earn trust, explain your services clearly and turn visitors into real enquiries. Eight focused services, one standard: premium design, clean code and honest communication.</p>
+<div class="svc-hero-actions"><a class="btn btn--primary" href="#services-overview">Explore Our Services</a><a class="btn btn--ghost-light" href="contact.html#inquiry">Discuss Your Project</a></div></div></section>
+<section class="section" id="services-overview"><div class="container">
+<div class="section-head reveal"><span class="eyebrow">Our Services</span><h2>Everything your business needs online</h2><p>Choose a service to see full details, key features and how to request it.</p></div>
+<div class="svc-overview-grid">
+<article class="svc-card reveal"><div class="mock mock--business" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourbusiness.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>Y</b>Your Business</span><span class="m-links"><span>Home</span><span>Services</span><span>About</span></span><span class="m-cta">Contact</span></div>
+<div class="m-hero"><span class="m-tag">Welcome</span><h4>Grow Your Business Online</h4><p>Professional services your customers can trust.</p><div class="m-btns"><span class="m-btn">Get Started</span><span class="m-btn ghost">Our Services</span></div></div>
+<div class="m-row"><div class="m-box"><span class="m-ic">◆</span><b>Our Services</b><span>Clear offers, fair process</span></div><div class="m-box"><span class="m-ic">★</span><b>Why Choose Us</b><span>Quality you can rely on</span></div><div class="m-box"><span class="m-ic">✉</span><b>Contact</b><span>Fast reply, every day</span></div></div>
+<div class="m-strip"><span>☎ Call us today</span><span>✉ hello@yourbusiness.com</span><span class="m-cta">Get a Quote</span></div>
+</div></div><h3>Business Website</h3><p>A professional website that presents your services clearly and turns visitors into enquiries.</p><ul><li>Services, about & contact pages</li><li>Mobile-first responsive design</li><li>Telegram enquiry flow</li></ul><p class="svc-benefit"><strong>Benefit:</strong> Customers find you, trust you and contact you faster.</p><a class="svc-explore" href="#business-website">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--corporate" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourcompany.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>C</b>CORP GROUP</span><span class="m-links"><span>Company</span><span>Departments</span><span>News</span></span><span class="m-cta">Contact</span></div>
+<div class="m-hero"><span class="m-tag">Since 2000</span><h4>Building Tomorrow, Together</h4><p>A trusted organisation with a clear vision and strong values.</p><div class="m-btns"><span class="m-btn">About Us</span><span class="m-btn ghost">Our Departments</span></div></div>
+<div class="m-row"><div class="m-stat"><b>25+</b><span>Years</span></div><div class="m-stat"><b>500+</b><span>Projects</span></div><div class="m-stat"><b>40+</b><span>Partners</span></div><div class="m-stat"><b>98%</b><span>Satisfaction</span></div></div>
+<div class="m-row"><div class="m-box"><b>Leadership</b><span>Meet our management team</span></div><div class="m-box"><b>Latest News</b><span>Announcements &amp; notices</span></div></div>
+</div></div><h3>Corporate Website</h3><p>A premium corporate presence with departments, leadership, news and official information.</p><ul><li>Department & team profiles</li><li>News and notice sections</li><li>Consistent design system</li></ul><p class="svc-benefit"><strong>Benefit:</strong> Your organisation looks credible and established online.</p><a class="svc-explore" href="#corporate-website">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--hospital" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourhospital.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>+</b>City Care Hospital</span><span class="m-links"><span>Doctors</span><span>Departments</span><span>Services</span></span><span class="m-cta">Appointment</span></div>
+<div class="m-hero"><h4>Your Health, Our Priority</h4><p>Find your doctor and book a visit in minutes.</p>
+<div class="m-row" style="margin-top:.9em"><span class="m-input">Select Department</span><span class="m-input">Choose Date</span><span class="m-btn">Book Now</span></div></div>
+<div class="m-row"><div class="m-doc"><span class="m-avatar">DR</span><b>Dr. Rahman</b><span>Cardiology</span></div><div class="m-doc"><span class="m-avatar" style="background:linear-gradient(135deg,#1677FF,#7C3AED)">DS</span><b>Dr. Sultana</b><span>Eye Specialist</span></div><div class="m-doc"><span class="m-avatar" style="background:linear-gradient(135deg,#F59E0B,#E11D48)">DA</span><b>Dr. Ahmed</b><span>Dental Care</span></div></div>
+<div class="m-chips"><span class="m-chip on">Eye</span><span class="m-chip">Heart</span><span class="m-chip">Dental</span><span class="m-chip">Child Care</span><span class="m-chip">Emergency 24/7</span></div>
+</div></div><h3>Hospital & Healthcare Website</h3><p>Trusted hospital websites where patients find doctors, schedules and services fast.</p><ul><li>Doctor profiles & schedules</li><li>Chamber information</li><li>Appointment guidance</li></ul><p class="svc-benefit"><strong>Benefit:</strong> Patients reach the right doctor without confusion.</p><a class="svc-explore" href="#hospital-healthcare">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--ecommerce" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourshop.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>S</b>Your Shop</span><span class="m-search">🔍 Search products…</span><span class="m-cart">🛒<em>3</em></span></div>
+<div class="m-chips"><span class="m-chip on">All</span><span class="m-chip">Gadgets</span><span class="m-chip">Fashion</span><span class="m-chip">Home</span><span class="m-chip">Sale</span></div>
+<div class="m-row"><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)"><span class="m-sale">-37%</span>⌚</div><div class="m-prod-in"><b>Smart Watch</b><span class="m-price">৳1,899 <s>৳2,999</s></span><div class="m-add">Add to Cart</div></div></div><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#E0E7FF,#C7D2FE)"><span class="m-sale">-39%</span>🎧</div><div class="m-prod-in"><b>Wireless Earbuds</b><span class="m-price">৳999 <s>৳1,650</s></span><div class="m-add">Add to Cart</div></div></div><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">👟</div><div class="m-prod-in"><b>Stylish Sneakers</b><span class="m-price">৳1,750 <s>৳2,800</s></span><div class="m-add">Add to Cart</div></div></div><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8)">👜</div><div class="m-prod-in"><b>Ladies Handbag</b><span class="m-price">৳1,350 <s>৳2,100</s></span><div class="m-add">Add to Cart</div></div></div></div>
+<div class="m-strip"><span>🚚 Cash on Delivery</span><span>↩ Easy Returns</span><span class="m-cta">Checkout</span></div>
+</div></div><h3>E-Commerce Website</h3><p>A complete online shop with catalogue, cart and simple ordering for phone-first shoppers.</p><ul><li>Categories, search & cart</li><li>Cash on Delivery flow</li><li>Admin options available</li></ul><p class="svc-benefit"><strong>Benefit:</strong> You sell online while orders come straight to you.</p><a class="svc-explore" href="#e-commerce">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--portfolio mock--dark" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourname.dev</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>&lt;/&gt;</b>Your Name</span><span class="m-links"><span>About</span><span>Projects</span><span>Experience</span></span><span class="m-cta">Hire Me</span></div>
+<div class="m-row" style="align-items:center"><span class="m-avatar" style="width:4.6em;height:4.6em;margin:0;background:linear-gradient(135deg,#1677FF,#38BDF8)">YN</span><div><span class="m-tag">Web Developer</span><div style="font-size:1.5em;font-weight:800;color:#fff;margin-top:.3em">Hi, I build modern websites</div><span style="color:#9FB2C9">Skills · Projects · Experience</span></div></div>
+<div class="m-skill"><span>HTML/CSS</span><span class="m-bar2"><i style="width:92%"></i></span></div>
+<div class="m-skill"><span>JavaScript</span><span class="m-bar2"><i style="width:85%"></i></span></div>
+<div class="m-row"><div class="m-box"><b>Project One</b><span>Business website</span></div><div class="m-box"><b>Project Two</b><span>E-commerce shop</span></div><div class="m-box"><b>Experience</b><span>2020 — Present</span></div></div>
+</div></div><h3>Personal Portfolio</h3><p>A polished portfolio presenting your skills, projects and experience professionally.</p><ul><li>Project showcase</li><li>CV / résumé section</li><li>Social & contact links</li></ul><p class="svc-benefit"><strong>Benefit:</strong> Your work speaks for you, day and night.</p><a class="svc-explore" href="#personal-portfolio">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--landing" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourproduct.com</span></div><div class="mock-body">
+<div class="m-hero"><div class="m-row" style="align-items:center"><div style="flex:1;min-width:0"><span class="m-tag">Limited Offer</span><h4 style="margin-top:.4em">One Product.<br>One Clear Offer.</h4><p>Everything your customer needs to decide — on one page.</p><div class="m-btns"><span class="m-btn">Order Now — ৳999</span></div></div><div class="m-phone"><span class="big">📱</span><b>Your Product</b><br><span>★ ★ ★ ★ ★</span></div></div></div>
+<div class="m-row"><div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Cash on Delivery</b></div><div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Fast Delivery</b></div><div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Easy Returns</b></div></div>
+<div class="m-row"><span class="m-input">Your mobile number</span><span class="m-btn">Get Offer</span></div>
+</div></div><h3>Landing Page</h3><p>One focused page for a product, offer or campaign that collects enquiries.</p><ul><li>Clear headline & benefits</li><li>Strong call-to-action</li><li>Telegram enquiry form</li></ul><p class="svc-benefit"><strong>Benefit:</strong> Campaign visitors become real enquiries.</p><a class="svc-explore" href="#landing-page">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--redesign" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourwebsite.com</span></div><div class="mock-body">
+<div class="m-row" style="align-items:stretch"><div class="m-box" style="background:#F1F5FA"><span class="m-tag" style="background:#E2E8F0;color:#64748B">Before</span><b style="color:#94A3B8">Old Website</b><span>Slow · Hard to read on mobile</span><div style="height:3.2em;background:#E2E8F0;border-radius:.6em;margin-top:.6em"></div></div><div style="align-self:center;font-size:1.6em;color:#38BDF8;font-weight:800">→</div><div class="m-box"><span class="m-tag">After</span><b>Modern &amp; Fast</b><span>Premium design, mobile-first</span><div class="m-hero" style="padding:.8em;margin-top:.6em"><b style="color:#fff;margin:0">Your New Website</b></div></div></div>
+<div class="m-strip"><span>⚡ Faster loading</span><span class="m-cta">Redesign</span></div>
+</div></div><h3>Website Redesign</h3><p>Your existing website rebuilt modern, faster and ready for today's phones.</p><ul><li>Full visual redesign</li><li>Faster loading</li><li>Better mobile layout</li></ul><p class="svc-benefit"><strong>Benefit:</strong> An old website becomes a modern business asset.</p><a class="svc-explore" href="#website-redesign">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="svc-card reveal"><div class="mock mock--maintenance" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourwebsite.com/admin</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>✓</b>Website Care</span><span class="m-cta" style="margin-left:auto;background:#0E9F6E">All Healthy</span></div>
+<div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Content &amp; photo updates</b><br><span class="m-check">✓</span> <b style="display:inline">Bug fixes &amp; link checks</b><br><span class="m-check">✓</span> <b style="display:inline">Speed improvements</b></div>
+<div class="m-row"><div class="m-stat"><b>99</b><span>Speed Score</span></div><div class="m-stat"><b>24/7</b><span>Monitoring</span></div><div class="m-stat"><b>0</b><span>Broken Links</span></div></div>
+</div></div><h3>Website Maintenance</h3><p>Ongoing updates, fixes and improvements from the developer who knows your site.</p><ul><li>Content & photo updates</li><li>Bug fixes</li><li>Speed improvements</li></ul><p class="svc-benefit"><strong>Benefit:</strong> Your website stays fresh without technical worry.</p><a class="svc-explore" href="#maintenance">Explore Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+</div>
+</div></section>
 <section class="section"><div class="container">
 <div class="svc-chips reveal" aria-label="Jump to a service"><a class="svc-chip" href="#business-website"><svg aria-hidden="true"><use href="#i-briefcase"/></svg>Business Website</a><a class="svc-chip" href="#corporate-website"><svg aria-hidden="true"><use href="#i-building"/></svg>Corporate Website</a><a class="svc-chip" href="#hospital-healthcare"><svg aria-hidden="true"><use href="#i-health"/></svg>Hospital & Healthcare Website</a><a class="svc-chip" href="#e-commerce"><svg aria-hidden="true"><use href="#i-cart"/></svg>E-Commerce Website</a><a class="svc-chip" href="#personal-portfolio"><svg aria-hidden="true"><use href="#i-user"/></svg>Personal Portfolio</a><a class="svc-chip" href="#landing-page"><svg aria-hidden="true"><use href="#i-target"/></svg>Landing Page</a><a class="svc-chip" href="#website-redesign"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Website Redesign</a><a class="svc-chip" href="#maintenance"><svg aria-hidden="true"><use href="#i-wrench"/></svg>Website Maintenance</a></div>
 <article class="svc-detail reveal" id="business-website">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--business" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourbusiness.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>Y</b>Your Business</span><span class="m-links"><span>Home</span><span>Services</span><span>About</span></span><span class="m-cta">Contact</span></div>
+<div class="m-hero"><span class="m-tag">Welcome</span><h4>Grow Your Business Online</h4><p>Professional services your customers can trust.</p><div class="m-btns"><span class="m-btn">Get Started</span><span class="m-btn ghost">Our Services</span></div></div>
+<div class="m-row"><div class="m-box"><span class="m-ic">◆</span><b>Our Services</b><span>Clear offers, fair process</span></div><div class="m-box"><span class="m-ic">★</span><b>Why Choose Us</b><span>Quality you can rely on</span></div><div class="m-box"><span class="m-ic">✉</span><b>Contact</b><span>Fast reply, every day</span></div></div>
+<div class="m-strip"><span>☎ Call us today</span><span>✉ hello@yourbusiness.com</span><span class="m-cta">Get a Quote</span></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 01</span>
 <h2>Business Website Development</h2><p class="svc-desc">A professional website for your shop, agency or company that presents your services clearly and turns visitors into real enquiries.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Home, services, about and contact pages</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Mobile-first responsive design</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Quote-request and Telegram contact flow</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Google-ready structure and SEO metadata</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Fast loading with clean, lightweight code</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Customers can find you, trust you and contact you in seconds — from any phone.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Business%20Website%20Development">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Business%20Website%20Development.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="corporate-website">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-building"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--corporate" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourcompany.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>C</b>CORP GROUP</span><span class="m-links"><span>Company</span><span>Departments</span><span>News</span></span><span class="m-cta">Contact</span></div>
+<div class="m-hero"><span class="m-tag">Since 2000</span><h4>Building Tomorrow, Together</h4><p>A trusted organisation with a clear vision and strong values.</p><div class="m-btns"><span class="m-btn">About Us</span><span class="m-btn ghost">Our Departments</span></div></div>
+<div class="m-row"><div class="m-stat"><b>25+</b><span>Years</span></div><div class="m-stat"><b>500+</b><span>Projects</span></div><div class="m-stat"><b>40+</b><span>Partners</span></div><div class="m-stat"><b>98%</b><span>Satisfaction</span></div></div>
+<div class="m-row"><div class="m-box"><b>Leadership</b><span>Meet our management team</span></div><div class="m-box"><b>Latest News</b><span>Announcements &amp; notices</span></div></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 02</span>
 <h2>Corporate Website Development</h2><p class="svc-desc">A premium corporate presence for organisations that need credibility: structured departments, leadership, news and official information.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Department and team profile pages</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>News, notices and document sections</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Consistent corporate design system</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Accessible, semantic page structure</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Easy-to-update content layout</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Your organisation looks established and trustworthy to partners, clients and officials.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Corporate%20Website%20Development">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Corporate%20Website%20Development.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="hospital-healthcare">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-health"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--hospital" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourhospital.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>+</b>City Care Hospital</span><span class="m-links"><span>Doctors</span><span>Departments</span><span>Services</span></span><span class="m-cta">Appointment</span></div>
+<div class="m-hero"><h4>Your Health, Our Priority</h4><p>Find your doctor and book a visit in minutes.</p>
+<div class="m-row" style="margin-top:.9em"><span class="m-input">Select Department</span><span class="m-input">Choose Date</span><span class="m-btn">Book Now</span></div></div>
+<div class="m-row"><div class="m-doc"><span class="m-avatar">DR</span><b>Dr. Rahman</b><span>Cardiology</span></div><div class="m-doc"><span class="m-avatar" style="background:linear-gradient(135deg,#1677FF,#7C3AED)">DS</span><b>Dr. Sultana</b><span>Eye Specialist</span></div><div class="m-doc"><span class="m-avatar" style="background:linear-gradient(135deg,#F59E0B,#E11D48)">DA</span><b>Dr. Ahmed</b><span>Dental Care</span></div></div>
+<div class="m-chips"><span class="m-chip on">Eye</span><span class="m-chip">Heart</span><span class="m-chip">Dental</span><span class="m-chip">Child Care</span><span class="m-chip">Emergency 24/7</span></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 03</span>
 <h2>Hospital & Healthcare Website Development</h2><p class="svc-desc">Trusted hospital and clinic websites — proven with live eye-hospital projects — where patients find doctors, schedules and services fast.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Doctor profiles with qualifications</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Visiting schedules and chamber information</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Department and treatment service pages</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Appointment and emergency contact information</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Simple language patients understand</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Patients get the right information quickly, and your hospital looks professional and caring.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Hospital%20%26%20Healthcare%20Website%20Development">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Hospital%20%26%20Healthcare%20Website%20Development.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="e-commerce">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--ecommerce" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourshop.com</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>S</b>Your Shop</span><span class="m-search">🔍 Search products…</span><span class="m-cart">🛒<em>3</em></span></div>
+<div class="m-chips"><span class="m-chip on">All</span><span class="m-chip">Gadgets</span><span class="m-chip">Fashion</span><span class="m-chip">Home</span><span class="m-chip">Sale</span></div>
+<div class="m-row"><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)"><span class="m-sale">-37%</span>⌚</div><div class="m-prod-in"><b>Smart Watch</b><span class="m-price">৳1,899 <s>৳2,999</s></span><div class="m-add">Add to Cart</div></div></div><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#E0E7FF,#C7D2FE)"><span class="m-sale">-39%</span>🎧</div><div class="m-prod-in"><b>Wireless Earbuds</b><span class="m-price">৳999 <s>৳1,650</s></span><div class="m-add">Add to Cart</div></div></div><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">👟</div><div class="m-prod-in"><b>Stylish Sneakers</b><span class="m-price">৳1,750 <s>৳2,800</s></span><div class="m-add">Add to Cart</div></div></div><div class="m-prod"><div class="m-prod-img" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8)">👜</div><div class="m-prod-in"><b>Ladies Handbag</b><span class="m-price">৳1,350 <s>৳2,100</s></span><div class="m-add">Add to Cart</div></div></div></div>
+<div class="m-strip"><span>🚚 Cash on Delivery</span><span>↩ Easy Returns</span><span class="m-cta">Checkout</span></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 04</span>
 <h2>E-Commerce Website Development</h2><p class="svc-desc">A complete online shop with product catalogue, categories, cart and simple ordering — designed for phone-first shoppers.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Product pages with categories and search</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Cart and simple checkout flow</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Cash-on-delivery and mobile-payment guidance</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Order information sent to you directly</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Admin options for products and orders</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Your shop stays open 24/7 and customers can order comfortably from their phones.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=E-Commerce%20Website%20Development">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20E-Commerce%20Website%20Development.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="personal-portfolio">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--portfolio mock--dark" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourname.dev</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>&lt;/&gt;</b>Your Name</span><span class="m-links"><span>About</span><span>Projects</span><span>Experience</span></span><span class="m-cta">Hire Me</span></div>
+<div class="m-row" style="align-items:center"><span class="m-avatar" style="width:4.6em;height:4.6em;margin:0;background:linear-gradient(135deg,#1677FF,#38BDF8)">YN</span><div><span class="m-tag">Web Developer</span><div style="font-size:1.5em;font-weight:800;color:#fff;margin-top:.3em">Hi, I build modern websites</div><span style="color:#9FB2C9">Skills · Projects · Experience</span></div></div>
+<div class="m-skill"><span>HTML/CSS</span><span class="m-bar2"><i style="width:92%"></i></span></div>
+<div class="m-skill"><span>JavaScript</span><span class="m-bar2"><i style="width:85%"></i></span></div>
+<div class="m-row"><div class="m-box"><b>Project One</b><span>Business website</span></div><div class="m-box"><b>Project Two</b><span>E-commerce shop</span></div><div class="m-box"><b>Experience</b><span>2020 — Present</span></div></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 05</span>
 <h2>Personal Portfolio Development</h2><p class="svc-desc">A personal portfolio that presents your skills, projects and experience with the polish your career deserves.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>About, skills and project showcase</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Downloadable CV / résumé section</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Contact and social links</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Personal brand colours and typography</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Fast, mobile-friendly single-page or multi-page layout</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Employers and clients see your best work first — and can contact you in one tap.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Personal%20Portfolio%20Development">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Personal%20Portfolio%20Development.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="landing-page">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--landing" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourproduct.com</span></div><div class="mock-body">
+<div class="m-hero"><div class="m-row" style="align-items:center"><div style="flex:1;min-width:0"><span class="m-tag">Limited Offer</span><h4 style="margin-top:.4em">One Product.<br>One Clear Offer.</h4><p>Everything your customer needs to decide — on one page.</p><div class="m-btns"><span class="m-btn">Order Now — ৳999</span></div></div><div class="m-phone"><span class="big">📱</span><b>Your Product</b><br><span>★ ★ ★ ★ ★</span></div></div></div>
+<div class="m-row"><div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Cash on Delivery</b></div><div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Fast Delivery</b></div><div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Easy Returns</b></div></div>
+<div class="m-row"><span class="m-input">Your mobile number</span><span class="m-btn">Get Offer</span></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 06</span>
 <h2>Landing Page Design</h2><p class="svc-desc">One focused page for a product, offer or campaign — built to explain the value quickly and collect enquiries.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Clear headline and benefit sections</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Strong call-to-action placement</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Enquiry form via Telegram</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Social-proof and FAQ sections</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimised for ads and social-media traffic</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Visitors from Facebook or ads understand your offer fast and act on it.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Landing%20Page%20Design">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Landing%20Page%20Design.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="website-redesign">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--redesign" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourwebsite.com</span></div><div class="mock-body">
+<div class="m-row" style="align-items:stretch"><div class="m-box" style="background:#F1F5FA"><span class="m-tag" style="background:#E2E8F0;color:#64748B">Before</span><b style="color:#94A3B8">Old Website</b><span>Slow · Hard to read on mobile</span><div style="height:3.2em;background:#E2E8F0;border-radius:.6em;margin-top:.6em"></div></div><div style="align-self:center;font-size:1.6em;color:#38BDF8;font-weight:800">→</div><div class="m-box"><span class="m-tag">After</span><b>Modern &amp; Fast</b><span>Premium design, mobile-first</span><div class="m-hero" style="padding:.8em;margin-top:.6em"><b style="color:#fff;margin:0">Your New Website</b></div></div></div>
+<div class="m-strip"><span>⚡ Faster loading</span><span class="m-cta">Redesign</span></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 07</span>
 <h2>Website Redesign</h2><p class="svc-desc">Your existing website, rebuilt with a modern premium design, faster loading and a layout that works on today’s phones.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Full visual redesign in your brand style</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Mobile-first responsive rebuild</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Speed and accessibility improvements</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Content reorganised for clarity</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Existing pages and links preserved where possible</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> An old, slow website becomes a modern asset customers enjoy using.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Website%20Redesign">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Website%20Redesign.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article><article class="svc-detail reveal" id="maintenance">
-<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner">
-<svg class="svc-big-icon" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>
-<div class="mock-line" style="width:62%"></div><div class="mock-line" style="width:44%"></div>
-<span class="ws-btn svc-demo-btn">DESIGN. DEVELOP. GROW.</span></div></div>
+<div class="svc-visual" aria-hidden="true"><div class="svc-visual-inner"><div class="mock mock--lg mock--maintenance" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourwebsite.com/admin</span></div><div class="mock-body">
+<div class="m-nav"><span class="m-logo"><b>✓</b>Website Care</span><span class="m-cta" style="margin-left:auto;background:#0E9F6E">All Healthy</span></div>
+<div class="m-box"><span class="m-check">✓</span> <b style="display:inline">Content &amp; photo updates</b><br><span class="m-check">✓</span> <b style="display:inline">Bug fixes &amp; link checks</b><br><span class="m-check">✓</span> <b style="display:inline">Speed improvements</b></div>
+<div class="m-row"><div class="m-stat"><b>99</b><span>Speed Score</span></div><div class="m-stat"><b>24/7</b><span>Monitoring</span></div><div class="m-stat"><b>0</b><span>Broken Links</span></div></div>
+</div></div></div></div>
 <div class="svc-content"><span class="eyebrow">Service 08</span>
 <h2>Website Maintenance</h2><p class="svc-desc">Ongoing care for your website — updates, fixes and improvements from the developer who knows your site.</p>
 <h3 class="svc-sub">Key features</h3><ul class="check-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Content and photo updates</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Bug fixes and broken-link checks</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Speed and security improvements</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>New pages and features when you grow</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Direct support on Telegram</li></ul>
 <div class="benefit-box"><strong>What you gain:</strong> Your website stays fresh, fast and working — without you worrying about the technical side.</div>
 <div class="svc-actions"><a class="btn btn--primary" href="contact.html?service=Website%20Maintenance">Request This Service <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="btn btn--outline" href="https://t.me/Hunter_1B4H14?text=Hello%20Ibrahim%20Web%20Studio%2C%20I%20am%20interested%20in%20Website%20Maintenance.%20Please%20send%20me%20details%20and%20a%20quote." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Ask on Telegram</a></div></div></article>
+</div></section>
+<section class="section" id="why-choose-us"><div class="container">
+<div class="section-head reveal"><span class="eyebrow">Why Choose Us</span><h2>Built carefully, communicated honestly</h2><p>No invented statistics, no false promises — just professional work you can preview and verify.</p></div>
+<div class="why-grid"><article class="why-card reveal"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-devices"/></svg></span><h3>Responsive Development</h3><p>Every website is designed mobile-first and checked at phone, tablet and desktop widths before delivery.</p></article><article class="why-card reveal"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-code"/></svg></span><h3>Clean & Maintainable Code</h3><p>Semantic HTML, organised CSS and vanilla JavaScript — no heavy frameworks, easy to update later.</p></article><article class="why-card reveal"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Performance Optimization</h3><p>Lightweight pages with optimised images and no unnecessary libraries, so your site loads fast.</p></article><article class="why-card reveal"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><h3>User-Friendly Design</h3><p>Clear layout, readable typography and simple navigation your customers understand instantly.</p></article><article class="why-card reveal"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Security-Conscious Development</h3><p>Safe coding practices, protected forms and no exposed secrets — built carefully from the start.</p></article><article class="why-card reveal"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-headset"/></svg></span><h3>Reliable Support</h3><p>Talk directly with the developer on Telegram for updates, fixes and honest advice after launch.</p></article></div>
+</div></section>
+<section class="section" id="our-process"><div class="container">
+<div class="section-head reveal"><span class="eyebrow">Our Process</span><h2>From first message to launch</h2><p>A clear four-step process, so you always know what happens next.</p></div>
+<div class="proc-grid"><article class="proc-step reveal"><span class="num">01</span><h3>Discovery & Requirements</h3><p>We learn about your business, goals, customers and the pages you need.</p></article><article class="proc-step reveal"><span class="num">02</span><h3>Planning & Design</h3><p>Structure and design are planned together — you preview before development.</p></article><article class="proc-step reveal"><span class="num">03</span><h3>Development & Testing</h3><p>Clean code brings the design to life, tested on real screen sizes.</p></article><article class="proc-step reveal"><span class="num">04</span><h3>Delivery & Support</h3><p>Your website goes live, with guidance and support after launch.</p></article></div>
+</div></section>
+<section class="section" id="tech-stack"><div class="container">
+<div class="section-head reveal"><span class="eyebrow">Technology</span><h2>Proven, lightweight technology</h2><p>Only tools we genuinely use on client projects — fast to load and simple to maintain.</p></div>
+<div class="tech-badges reveal"><span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span><span class="tech-badge">Responsive Design</span><span class="tech-badge">GitHub Pages</span><span class="tech-badge">SEO Metadata</span><span class="tech-badge">Web Accessibility</span><span class="tech-badge">Bilingual EN / বাংলা</span><span class="tech-badge">Telegram Integration</span><span class="tech-badge">Performance Optimization</span></div>
+</div></section>
+<section class="section" id="services-faq"><div class="container">
+<div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
+<div class="faq-wrap">
+<div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false" aria-controls="svc-faq-a-1">How do I request a website?<svg aria-hidden="true"><use href="#i-plus"/></svg></button><div class="faq-a" id="svc-faq-a-1">Send the inquiry form on our contact page or message us on Telegram with a few words about your business. We reply with a clear recommendation and quote before any work begins.</div></div>
+<div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false" aria-controls="svc-faq-a-2">How long does development take?<svg aria-hidden="true"><use href="#i-plus"/></svg></button><div class="faq-a" id="svc-faq-a-2">It depends on the size and features of your project. You receive a clear timeline confirmed before we start, and a working preview to check before delivery.</div></div>
+<div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false" aria-controls="svc-faq-a-3">Will my website work on mobile?<svg aria-hidden="true"><use href="#i-plus"/></svg></button><div class="faq-a" id="svc-faq-a-3">Yes. Every website is designed mobile-first and tested at common phone, tablet and desktop widths, so it looks and works correctly on every device.</div></div>
+<div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false" aria-controls="svc-faq-a-4">Can I request a website redesign?<svg aria-hidden="true"><use href="#i-plus"/></svg></button><div class="faq-a" id="svc-faq-a-4">Yes. We rebuild existing websites with a modern premium design, faster loading and a layout that works on today's phones — keeping your content and brand identity.</div></div>
+<div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false" aria-controls="svc-faq-a-5">Do you provide maintenance?<svg aria-hidden="true"><use href="#i-plus"/></svg></button><div class="faq-a" id="svc-faq-a-5">Yes. Ongoing maintenance covers content updates, photo changes, bug fixes, speed improvements and new features as your business grows.</div></div>
+<div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false" aria-controls="svc-faq-a-6">How can I contact Ibrahim Web Studio?<svg aria-hidden="true"><use href="#i-plus"/></svg></button><div class="faq-a" id="svc-faq-a-6">Message us directly on Telegram at <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener noreferrer">@Hunter_1B4H14</a> or use the project inquiry form on the contact page — you will talk with the developer building your website.</div></div>
+</div>
+</div></section>
+<section class="section"><div class="container">
+<div class="final-cta reveal"><span class="eyebrow">Start Today</span><h2>Ready to Build Something Exceptional?</h2><p>Tell us about your project and get an honest recommendation and quote — before any work begins.</p>
+<div class="hero-actions"><a class="btn btn--primary" href="contact.html#inquiry">Start Your Project</a><a class="btn btn--ghost-light" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-telegram"/></svg>Contact Us on Telegram</a></div></div>
+</div></section>
+<section class="section"><div class="container">
 <div class="quote-box reveal" style="margin-top:3rem"><div>
 <span class="eyebrow">Not sure which service fits?</span>
 <h2>Tell us your goal — we will recommend honestly</h2>
