@@ -327,16 +327,14 @@
     var inqFields = {
       name:    { el: document.getElementById("cName"),    max: 80,   required: true,
                  labelKey: "lblName" },
-      email:   { el: document.getElementById("cEmail"),   max: 120,  required: true,
+      email:   { el: document.getElementById("cEmail"),   max: 120,  required: false,
                  labelKey: "lblEmail", email: true },
-      org:     { el: document.getElementById("cOrg"),     max: 120,  required: false,
-                 labelKey: "lblOrg" },
+      telegram:{ el: document.getElementById("cTelegram"),max: 60,   required: false,
+                 labelKey: "lblTelegram" },
       service: { el: document.getElementById("cService"), max: 60,   required: true,
                  labelKey: "lblService" },
       budget:  { el: document.getElementById("cBudget"),  max: 60,   required: false,
                  labelKey: "lblBudget" },
-      timeline:{ el: document.getElementById("cTimeline"),max: 60,   required: false,
-                 labelKey: "lblTimeline" },
       desc:    { el: document.getElementById("cDesc"),    max: 1500, required: true,
                  labelKey: "lblDesc", min: 10 }
     };
@@ -414,13 +412,12 @@
         "Hello Ibrahim Web Studio,",
         "",
         "New Project Inquiry",
-        "Name: " + d.name,
-        "Email: " + d.email
+        "Name: " + d.name
       ];
-      if (d.org) lines.push("Business / Organization: " + d.org);
+      if (d.email) lines.push("Email: " + d.email);
+      if (d.telegram) lines.push("Telegram: " + d.telegram);
       lines.push("Service Required: " + d.service);
       if (d.budget) lines.push("Budget: " + d.budget);
-      if (d.timeline) lines.push("Timeline: " + d.timeline);
       lines.push("Preferred Contact: " + d.method);
       lines.push("", "Project Description:", d.desc, "",
         "Please send me a quote. Thank you.");
