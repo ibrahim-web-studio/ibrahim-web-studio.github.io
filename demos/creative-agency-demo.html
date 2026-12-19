@@ -1,0 +1,1096 @@
+<!doctype html>
+<!--
+  ============================================================
+  © 2026 IBRAHIM WEB STUDIO — All Rights Reserved.
+  DEMO CONCEPT: Premium Creative Digital Agency landing page.
+  This is a portfolio demo exploring a matte black / blood-red
+  direction. It is not the live studio homepage.
+  Official website: https://ibrahim-web-studio.github.io/
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<meta name="author" content="IBRAHIM WEB STUDIO">
+<meta name="copyright" content="© 2026 IBRAHIM WEB STUDIO — All rights reserved. Unauthorized copying, modification or reuse is strictly prohibited.">
+<meta name="description" content="IBRAHIM WEB STUDIO — premium creative digital agency demo concept. Website development, UI/UX design, cyber security, digital marketing, brand identity and SEO optimization.">
+<title>IBRAHIM WEB STUDIO — Creative Digital Agency (Demo Concept)</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --black:#0a0a0b; --coal:#101012; --panel:#151517; --panel2:#1b1b1e;
+  --line:#26262a; --line2:#34343a;
+  --red:#c8102e; --blood:#8f0a20; --red-bright:#e8263f;
+  --text:#f5f3f1; --muted:#b8b3ae; --faint:#8a8580;
+  --radius:18px; --radius-lg:26px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--black);color:var(--text);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{scroll-margin-top:96px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--red);color:#fff;padding:10px 18px;z-index:200;border-radius:0 0 12px 0;font-weight:700}
+.skip:focus{left:0}
+
+/* Demo pill */
+.demo-pill{position:fixed;left:14px;bottom:14px;z-index:90;background:rgba(10,10,11,.9);border:1px solid var(--line2);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.14em;padding:8px 14px;border-radius:999px;pointer-events:none}
+.demo-pill b{color:var(--red-bright)}
+
+/* Header */
+header{position:sticky;top:0;z-index:80;background:rgba(10,10,11,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;line-height:1.15}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--red-bright),var(--blood));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;box-shadow:0 8px 24px rgba(200,16,46,.45)}
+.logo .name{font-weight:900;letter-spacing:.04em;font-size:16px}
+.logo .name span{color:var(--red-bright)}
+.logo .sub{display:block;font-size:9px;font-weight:700;letter-spacing:.32em;color:var(--muted)}
+nav.main{display:flex;gap:2px;margin:0 auto}
+nav.main a{text-decoration:none;font-size:14.5px;font-weight:600;color:#d8d3ce;padding:9px 12px;border-radius:10px;white-space:nowrap}
+nav.main a:hover{color:#fff;background:var(--panel2)}
+nav.main a.active{color:#fff;background:rgba(200,16,46,.18);box-shadow:inset 0 0 0 1px rgba(232,38,63,.45)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.hamburger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);align-items:center;justify-content:center}
+.mobile-menu{border-top:1px solid var(--line);padding-top:10px;padding-bottom:16px}
+.mobile-menu a{display:block;text-decoration:none;font-weight:600;padding:12px 4px;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 26px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .15s,border-color .15s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-red{background:linear-gradient(135deg,var(--red-bright),var(--blood));color:#fff;box-shadow:0 12px 32px rgba(200,16,46,.4)}
+.btn-red:hover{background:linear-gradient(135deg,#f02c47,var(--red))}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--red-bright)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1000px 560px at 88% -12%,rgba(200,16,46,.38),transparent 60%),
+  radial-gradient(760px 480px at -12% 112%,rgba(143,10,32,.3),transparent 60%),
+  linear-gradient(180deg,#0d0d0f,#0a0a0b)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,38,63,.7),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:84px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.26em;color:var(--red-bright);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(40px,6.2vw,74px);line-height:1.03;margin:18px 0;font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--red-bright);text-shadow:0 0 34px rgba(232,38,63,.55)}
+.hero p.lead{color:var(--muted);font-size:17.5px;max-width:54ch;margin:0 0 32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-points div b{display:block;font-size:15.5px}
+.hero-points div span{font-size:13px;color:var(--faint)}
+.hero-art{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.hero-tag{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;padding:7px 12px;border-radius:999px;z-index:2}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(10,10,11,.88);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;z-index:2}
+.hero-badge b{display:block;font-size:15px}
+.hero-badge span{font-size:12.5px;color:var(--muted)}
+
+/* Sections */
+.section{padding-top:76px;padding-bottom:76px}
+.section.alt{background:var(--coal);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:14px 0 12px;font-weight:900;letter-spacing:-.015em}
+.sec-head h2 em{font-style:normal;color:var(--red-bright)}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(232,38,63,.55);transform:translateY(-3px)}
+.card .icon{width:52px;height:52px;border-radius:14px;background:rgba(200,16,46,.14);border:1px solid rgba(232,38,63,.4);display:flex;align-items:center;justify-content:center;color:var(--red-bright);margin-bottom:18px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.16em;padding:5px 10px;border-radius:999px;background:rgba(200,16,46,.16);color:var(--red-bright);border:1px solid rgba(232,38,63,.4);text-transform:uppercase}
+
+/* Accordion (services + FAQ) */
+.acc-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s}
+.acc-item.open{border-color:rgba(232,38,63,.55)}
+.acc-btn{width:100%;background:none;border:0;color:var(--text);text-align:left;display:flex;align-items:center;gap:16px;padding:22px 24px}
+.acc-btn .icon{width:48px;height:48px;flex:none;border-radius:13px;background:rgba(200,16,46,.14);border:1px solid rgba(232,38,63,.4);display:flex;align-items:center;justify-content:center;color:var(--red-bright)}
+.acc-btn .t{flex:1;min-width:0}
+.acc-btn .t b{display:block;font-size:18px}
+.acc-btn .t span{color:var(--muted);font-size:14px}
+.acc-btn .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;transition:transform .25s;color:var(--red-bright);font-weight:800}
+.acc-item.open .chev{transform:rotate(45deg)}
+.acc-panel{padding:0 24px 24px 88px;color:var(--muted);font-size:15px}
+.acc-panel ul{margin:10px 0 0;padding-left:18px}
+.acc-panel li{margin:5px 0}
+.acc-panel li::marker{color:var(--red-bright)}
+.faq .acc-panel{padding-left:24px}
+.faq .acc-btn .t b{font-size:16.5px}
+
+/* About / why */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-art{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.check-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.check-list li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.check-list b{color:var(--text)}
+.tick{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(200,16,46,.16);border:1px solid rgba(232,38,63,.45);color:var(--red-bright);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-top:2px}
+
+/* Portfolio */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;transition:all .15s}
+.chip:hover{color:#fff;border-color:var(--red-bright)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--red-bright),var(--blood));color:#fff;border-color:transparent}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.work:hover{border-color:rgba(232,38,63,.55);transform:translateY(-3px)}
+.work .art{aspect-ratio:16/9}
+.work .in{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.work h3{margin:0;font-size:18.5px}
+.work p{color:var(--muted);margin:0;font-size:14.5px;flex:1}
+.work a.more{color:var(--red-bright);font-weight:800;text-decoration:none;font-size:14.5px}
+.work a.more:hover{text-decoration:underline;text-underline-offset:3px}
+.result-note{color:var(--faint);font-size:14px;margin:0 0 18px}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;position:relative}
+.step .num{font-size:34px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--red-bright);line-height:1;margin-bottom:14px}
+.step h3{margin:0 0 7px;font-size:16.5px}
+.step p{color:var(--muted);margin:0;font-size:13.5px}
+
+/* Expertise */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,rgba(200,16,46,.16),var(--panel) 55%);border:1px solid rgba(232,38,63,.4);border-radius:var(--radius-lg);padding:32px;margin-bottom:18px}
+.avatar{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2a2e,#101012);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;box-shadow:0 0 40px rgba(200,16,46,.4)}
+.founder h3{margin:0 0 4px;font-size:24px}
+.founder .role{color:var(--red-bright);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.founder p{color:var(--muted);margin:10px 0 0;max-width:62ch}
+
+/* Achievements */
+.achieve{text-align:left}
+.achieve .big{font-size:21px;font-weight:900;line-height:1.25;margin-bottom:8px}
+.achieve .big span{color:var(--red-bright)}
+
+/* Testimonials slider */
+.slider{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:44px 48px;overflow:hidden}
+.slider::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% -20%,rgba(200,16,46,.22),transparent 60%);pointer-events:none}
+.slide{display:none;position:relative}
+.slide.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide blockquote{margin:0;font-size:clamp(19px,2.6vw,25px);line-height:1.5;font-weight:600}
+.slide .who{margin-top:22px;color:var(--muted);font-size:14.5px}
+.slide .who b{color:var(--text)}
+.slider-nav{display:flex;align-items:center;gap:14px;margin-top:30px;position:relative}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:18px;display:flex;align-items:center;justify-content:center}
+.arrow:hover{border-color:var(--red-bright);color:var(--red-bright)}
+.dots{display:flex;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:var(--line2);padding:0}
+.dot[aria-current="true"]{background:var(--red-bright);box-shadow:0 0 12px rgba(232,38,63,.7)}
+
+/* Pricing */
+.price-card{display:flex;flex-direction:column}
+.price-card .tag{align-self:flex-start}
+.price-card.featured{border-color:rgba(232,38,63,.65);background:linear-gradient(180deg,rgba(200,16,46,.14),var(--panel) 60%);box-shadow:0 18px 44px rgba(200,16,46,.22)}
+.price-card .quote{font-size:22px;font-weight:900;margin:14px 0 4px}
+.price-card .quote span{color:var(--red-bright)}
+.price-card ul{list-style:none;margin:18px 0 26px;padding:0;display:grid;gap:11px;color:var(--muted);font-size:14.5px;flex:1}
+.price-card li{display:flex;gap:10px;align-items:flex-start}
+.price-card li::before{content:"✓";color:var(--red-bright);font-weight:900}
+
+/* Contact + newsletter */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact-links{display:grid;gap:14px;margin-top:26px}
+.contact-link{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;transition:border-color .2s}
+.contact-link:hover{border-color:rgba(232,38,63,.6)}
+.contact-link .icon{width:46px;height:46px;flex:none;border-radius:13px;background:rgba(200,16,46,.14);border:1px solid rgba(232,38,63,.4);display:flex;align-items:center;justify-content:center;color:var(--red-bright)}
+.contact-link b{display:block}
+.contact-link span{color:var(--muted);font-size:14px;word-break:break-all}
+form .field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+input[type=text],input[type=email],select,textarea{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:13px 16px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+[aria-invalid="true"]{border-color:var(--red-bright)!important}
+.error{color:#ff7a8c;font-size:13.5px;margin:6px 0 0}
+.form-note{color:var(--faint);font-size:13.5px;margin-top:14px}
+.form-status{border-radius:14px;padding:16px 18px;margin-top:18px;font-size:15px}
+.form-status.ok{background:rgba(200,16,46,.12);border:1px solid rgba(232,38,63,.5)}
+.newsletter{background:linear-gradient(120deg,var(--blood),var(--red) 55%,#5c0615);border-radius:var(--radius-lg);padding:46px 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.newsletter h2{margin:0 0 10px;font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:900}
+.newsletter p{margin:0;color:rgba(255,255,255,.88)}
+.newsletter form{display:flex;gap:10px}
+.newsletter input{flex:1;min-width:0;background:rgba(10,10,11,.55);border:1px solid rgba(255,255,255,.35);color:#fff}
+.newsletter input::placeholder{color:rgba(255,255,255,.65)}
+.newsletter .btn{background:#fff;color:var(--blood)}
+.newsletter .error{color:#ffe1e6}
+.newsletter .form-status{background:rgba(10,10,11,.5);border:1px solid rgba(255,255,255,.4);color:#fff}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:#080809;padding-top:60px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
+footer h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;color:#fff}
+footer p{color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:36ch}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-links a{color:var(--muted);text-decoration:none;font-size:14.5px}
+.foot-links a:hover{color:var(--red-bright)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:22px;padding-bottom:30px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+.to-top{position:fixed;right:16px;bottom:16px;z-index:90;width:46px;height:46px;border-radius:50%;border:1px solid rgba(232,38,63,.55);background:rgba(21,21,23,.92);color:#fff;font-size:18px;display:none;align-items:center;justify-content:center}
+.to-top.show{display:flex}
+
+/* Reveal */
+html.anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+html.anim .reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:1080px){
+  nav.main{display:none}
+  .hamburger{display:inline-flex}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:60px;gap:38px}
+  .about-grid,.contact-grid,.newsletter{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .section{padding-top:56px;padding-bottom:56px}
+  .slider{padding:34px 26px}
+  .newsletter{padding:36px 26px}
+}
+@media(max-width:620px){
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .acc-panel{padding-left:24px}
+  .founder{grid-template-columns:1fr;text-align:left;padding:26px}
+  .newsletter form{flex-direction:column}
+  .newsletter .btn{width:100%}
+  .nav .btn{display:none}
+  .hero-points{gap:18px}
+  .demo-pill{font-size:10px;left:10px;bottom:10px}
+}
+@media(max-width:420px){
+  .grid-4{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .logo .name{font-size:14px}
+  .wrap{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-pill" aria-hidden="true"><b>DEMO CONCEPT</b> · IBRAHIM WEB STUDIO</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="IBRAHIM WEB STUDIO — home">
+      <span class="logo-mark" aria-hidden="true">IW</span>
+      <span><span class="name">IBRAHIM <span>WEB</span> STUDIO</span><span class="sub">CREATIVE DIGITAL AGENCY</span></span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-red btn-sm" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Start a Project</a>
+      <button class="hamburger" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu wrap" id="mobileMenu" aria-label="Mobile" hidden>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Packages</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Telegram — @Hunter_1B4H14</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- 2. Hero -->
+<section class="hero" id="top" aria-label="IBRAHIM WEB STUDIO introduction">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Creative Digital Agency · Demo Concept</span>
+      <h1>We design. We develop. <em>Brands grow.</em></h1>
+      <p class="lead">IBRAHIM WEB STUDIO builds premium websites, bold brand identities and secure digital products for businesses that want to look world-class online — designed, developed and delivered end to end.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="#work">See Our Work</a>
+        <a class="btn btn-ghost" href="#contact">Book a Consultation</a>
+      </div>
+      <div class="hero-points">
+        <div><b>Real client websites</b><span>Delivered &amp; live</span></div>
+        <div><b>EN / বাংলা</b><span>Bilingual builds</span></div>
+        <div><b>Security-first</b><span>Built by a bug hunter</span></div>
+      </div>
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of a creative studio workspace with design screens glowing red">
+      <span class="hero-tag">DEMO CONCEPT</span>
+      <svg viewBox="0 0 640 560" width="640" height="560" aria-hidden="true">
+        <defs>
+          <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c20"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
+          <linearGradient id="hred" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8263f"/><stop offset="1" stop-color="#8f0a20"/></linearGradient>
+          <radialGradient id="hglow" cx=".78" cy=".16" r=".75"><stop offset="0" stop-color="#c8102e" stop-opacity=".55"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="640" height="560" fill="url(#hbg)"/>
+        <rect width="640" height="560" fill="url(#hglow)"/>
+        <circle cx="520" cy="96" r="54" fill="none" stroke="#e8263f" stroke-width="2" opacity=".7"/>
+        <circle cx="520" cy="96" r="34" fill="none" stroke="#e8263f" stroke-width="1.5" opacity=".45"/>
+        <rect x="70" y="96" width="360" height="252" rx="16" fill="#141417" stroke="#34343a" stroke-width="2"/>
+        <rect x="70" y="96" width="360" height="40" rx="16" fill="#1b1b1e"/>
+        <circle cx="96" cy="116" r="6" fill="#e8263f"/><circle cx="118" cy="116" r="6" fill="#f5f3f1" opacity=".5"/><circle cx="140" cy="116" r="6" fill="#f5f3f1" opacity=".3"/>
+        <rect x="96" y="162" width="180" height="20" rx="6" fill="#f5f3f1"/>
+        <rect x="96" y="194" width="120" height="20" rx="6" fill="url(#hred)"/>
+        <rect x="96" y="232" width="250" height="11" rx="5" fill="#8a8580"/>
+        <rect x="96" y="254" width="210" height="11" rx="5" fill="#5c5854"/>
+        <rect x="96" y="288" width="118" height="36" rx="10" fill="url(#hred)"/>
+        <rect x="226" y="288" width="118" height="36" rx="10" fill="none" stroke="#34343a" stroke-width="2"/>
+        <rect x="228" y="348" width="44" height="34" fill="#26262a"/>
+        <rect x="176" y="382" width="148" height="12" rx="6" fill="#34343a"/>
+        <rect x="452" y="196" width="118" height="238" rx="20" fill="#141417" stroke="#34343a" stroke-width="2"/>
+        <rect x="468" y="222" width="86" height="66" rx="10" fill="url(#hred)" opacity=".9"/>
+        <rect x="468" y="304" width="86" height="10" rx="5" fill="#f5f3f1"/>
+        <rect x="468" y="324" width="62" height="10" rx="5" fill="#8a8580"/>
+        <rect x="468" y="352" width="86" height="34" rx="9" fill="none" stroke="#e8263f" stroke-width="2"/>
+        <rect x="496" y="402" width="30" height="5" rx="2.5" fill="#34343a"/>
+        <path d="M60 478h520" stroke="#34343a" stroke-width="3" stroke-linecap="round"/>
+        <rect x="96" y="440" width="150" height="14" rx="7" fill="#26262a"/>
+        <circle cx="128" cy="452" r="26" fill="#1b1b1e" stroke="#e8263f" stroke-width="2"/>
+        <path d="M118 452l8 8 14-16" stroke="#e8263f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="300" y="428" width="96" height="50" rx="12" fill="#141417" stroke="#34343a" stroke-width="2"/>
+        <path d="M318 453l14-12 14 20 12-14 20 18" stroke="#e8263f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="hero-badge"><b>Design. Develop. Grow.</b><span>Demo lookbook · Agency concept</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Services -->
+<section class="section" id="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2 id="services-h">Services built to <em>move brands</em> forward</h2>
+      <p>Six focused services, one accountable studio. Tap any service to see exactly what is included.</p>
+    </div>
+    <div class="grid grid-2" id="serviceList"></div>
+  </div>
+</section>
+
+<!-- 4. About -->
+<section class="section alt" id="about" aria-labelledby="about-h">
+  <div class="wrap about-grid">
+    <div class="about-art reveal" role="img" aria-label="Illustration of the studio design process on a dark board with red accents">
+      <svg viewBox="0 0 640 500" width="640" height="500" aria-hidden="true">
+        <defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1b1e"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient>
+        <linearGradient id="ared" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8263f"/><stop offset="1" stop-color="#8f0a20"/></linearGradient></defs>
+        <rect width="640" height="500" fill="url(#abg)"/>
+        <circle cx="110" cy="90" r="130" fill="#c8102e" opacity=".14"/>
+        <rect x="70" y="70" width="500" height="360" rx="20" fill="#121214" stroke="#34343a" stroke-width="2"/>
+        <rect x="104" y="106" width="200" height="24" rx="7" fill="#f5f3f1"/>
+        <rect x="104" y="144" width="140" height="24" rx="7" fill="url(#ared)"/>
+        <g fill="#26262a" stroke="#34343a"><rect x="104" y="204" width="128" height="150" rx="14"/><rect x="256" y="204" width="128" height="150" rx="14"/><rect x="408" y="204" width="128" height="150" rx="14"/></g>
+        <circle cx="168" cy="252" r="24" fill="none" stroke="#e8263f" stroke-width="3"/>
+        <path d="M156 252l9 9 16-18" stroke="#e8263f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="282" y="232" width="76" height="12" rx="6" fill="#f5f3f1"/><rect x="282" y="258" width="56" height="12" rx="6" fill="#8a8580"/><rect x="282" y="284" width="66" height="12" rx="6" fill="#5c5854"/>
+        <path d="M432 322l26-34 22 24 18-16 22 26z" fill="url(#ared)"/>
+        <rect x="104" y="380" width="432" height="10" rx="5" fill="#26262a"/>
+        <rect x="104" y="380" width="300" height="10" rx="5" fill="url(#ared)"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About The Agency</span>
+      <h2 id="about-h" style="font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:14px 0 12px;font-weight:900">A small studio with a <span style="color:var(--red-bright)">serious standard</span></h2>
+      <p style="color:var(--muted);margin:0">IBRAHIM WEB STUDIO is founded by DARK IBRAHIM, a cyber security expert and bug hunter who builds websites with the same discipline used to test them. Every project is designed, developed, checked on real phones and delivered ready to grow — no templates passed off as custom work, no fake numbers.</p>
+      <ul class="check-list">
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Real delivered work</b> — live client websites you can open and verify yourself.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Bilingual by default</b> — English and বাংলা interfaces for local and global audiences.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Security reviewed</b> — every build checked with a bug hunter's eye before handover.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Honest process</b> — clear scope, preview before launch, nothing published without your approval.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Why choose us -->
+<section class="section" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 id="why-h">Why brands choose <em>this studio</em></h2>
+      <p>Premium design is only half the job. The other half is trust, speed and work that keeps performing after launch day.</p>
+    </div>
+    <div class="grid grid-4">
+      <article class="card reveal"><div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Security-First Builds</h3><p>Founded by a cyber security expert — forms, links and structure are reviewed before anything goes live.</p></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Phone-First Design</h3><p>Most visitors arrive on mobile, so every layout is designed and checked at real phone widths first.</p></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div><h3>Fast, Light Pages</h3><p>Clean code and optimized assets keep pages quick on everyday connections — no heavy page builders.</p></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></div><h3>Preview Before Launch</h3><p>You see and approve the real preview first. Nothing is published, priced or changed without your word.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Portfolio -->
+<section class="section alt" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Featured Portfolio</span>
+      <h2 id="work-h">Real work, <em>clearly labelled</em></h2>
+      <p>Delivered client websites and studio products, alongside demo concepts that are always marked as demos. Filter by type to explore.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All Work</button>
+      <button class="chip" type="button" data-filter="website" aria-pressed="false">Client Websites</button>
+      <button class="chip" type="button" data-filter="product" aria-pressed="false">Studio Product</button>
+      <button class="chip" type="button" data-filter="demo" aria-pressed="false">Demo Concepts</button>
+    </div>
+    <p class="result-note" id="workCount" aria-live="polite"></p>
+    <div class="grid grid-3" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- 7. Process -->
+<section class="section" id="process" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Development Process</span>
+      <h2 id="process-h">From first message to <em>launch day</em></h2>
+      <p>A clear five-step process, so you always know what is happening and what happens next.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="num" aria-hidden="true">01</div><h3>Discover</h3><p>We talk through your business, audience and goals — scope is agreed in plain words first.</p></article>
+      <article class="step reveal"><div class="num" aria-hidden="true">02</div><h3>Design</h3><p>A visual direction and page designs you can review on your own phone before any build.</p></article>
+      <article class="step reveal"><div class="num" aria-hidden="true">03</div><h3>Develop</h3><p>Clean, fast, responsive code — bilingual where needed, accessible by default.</p></article>
+      <article class="step reveal"><div class="num" aria-hidden="true">04</div><h3>Review &amp; Secure</h3><p>Every button, form and layout is tested, with a security review before handover.</p></article>
+      <article class="step reveal"><div class="num" aria-hidden="true">05</div><h3>Launch &amp; Grow</h3><p>Search Console setup, sitemap submission and indexing request handled by our team.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Team / expertise -->
+<section class="section alt" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Team / Expertise</span>
+      <h2 id="team-h">Led by the founder, <em>backed by expertise</em></h2>
+      <p>No invented team photos or borrowed credentials — the studio is founder-led, with deep expertise across four disciplines.</p>
+    </div>
+    <div class="founder reveal">
+      <div class="avatar" aria-hidden="true">DI</div>
+      <div>
+        <span class="role">Founder</span>
+        <h3>DARK IBRAHIM</h3>
+        <p>Cyber security expert and bug hunter, founder of IBRAHIM WEB STUDIO. Six years in cyber security, building and teaching in his own lab — now bringing that same standard to client websites, products and brands.</p>
+      </div>
+    </div>
+    <div class="grid grid-4">
+      <article class="card reveal"><h3>Web Development</h3><p>Fast, responsive, GitHub Pages-ready websites and web products with clean, maintainable code.</p></article>
+      <article class="card reveal"><h3>Cyber Security</h3><p>Security review, hardening guidance and a bug hunter's mindset on every build.</p></article>
+      <article class="card reveal"><h3>UI/UX &amp; Brand</h3><p>Bold visual identity, premium layouts and interfaces designed phone-first.</p></article>
+      <article class="card reveal"><h3>SEO &amp; Growth</h3><p>Search Console verification, sitemap submission and indexing requests done properly.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Achievements -->
+<section class="section" id="achievements" aria-labelledby="ach-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Achievements</span>
+      <h2 id="ach-h">Proof you can <em>open and check</em></h2>
+      <p>No invented statistics. These are verifiable milestones from the studio's real work.</p>
+    </div>
+    <div class="grid grid-4">
+      <article class="card achieve reveal"><div class="big">Live <span>hospital websites</span></div><p>Two eye hospital websites designed, delivered and hosted for real clients.</p></article>
+      <article class="card achieve reveal"><div class="big">A shipped <span>web product</span></div><p>ProfitPilot BD — a business web app built and released by the studio.</p></article>
+      <article class="card achieve reveal"><div class="big">Bilingual <span>EN / বাংলা</span></div><p>The studio site and client builds serve both English and Bengali audiences.</p></article>
+      <article class="card achieve reveal"><div class="big">Security <span>at the core</span></div><p>Open-source security tools and a bug hunting background behind every project.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Testimonials -->
+<section class="section alt" id="testimonials" aria-labelledby="testi-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Client Testimonials</span>
+      <h2 id="testi-h">What clients <em>will say</em></h2>
+      <p>Sample testimonial copy for this demo concept — clearly labelled, never presented as real client reviews.</p>
+    </div>
+    <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="Sample testimonials">
+      <div id="slides"></div>
+      <div class="slider-nav">
+        <button class="arrow" id="prevBtn" type="button" aria-label="Previous testimonial">←</button>
+        <div class="dots" id="dots" role="group" aria-label="Choose testimonial"></div>
+        <button class="arrow" id="nextBtn" type="button" aria-label="Next testimonial">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Pricing / packages -->
+<section class="section" id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Service Packages</span>
+      <h2 id="pricing-h">Clear scope, <em>custom quote</em></h2>
+      <p>Every business is different, so packages are scoped to your needs. No fixed price list — you receive a custom quote after a short consultation.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card price-card reveal">
+        <span class="tag">Launch</span>
+        <div class="quote">Custom quote <span>— contact for pricing</span></div>
+        <p>For new businesses that need a strong first website.</p>
+        <ul>
+          <li>Premium landing or business website</li>
+          <li>Mobile-first responsive design</li>
+          <li>Contact and inquiry setup</li>
+          <li>Basic SEO structure</li>
+          <li>Preview approval before launch</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Request This Package</a>
+      </article>
+      <article class="card price-card featured reveal">
+        <span class="tag">Growth · Most Requested</span>
+        <div class="quote">Custom quote <span>— contact for pricing</span></div>
+        <p>For growing brands that need design, content and search visibility together.</p>
+        <ul>
+          <li>Multi-page website with portfolio or services</li>
+          <li>Bilingual EN / বাংলা interface</li>
+          <li>Brand identity direction</li>
+          <li>Search Console + sitemap setup by our team</li>
+          <li>Security review before handover</li>
+        </ul>
+        <a class="btn btn-red" href="#contact">Request This Package</a>
+      </article>
+      <article class="card price-card reveal">
+        <span class="tag">Commerce / Product</span>
+        <div class="quote">Custom quote <span>— contact for pricing</span></div>
+        <p>For shops and products that need ordering, catalogues or custom features.</p>
+        <ul>
+          <li>E-commerce or product website</li>
+          <li>Product catalogue and inquiry flow</li>
+          <li>Demo-first approval process</li>
+          <li>Performance and image optimization</li>
+          <li>Launch support and guidance</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Request This Package</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section alt faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-h">Questions, <em>answered honestly</em></h2>
+    </div>
+    <div class="grid" id="faqList" style="gap:14px"></div>
+  </div>
+</section>
+
+<!-- 12. Contact CTA + form -->
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 id="contact-h" style="font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:14px 0 12px;font-weight:900">Let's build your <span style="color:var(--red-bright)">next chapter</span></h2>
+      <p style="color:var(--muted);margin:0">Tell us about your project, or reach the studio directly. The fastest route is Telegram — you will talk with the founder, not a call centre.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4L20.6 3.8c.8-.3 1.5.2 1.3.6z"/></svg></span>
+          <span><b>Telegram</b><span>@Hunter_1B4H14 — direct inquiry</span></span>
+        </a>
+        <a class="contact-link" href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 1.3.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></span>
+          <span><b>GitHub</b><span>github.com/darkibrahim193-tech</span></span>
+        </a>
+        <a class="contact-link" href="https://ibrahim-web-studio.github.io/" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <span><b>Studio Website</b><span>ibrahim-web-studio.github.io</span></span>
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="cName">Your name</label>
+          <input type="text" id="cName" name="name" autocomplete="name" placeholder="e.g. Your full name">
+          <p class="error" id="eName" hidden></p>
+        </div>
+        <div class="field">
+          <label for="cEmail">Email address</label>
+          <input type="email" id="cEmail" name="email" autocomplete="email" placeholder="you@example.com">
+          <p class="error" id="eEmail" hidden></p>
+        </div>
+        <div class="field">
+          <label for="cService">Service you need</label>
+          <select id="cService" name="service">
+            <option value="">Select a service…</option>
+            <option>Website Development</option>
+            <option>UI/UX Design</option>
+            <option>Cyber Security</option>
+            <option>Digital Marketing</option>
+            <option>Brand Identity</option>
+            <option>SEO Optimization</option>
+            <option>Something else</option>
+          </select>
+          <p class="error" id="eService" hidden></p>
+        </div>
+        <div class="field">
+          <label for="cMsg">Project details</label>
+          <textarea id="cMsg" name="message" placeholder="Tell us about your business and what you want to build (at least 20 characters)."></textarea>
+          <p class="error" id="eMsg" hidden></p>
+        </div>
+        <button class="btn btn-red" type="submit" style="width:100%">Send Inquiry</button>
+        <p class="form-note">Demo form: this page has no backend, so nothing is sent to a server. For a real inquiry, message the studio on Telegram.</p>
+        <div class="form-status ok" id="contactStatus" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Newsletter -->
+<section class="section" style="padding-top:0" aria-labelledby="news-h">
+  <div class="wrap">
+    <div class="newsletter reveal">
+      <div>
+        <h2 id="news-h">Studio notes, occasionally.</h2>
+        <p>New demo concepts, launch announcements and practical website tips. No spam, no fake promises.</p>
+      </div>
+      <div>
+        <form id="newsForm" novalidate>
+          <label for="nEmail" class="sr-only" style="position:absolute;left:-9999px">Email address for newsletter</label>
+          <input type="email" id="nEmail" name="newsletter-email" autocomplete="email" placeholder="you@example.com">
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p class="error" id="eNews" hidden></p>
+        <div class="form-status" id="newsStatus" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 14. Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="IBRAHIM WEB STUDIO — back to top">
+          <span class="logo-mark" aria-hidden="true">IW</span>
+          <span><span class="name">IBRAHIM <span>WEB</span> STUDIO</span><span class="sub">CREATIVE DIGITAL AGENCY</span></span>
+        </a>
+        <p>Premium websites, brand identity and security-first digital products. Design. Develop. Grow.</p>
+      </div>
+      <nav aria-label="Footer services">
+        <h3>Services</h3>
+        <ul class="foot-links">
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">Cyber Security</a></li>
+          <li><a href="#services">Digital Marketing</a></li>
+          <li><a href="#services">Brand Identity</a></li>
+          <li><a href="#services">SEO Optimization</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer studio">
+        <h3>Studio</h3>
+        <ul class="foot-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Portfolio</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Packages</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer connect">
+        <h3>Connect</h3>
+        <ul class="foot-links">
+          <li><a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Telegram — @Hunter_1B4H14</a></li>
+          <li><a href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">GitHub — darkibrahim193-tech</a></li>
+          <li><a href="https://ibrahim-web-studio.github.io/" target="_blank" rel="noopener">Studio Website</a></li>
+          <li><a href="shopvista.html">ShopVista Demo</a></li>
+          <li><a href="bizpro.html">BizPro Demo</a></li>
+          <li><a href="eye-hospital-demo.html">Eye Hospital Demo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 IBRAHIM WEB STUDIO — All rights reserved.</span>
+      <span>Demo concept landing page. Sample testimonials; packages are custom-quoted.</span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Mobile menu ---------- */
+var menuBtn = document.getElementById("menuBtn");
+var mobileMenu = document.getElementById("mobileMenu");
+function setMenu(open){
+  mobileMenu.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menuBtn.addEventListener("click", function(){
+  setMenu(mobileMenu.hidden);
+});
+mobileMenu.addEventListener("click", function(e){
+  if (e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !mobileMenu.hidden){ setMenu(false); menuBtn.focus(); }
+});
+
+/* ---------- Active nav highlighting ---------- */
+var navLinks = Array.prototype.slice.call(document.querySelectorAll("nav.main a"));
+var sectionIds = ["services","about","work","process","pricing","faq","contact"];
+if ("IntersectionObserver" in window){
+  var navObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        navLinks.forEach(function(a){
+          a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+        });
+      }
+    });
+  }, {rootMargin: "-40% 0px -55% 0px"});
+  sectionIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) navObs.observe(el);
+  });
+}
+
+/* ---------- Reveal on scroll ---------- */
+var revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduced){
+  document.documentElement.classList.add("anim");
+  var revObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("in"); revObs.unobserve(en.target); }
+    });
+  }, {threshold: 0.12});
+  revealEls.forEach(function(el){ revObs.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add("in"); });
+}
+
+/* ---------- Accordions (services + FAQ) ---------- */
+function buildAccordion(container, items, withIcon){
+  items.forEach(function(item, i){
+    var wrap = document.createElement("article");
+    wrap.className = "acc-item reveal in";
+    var btnId = container.id + "-btn-" + i;
+    var panelId = container.id + "-panel-" + i;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "acc-btn";
+    btn.id = btnId;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", panelId);
+    btn.innerHTML = (withIcon ? '<span class="icon" aria-hidden="true">' + item.icon + "</span>" : "") +
+      '<span class="t"><b></b>' + (item.sub ? "<span></span>" : "") + '</span><span class="chev" aria-hidden="true">+</span>';
+    btn.querySelector("b").textContent = item.title;
+    if (item.sub) btn.querySelector(".t span").textContent = item.sub;
+    var panel = document.createElement("div");
+    panel.className = "acc-panel";
+    panel.id = panelId;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-labelledby", btnId);
+    panel.hidden = true;
+    var p = document.createElement("p");
+    p.style.margin = "0";
+    p.textContent = item.body;
+    panel.appendChild(p);
+    if (item.points){
+      var ul = document.createElement("ul");
+      item.points.forEach(function(pt){
+        var li = document.createElement("li");
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+    }
+    btn.addEventListener("click", function(){
+      var isOpen = wrap.classList.contains("open");
+      Array.prototype.forEach.call(container.children, function(child){
+        child.classList.remove("open");
+        child.querySelector(".acc-btn").setAttribute("aria-expanded", "false");
+        child.querySelector(".acc-panel").hidden = true;
+      });
+      if (!isOpen){
+        wrap.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
+      }
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    container.appendChild(wrap);
+  });
+}
+
+var ICONS = {
+  code: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>',
+  pen: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  shield: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  chart: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  diamond: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l2.5-6M12 21l4-12-2.5-6"/></svg>',
+  search: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
+};
+
+buildAccordion(document.getElementById("serviceList"), [
+  {icon: ICONS.code, title: "Website Development", sub: "Fast, responsive, ready to grow",
+   body: "Premium business, portfolio and e-commerce websites built with clean code — designed phone-first, tested on real devices and delivered ready for visitors.",
+   points: ["Business, portfolio and shop websites", "Bilingual English / বাংলা interfaces", "GitHub Pages-ready delivery", "Contact, inquiry and order flows"]},
+  {icon: ICONS.pen, title: "UI/UX Design", sub: "Interfaces people enjoy using",
+   body: "Bold, modern interface design with strong hierarchy and professional spacing — every screen reviewed at real phone and desktop widths before build.",
+   points: ["Landing page and dashboard design", "Mobile-first responsive layouts", "Design systems and reusable components", "Accessibility-conscious patterns"]},
+  {icon: ICONS.shield, title: "Cyber Security", sub: "A bug hunter's standard",
+   body: "Security review and hardening guidance from a founder with six years in cyber security — so your website launches with confidence, not crossed fingers.",
+   points: ["Website security review", "Form and link safety checks", "Hardening recommendations", "Honest, plain-language reporting"]},
+  {icon: ICONS.chart, title: "Digital Marketing", sub: "Visibility with honesty",
+   body: "Practical promotion support for your launch — clear messaging, shareable pages and campaigns built on real work, never fake followers or invented numbers.",
+   points: ["Launch announcement assets", "Social-ready page design", "Campaign landing pages", "Honest growth guidance"]},
+  {icon: ICONS.diamond, title: "Brand Identity", sub: "A look worth remembering",
+   body: "Logo direction, colour systems and visual identity that make a small business look established — consistent across your website, cards and social pages.",
+   points: ["Logo and monogram direction", "Colour and typography systems", "Social and print-ready assets", "Brand usage guidance"]},
+  {icon: ICONS.search, title: "SEO Optimization", sub: "Found on Google, properly",
+   body: "Technical SEO foundations done by our team: Search Console verification, sitemap submission and indexing requests. Google decides indexing — we set everything up correctly and never promise guaranteed ranking.",
+   points: ["Search Console verification", "Sitemap creation and submission", "Indexing request handling", "Titles, descriptions and structure"]}
+], true);
+
+buildAccordion(document.getElementById("faqList"), [
+  {title: "How much does a website cost?",
+   body: "Packages are custom-quoted after a short consultation, because scope decides the work. Message the studio on Telegram with your idea and you will receive a clear scope and quote before anything begins."},
+  {title: "Can I see the design before launch?",
+   body: "Yes. You receive a real preview to open on your own phone and approve first. Nothing is published, uploaded or changed without your explicit approval."},
+  {title: "Do you build bilingual websites?",
+   body: "Yes — English and বাংলা interfaces are a studio speciality, so local customers and global visitors both feel at home."},
+  {title: "Will my website appear on Google?",
+   body: "Our team handles Search Console verification, sitemap submission and the indexing request. Google makes the final indexing decision, so no honest studio can guarantee ranking — but your setup will be done correctly."},
+  {title: "Is my website secure?",
+   body: "The studio is founded by a cyber security expert and bug hunter. Every build receives a security review of its forms, links and structure before handover."},
+  {title: "How do we start?",
+   body: "Send a Telegram message to @Hunter_1B4H14 with a few lines about your business. You will talk directly with the founder about scope, timeline and next steps."}
+], false);
+
+/* ---------- Portfolio ---------- */
+var WORK = [
+  {cat: "website", tag: "Client Website", title: "Fatikchhari Eye Hospital",
+   desc: "A complete hospital website for a real eye-care client — doctors, services and patient information, delivered and live.",
+   href: "https://ibrahim-web-studio.github.io/portfolio.html", c1: "#e8263f", c2: "#8f0a20", label: "View in Portfolio"},
+  {cat: "website", tag: "Client Website", title: "Chittagong Rural Eye Hospital",
+   desc: "Website for Chittagong Rural Eye Hospital & Phaco Center — a second hospital client delivered by the studio.",
+   href: "https://ibrahim-web-studio.github.io/portfolio.html", c1: "#f5f3f1", c2: "#8a8580", label: "View in Portfolio"},
+  {cat: "product", tag: "Studio Product", title: "ProfitPilot BD",
+   desc: "A business web app designed and shipped by IBRAHIM WEB STUDIO for everyday business management.",
+   href: "https://ibrahim-web-studio.github.io/portfolio.html", c1: "#e8263f", c2: "#3a3a40", label: "View in Portfolio"},
+  {cat: "demo", tag: "Demo Concept", title: "ShopVista E-Commerce Demo",
+   desc: "Premium black and blood-red fashion storefront concept with working filters, search and cart.",
+   href: "shopvista.html", c1: "#c8102e", c2: "#141417", label: "Open Demo"},
+  {cat: "demo", tag: "Demo Concept", title: "BizPro Corporate Demo",
+   desc: "White and royal-blue corporate landing concept with services, projects and consultation flow.",
+   href: "bizpro.html", c1: "#f5f3f1", c2: "#26262a", label: "Open Demo"},
+  {cat: "demo", tag: "Demo Concept", title: "Eye Hospital Demo",
+   desc: "Patient-friendly healthcare landing concept with services, gallery and appointment flow.",
+   href: "eye-hospital-demo.html", c1: "#e8263f", c2: "#1b1b1e", label: "Open Demo"}
+];
+var workGrid = document.getElementById("workGrid");
+var workCount = document.getElementById("workCount");
+function workArt(item){
+  return '<svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true">' +
+    '<rect width="480" height="270" fill="#101012"/>' +
+    '<circle cx="404" cy="40" r="110" fill="' + item.c1 + '" opacity=".16"/>' +
+    '<rect x="52" y="52" width="300" height="166" rx="14" fill="#161619" stroke="#34343a" stroke-width="2"/>' +
+    '<rect x="52" y="52" width="300" height="32" rx="14" fill="#1e1e22"/>' +
+    '<circle cx="74" cy="68" r="5" fill="' + item.c1 + '"/><circle cx="92" cy="68" r="5" fill="#f5f3f1" opacity=".45"/>' +
+    '<rect x="76" y="104" width="150" height="16" rx="5" fill="#f5f3f1"/>' +
+    '<rect x="76" y="130" width="96" height="16" rx="5" fill="' + item.c1 + '"/>' +
+    '<rect x="76" y="160" width="210" height="9" rx="4" fill="#8a8580"/>' +
+    '<rect x="76" y="178" width="92" height="28" rx="8" fill="' + item.c1 + '"/>' +
+    '<rect x="372" y="96" width="62" height="122" rx="12" fill="#161619" stroke="#34343a" stroke-width="2"/>' +
+    '<rect x="384" y="112" width="38" height="34" rx="7" fill="' + item.c2 + '"/>' +
+    '<rect x="384" y="158" width="38" height="8" rx="4" fill="#f5f3f1"/>' +
+    '<rect x="384" y="174" width="28" height="8" rx="4" fill="#8a8580"/></svg>';
+}
+function renderWork(filter){
+  workGrid.innerHTML = "";
+  var shown = 0;
+  WORK.forEach(function(item){
+    if (filter !== "all" && item.cat !== filter) return;
+    shown++;
+    var card = document.createElement("article");
+    card.className = "work";
+    card.innerHTML = '<div class="art" role="img" aria-label="Illustrated preview of ' + item.title + '">' + workArt(item) + "</div>" +
+      '<div class="in"><span class="tag"></span><h3></h3><p></p>' +
+      '<a class="more" target="_blank" rel="noopener"></a></div>';
+    card.querySelector(".tag").textContent = item.tag;
+    card.querySelector("h3").textContent = item.title;
+    card.querySelector("p").textContent = item.desc;
+    var link = card.querySelector("a.more");
+    link.href = item.href;
+    link.textContent = item.label + " →";
+    workGrid.appendChild(card);
+  });
+  workCount.textContent = "Showing " + shown + " of " + WORK.length + " projects.";
+}
+renderWork("all");
+document.querySelectorAll(".chip[data-filter]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".chip[data-filter]").forEach(function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderWork(chip.getAttribute("data-filter"));
+  });
+});
+
+/* ---------- Testimonial slider (sample copy) ---------- */
+var SLIDES = [
+  {quote: "“The preview-first process made everything easy. We saw the real website on our phones, approved it, and only then did it go live.”",
+   who: "Sample testimonial", role: "Demo copy — not a real client review"},
+  {quote: "“A small studio with a serious standard. Design, security review and Google setup were all handled in one place.”",
+   who: "Sample testimonial", role: "Demo copy — not a real client review"},
+  {quote: "“Our bilingual website finally speaks to local customers and visitors from abroad in the same confident voice.”",
+   who: "Sample testimonial", role: "Demo copy — not a real client review"}
+];
+var slidesEl = document.getElementById("slides");
+var dotsEl = document.getElementById("dots");
+var current = 0, timer = null;
+SLIDES.forEach(function(s, i){
+  var slide = document.createElement("div");
+  slide.className = "slide" + (i === 0 ? " on" : "");
+  slide.setAttribute("role", "group");
+  slide.setAttribute("aria-roledescription", "slide");
+  slide.setAttribute("aria-label", (i + 1) + " of " + SLIDES.length);
+  slide.innerHTML = "<blockquote></blockquote><p class=\"who\"><b></b> · <span></span></p>";
+  slide.querySelector("blockquote").textContent = s.quote;
+  slide.querySelector(".who b").textContent = s.who;
+  slide.querySelector(".who span").textContent = s.role;
+  slidesEl.appendChild(slide);
+  var dot = document.createElement("button");
+  dot.type = "button";
+  dot.className = "dot";
+  dot.setAttribute("aria-label", "Show testimonial " + (i + 1));
+  dot.setAttribute("aria-current", i === 0 ? "true" : "false");
+  dot.addEventListener("click", function(){ goTo(i); restart(); });
+  dotsEl.appendChild(dot);
+});
+function goTo(i){
+  current = (i + SLIDES.length) % SLIDES.length;
+  Array.prototype.forEach.call(slidesEl.children, function(el, idx){
+    el.classList.toggle("on", idx === current);
+  });
+  Array.prototype.forEach.call(dotsEl.children, function(el, idx){
+    el.setAttribute("aria-current", idx === current ? "true" : "false");
+  });
+}
+function restart(){
+  if (timer) clearInterval(timer);
+  if (!reduced) timer = setInterval(function(){ goTo(current + 1); }, 6000);
+}
+document.getElementById("prevBtn").addEventListener("click", function(){ goTo(current - 1); restart(); });
+document.getElementById("nextBtn").addEventListener("click", function(){ goTo(current + 1); restart(); });
+var slider = document.getElementById("slider");
+slider.addEventListener("mouseenter", function(){ if (timer) clearInterval(timer); });
+slider.addEventListener("mouseleave", restart);
+slider.addEventListener("focusin", function(){ if (timer) clearInterval(timer); });
+slider.addEventListener("focusout", restart);
+slider.addEventListener("keydown", function(e){
+  if (e.key === "ArrowLeft"){ goTo(current - 1); restart(); }
+  if (e.key === "ArrowRight"){ goTo(current + 1); restart(); }
+});
+restart();
+
+/* ---------- Form validation ---------- */
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function setError(input, errorEl, message){
+  if (message){
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", errorEl.id);
+    return false;
+  }
+  errorEl.hidden = true;
+  input.removeAttribute("aria-invalid");
+  input.removeAttribute("aria-describedby");
+  return true;
+}
+function clearOnInput(input, errorEl){
+  input.addEventListener("input", function(){ setError(input, errorEl, ""); });
+  input.addEventListener("change", function(){ setError(input, errorEl, ""); });
+}
+
+var cName = document.getElementById("cName"), cEmail = document.getElementById("cEmail"),
+    cService = document.getElementById("cService"), cMsg = document.getElementById("cMsg");
+var eName = document.getElementById("eName"), eEmail = document.getElementById("eEmail"),
+    eService = document.getElementById("eService"), eMsg = document.getElementById("eMsg");
+[[cName, eName], [cEmail, eEmail], [cService, eService], [cMsg, eMsg]].forEach(function(pair){
+  clearOnInput(pair[0], pair[1]);
+});
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var status = document.getElementById("contactStatus");
+  status.hidden = true;
+  var checks = [
+    setError(cName, eName, cName.value.trim().length >= 3 ? "" : "Please enter your name (at least 3 characters)."),
+    setError(cEmail, eEmail, EMAIL_RE.test(cEmail.value.trim()) ? "" : "Please enter a valid email address."),
+    setError(cService, eService, cService.value ? "" : "Please select a service."),
+    setError(cMsg, eMsg, cMsg.value.trim().length >= 20 ? "" : "Please describe your project in at least 20 characters.")
+  ];
+  var firstBad = [cName, cEmail, cService, cMsg][checks.indexOf(false)];
+  if (firstBad){ firstBad.focus(); return; }
+  status.textContent = "Thank you, " + cName.value.trim() + ". This is a demo form, so your inquiry was NOT sent to any server. " +
+    "Your details — Service: " + cService.value + " · Email: " + cEmail.value.trim() + ". " +
+    "For a real inquiry, message the studio on Telegram: @Hunter_1B4H14.";
+  status.hidden = false;
+});
+
+var nEmail = document.getElementById("nEmail"), eNews = document.getElementById("eNews");
+clearOnInput(nEmail, eNews);
+document.getElementById("newsForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var status = document.getElementById("newsStatus");
+  status.hidden = true;
+  if (!setError(nEmail, eNews, EMAIL_RE.test(nEmail.value.trim()) ? "" : "Please enter a valid email address.")){
+    nEmail.focus();
+    return;
+  }
+  status.textContent = "Demo only: " + nEmail.value.trim() + " was not subscribed anywhere — this page has no backend. Follow the studio on Telegram for real updates.";
+  status.hidden = false;
+});
+
+/* ---------- Back to top ---------- */
+var toTop = document.getElementById("toTop");
+window.addEventListener("scroll", function(){
+  toTop.classList.toggle("show", window.scrollY > 700);
+}, {passive: true});
+toTop.addEventListener("click", function(){
+  window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+});
+</script>
+<style>.iws-copyright-badge{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(5,10,20,.9);border:1px solid rgba(25,167,255,.6);border-radius:999px;padding:5px 13px 5px 5px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.iws-copyright-badge img{width:34px;height:34px;border-radius:50%;display:block}.iws-copyright-badge span{color:#fff;font:700 10.5px/1.25 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap}@media(max-width:600px){.iws-copyright-badge{bottom:64px;right:10px}}</style>
+<div class="iws-copyright-badge" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="34" height="34"><span>© 2026 IBRAHIM<br>WEB STUDIO</span></div>
+</body>
+</html>

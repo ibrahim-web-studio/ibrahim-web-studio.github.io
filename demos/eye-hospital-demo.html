@@ -1,0 +1,1145 @@
+<!doctype html>
+<!--
+  ============================================================
+  © 2026 IBRAHIM WEB STUDIO — All Rights Reserved.
+  DEMO CONCEPT: Fatikchhari Eye Hospital landing page demo
+  created for the IBRAHIM WEB STUDIO portfolio.
+  All doctors, testimonials, figures and contact details on
+  this page are sample/demo content only.
+  Official website: https://ibrahim-web-studio.github.io/
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<meta name="author" content="IBRAHIM WEB STUDIO">
+<meta name="copyright" content="© 2026 IBRAHIM WEB STUDIO — All rights reserved.">
+<meta name="description" content="Demo concept landing page for Fatikchhari Eye Hospital by IBRAHIM WEB STUDIO — eye care services, sample doctor profiles, facilities, FAQs and a demo appointment form. All content is sample/demo only.">
+<title>Fatikchhari Eye Hospital — Demo Concept | IBRAHIM WEB STUDIO</title>
+<style>
+:root{
+  --blue:#0b5cad; --blue-dark:#073d73; --blue-bright:#1283d6;
+  --emerald:#059669; --emerald-dark:#047857;
+  --ink:#0f2438; --muted:#4c6478; --faint:#71879a;
+  --bg:#ffffff; --soft:#f2f8fc; --soft-green:#eefaf4;
+  --line:#dce9f2; --line2:#c3d9ea;
+  --radius:18px; --radius-lg:26px;
+  --shadow:0 18px 45px rgba(7,61,115,.12);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{scroll-margin-top:110px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--blue-dark);color:#fff;padding:10px 18px;z-index:200;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+
+/* Demo pill */
+.demo-pill{position:fixed;left:14px;bottom:14px;z-index:90;background:rgba(7,61,115,.94);color:#cfe8fa;font-size:11px;font-weight:700;letter-spacing:.13em;padding:8px 14px;border-radius:999px;pointer-events:none;box-shadow:var(--shadow)}
+.demo-pill b{color:#6ee7b7}
+
+/* Top bar */
+.topbar{background:linear-gradient(90deg,var(--blue-dark),var(--blue) 60%,var(--emerald-dark));color:#e8f4fd;font-size:12.5px}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.topbar .demo-tag{background:#fff;color:var(--blue-dark);font-weight:800;font-size:11px;letter-spacing:.14em;padding:3px 10px;border-radius:999px}
+.topbar-items{display:flex;gap:6px 16px;flex-wrap:wrap}
+.topbar-items span{display:inline-flex;align-items:center;gap:7px}
+.topbar a{color:#fff;font-weight:700;text-underline-offset:3px}
+
+/* Header */
+header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--emerald));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(11,92,173,.28)}
+.logo .name{font-size:19px;font-weight:800;line-height:1.15;color:var(--blue-dark)}
+.logo .name span{color:var(--emerald)}
+.logo .sub{display:block;font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--faint);margin-top:2px}
+nav.main{display:flex;gap:2px;margin:0 auto}
+nav.main a{text-decoration:none;font-size:15px;font-weight:600;color:#2c4a63;padding:9px 12px;border-radius:10px}
+nav.main a:hover{background:var(--soft);color:var(--blue)}
+.nav-cta{flex:none}
+.hamburger{display:none;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:#fff;align-items:center;justify-content:center;margin-left:auto}
+.mobile-menu{border-top:1px solid var(--line);padding-top:10px;padding-bottom:16px;background:#fff}
+.mobile-menu a{display:block;text-decoration:none;font-weight:600;padding:12px 4px;border-bottom:1px solid var(--line);color:#2c4a63}
+.mobile-menu a:last-child{border-bottom:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 26px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn-blue{background:linear-gradient(135deg,var(--blue-bright),var(--blue));color:#fff;box-shadow:0 12px 28px rgba(11,92,173,.30)}
+.btn-blue:hover{background:linear-gradient(135deg,var(--blue),var(--blue-dark))}
+.btn-green{background:linear-gradient(135deg,#10b981,var(--emerald-dark));color:#fff;box-shadow:0 12px 28px rgba(5,150,105,.28)}
+.btn-green:hover{background:linear-gradient(135deg,var(--emerald),#065f46)}
+.btn-ghost{background:#fff;color:var(--blue-dark);border:1.5px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 92% -10%,rgba(18,131,214,.16),transparent 60%),
+  radial-gradient(700px 460px at -12% 112%,rgba(5,150,105,.14),transparent 60%),
+  linear-gradient(180deg,#f6fbff,#ffffff)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding-top:62px;padding-bottom:70px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.24em;color:var(--emerald-dark);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--emerald)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.08;margin:16px 0;font-weight:800;color:var(--blue-dark);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero h1 .grn{color:var(--emerald)}
+.hero p.lead{color:var(--muted);font-size:17.5px;max-width:54ch;margin:0 0 28px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:13.5px;color:var(--faint)}
+.hero-art{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#eaf5fd}
+.hero-tag{position:absolute;top:16px;right:16px;background:var(--emerald);color:#fff;font-size:11px;font-weight:800;letter-spacing:.15em;padding:7px 12px;border-radius:999px;z-index:2}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);z-index:2}
+.hero-badge b{display:block;font-size:15px;color:var(--blue-dark)}
+.hero-badge span{font-size:12.5px;color:var(--muted)}
+
+/* Trust indicators */
+.trust{background:var(--blue-dark);color:#fff}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-top:36px;padding-bottom:36px}
+.trust-item{display:flex;gap:14px;align-items:flex-start}
+.trust-ico{flex:none;width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.trust-item b{display:block;font-size:16px;line-height:1.3}
+.trust-item span{font-size:13px;color:#bcdcf5}
+.trust-note{padding-bottom:20px;font-size:12.5px;color:#9fc6e8;text-align:center}
+
+/* Sections */
+.section{padding-top:72px;padding-bottom:72px}
+.section.alt{background:var(--soft)}
+.section.green{background:var(--soft-green)}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:12px 0 12px;color:var(--blue-dark);font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:0}
+.sample-note{display:inline-block;margin-top:14px;background:#fff7e6;border:1px solid #f2d492;color:#7a5a00;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 24px rgba(7,61,115,.05);display:flex;flex-direction:column}
+.svc-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.svc-ico.blue{background:#e3f1fc}.svc-ico.green{background:#dcf5ea}
+.svc h3{margin:0 0 8px;font-size:19px;color:var(--blue-dark)}
+.svc p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.svc-detail{border-top:1px dashed var(--line2);padding-top:14px;margin-bottom:14px;color:var(--muted);font-size:14.5px}
+.svc-detail ul{margin:8px 0 0;padding-left:19px}
+.svc-detail li{margin:4px 0}
+.svc-toggle{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--blue);font-weight:800;font-size:14.5px;padding:6px 2px;display:inline-flex;gap:7px;align-items:center}
+.svc-toggle .chev{transition:transform .2s}
+.svc-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+/* About / Why */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-art{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.check-list{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:14px}
+.check-list li{display:flex;gap:12px;align-items:flex-start;color:#2c4a63;font-size:15.5px}
+.check-list .tick{flex:none;width:26px;height:26px;border-radius:50%;background:#dcf5ea;color:var(--emerald-dark);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;text-align:left}
+.why-ico{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#e3f1fc,#dcf5ea);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.why h3{margin:0 0 8px;font-size:17.5px;color:var(--blue-dark)}
+.why p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Doctors */
+.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(7,61,115,.05);display:flex;flex-direction:column}
+.doc-art{background:linear-gradient(160deg,#e3f1fc,#dcf5ea);padding:26px 0 0;display:flex;justify-content:center}
+.doc .in{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.doc .role{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--emerald-dark);text-transform:uppercase}
+.doc h3{margin:6px 0 8px;font-size:18px;color:var(--blue-dark)}
+.doc p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.doc .btn{margin-top:auto;align-self:flex-start}
+
+/* Gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal-item{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;padding:0;text-align:left;box-shadow:0 8px 24px rgba(7,61,115,.05)}
+.gal-item figure{margin:0}
+.gal-item figcaption{padding:14px 18px;font-weight:700;font-size:15px;color:var(--blue-dark)}
+.gal-item figcaption span{display:block;font-weight:500;font-size:13px;color:var(--faint);margin-top:2px}
+.gal-item:hover{border-color:var(--blue-bright)}
+
+/* Testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 24px rgba(7,61,115,.05)}
+.stars{color:#f59e0b;letter-spacing:3px;font-size:17px;margin-bottom:12px}
+.testi p{margin:0 0 18px;color:#2c4a63;font-size:15.5px}
+.testi .who{display:flex;align-items:center;gap:12px}
+.testi .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e3f1fc,#dcf5ea);display:flex;align-items:center;justify-content:center;flex:none}
+.testi .who b{display:block;font-size:15px;color:var(--blue-dark)}
+.testi .who span{font-size:12.5px;color:var(--faint)}
+
+/* Appointment */
+.appt-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:46px;align-items:start}
+.appt-info h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:12px 0;color:var(--blue-dark);font-weight:800}
+.appt-info p{color:var(--muted);font-size:16px}
+.appt-steps{list-style:none;margin:24px 0;padding:0;display:grid;gap:16px;counter-reset:step}
+.appt-steps li{display:flex;gap:14px;align-items:flex-start;color:#2c4a63}
+.appt-steps .num{counter-increment:step;flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.appt-steps .num::before{content:counter(step)}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow)}
+.form-card h3{margin:0 0 6px;font-size:21px;color:var(--blue-dark)}
+.form-card>p{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px;color:#2c4a63}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue-bright);outline:3px solid rgba(18,131,214,.18)}
+.field [aria-invalid="true"]{border-color:#dc2626}
+.field .err{display:none;color:#b91c1c;font-size:13px;font-weight:600;margin-top:6px}
+.field .err.show{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-result{margin-top:18px;border-radius:14px;padding:18px;font-size:14.5px}
+.form-result.ok{background:#ecfdf5;border:1px solid #a7e8c8;color:#065f46}
+.form-result b{display:block;margin-bottom:6px;font-size:15.5px}
+.form-result ul{margin:8px 0 0;padding-left:19px}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:19px 22px;font-weight:700;font-size:16px;color:var(--blue-dark);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.faq-q[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.faq-a{padding:0 22px 20px;color:var(--muted);font-size:15px}
+.faq-a p{margin:0}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:26px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:left}
+.contact-card .why-ico{margin-bottom:14px}
+.contact-card h3{margin:0 0 8px;font-size:17.5px;color:var(--blue-dark)}
+.contact-card p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.map-box{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);position:relative}
+.map-cap{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:10px 15px;font-size:13.5px;font-weight:700;color:var(--blue-dark)}
+
+/* CTA band */
+.cta-band{background:linear-gradient(120deg,var(--blue-dark),var(--blue) 55%,var(--emerald-dark));color:#fff}
+.cta-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:44px;padding-bottom:44px}
+.cta-in h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
+.cta-in p{margin:0;color:#cfe8fa;font-size:15.5px}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--blue-dark)}
+.btn-white:hover{background:#e8f4fd}
+.btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.btn-outline-w:hover{border-color:#fff}
+
+/* Footer */
+footer{background:#06283f;color:#bcdcf5}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-top:56px;padding-bottom:40px}
+.foot-brand .logo .name{color:#fff}
+.foot-brand p{font-size:14.5px;color:#9fc6e8;max-width:34ch}
+footer h3{color:#fff;font-size:16px;margin:0 0 16px}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-links a,.foot-links button{color:#bcdcf5;text-decoration:none;font-size:14.5px;background:none;border:0;padding:0;text-align:left}
+.foot-links a:hover,.foot-links button:hover{color:#fff;text-decoration:underline}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;padding-bottom:30px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13.5px;color:#8fb8d8}
+.foot-bottom a{color:#fff;font-weight:700}
+
+/* Modal / lightbox */
+.overlay{position:fixed;inset:0;background:rgba(4,32,54,.66);backdrop-filter:blur(4px);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:#fff;border-radius:var(--radius-lg);max-width:640px;width:100%;max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+.modal-in{padding:30px}
+.modal h3{margin:4px 0 8px;font-size:23px;color:var(--blue-dark)}
+.modal .role{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--emerald-dark);text-transform:uppercase}
+.modal p{color:var(--muted);font-size:15px}
+.modal ul{color:var(--muted);font-size:15px;padding-left:20px}
+.modal-close{float:right;width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);background:#fff;font-size:19px;line-height:1;color:var(--blue-dark)}
+.lightbox{background:#fff;border-radius:var(--radius-lg);max-width:760px;width:100%;overflow:hidden;box-shadow:var(--shadow)}
+.lightbox .cap{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lightbox .cap b{color:var(--blue-dark);font-size:17px}
+.lightbox .cap span{display:block;color:var(--faint);font-size:13.5px;font-weight:500}
+.lb-btns{display:flex;gap:9px}
+.lb-btns button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:19px;color:var(--blue-dark)}
+.lb-btns button:hover{border-color:var(--blue)}
+
+/* Responsive */
+@media(max-width:1080px){
+  nav.main{display:none}
+  .hamburger{display:inline-flex}
+  .nav-cta{display:none}
+  .svc-grid,.gal-grid,.testi-grid,.contact-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid,.doc-grid,.trust-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .hero-grid,.split,.appt-grid{grid-template-columns:1fr;gap:34px}
+  .hero-grid{padding-top:44px;padding-bottom:54px}
+  .section{padding-top:54px;padding-bottom:54px}
+}
+@media(max-width:640px){
+  .svc-grid,.gal-grid,.testi-grid,.contact-grid,.why-grid,.doc-grid,.trust-grid,.foot-grid,.form-row{grid-template-columns:1fr}
+  .form-card{padding:24px 20px}
+  .modal-in{padding:24px 20px}
+  .nav{gap:10px}
+  .logo{gap:9px}
+  .logo-mark{width:40px;height:40px;border-radius:11px}
+  .logo .name{font-size:15px}
+  .logo .sub{font-size:8.5px;letter-spacing:.16em}
+  .demo-pill{font-size:10px;left:10px;bottom:10px}
+  .topbar-in{justify-content:center;text-align:center}
+  .topbar-items{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="demo-pill" aria-hidden="true"><b>DEMO CONCEPT</b> · IBRAHIM WEB STUDIO</div>
+
+<!-- 1. Top contact information bar -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="demo-tag">DEMO CONCEPT</span>
+    <div class="topbar-items">
+      <span>📍 Fatikchhari, Chattogram (demo location)</span>
+      <span>📞 Demo contact — number not shown</span>
+      <span>🕘 Sample hours: Sat–Thu, 9 AM – 8 PM (demo)</span>
+    </div>
+    <a href="#appointment">Book a demo appointment →</a>
+  </div>
+</div>
+
+<!-- 2. Hospital navigation -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="Fatikchhari Eye Hospital — demo home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24Z" fill="#fff" opacity=".95"/><circle cx="24" cy="24" r="8" fill="#0b5cad"/><circle cx="24" cy="24" r="3.6" fill="#059669"/><circle cx="27" cy="21" r="1.8" fill="#fff"/></svg>
+      </span>
+      <span>
+        <span class="name">Fatikchhari <span>Eye Hospital</span></span>
+        <span class="sub">DEMO CONCEPT · EYE CARE</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#gallery">Facilities</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-green btn-sm nav-cta" href="#appointment">Book Appointment</a>
+    <button class="hamburger" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#073d73" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu wrap" id="mobileMenu" aria-label="Mobile" hidden>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#gallery">Facilities &amp; Gallery</a>
+    <a href="#testimonials">Patient Stories (Sample)</a>
+    <a href="#appointment">Book Appointment (Demo)</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- 3. Hero -->
+<section class="hero" id="home" aria-label="Fatikchhari Eye Hospital introduction">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Trusted Eye Care · Demo Concept</span>
+      <h1>Clear vision, <em>caring hands</em> — eye care for <span class="grn">every family</span>.</h1>
+      <p class="lead">This is a premium demo landing page for Fatikchhari Eye Hospital, designed by IBRAHIM WEB STUDIO. It shows how services, doctors, facilities and appointment booking can be presented in a clean, patient-friendly way.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-blue" href="#appointment">Book an Appointment</a>
+        <a class="btn btn-ghost" href="#services">Explore Eye Services</a>
+      </div>
+      <p class="hero-note">Demo only — no real booking, phone number or medical advice is provided on this page.</p>
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of an eye specialist examining a patient's eye with modern equipment">
+      <span class="hero-tag">DEMO CONCEPT</span>
+      <svg viewBox="0 0 640 560" width="100%" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f5fe"/><stop offset="1" stop-color="#dff7ec"/></linearGradient>
+          <linearGradient id="irisG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1283d6"/><stop offset="1" stop-color="#059669"/></linearGradient>
+        </defs>
+        <rect width="640" height="560" fill="url(#heroBg)"/>
+        <circle cx="520" cy="90" r="120" fill="#ffffff" opacity=".45"/>
+        <circle cx="90" cy="480" r="140" fill="#ffffff" opacity=".4"/>
+        <!-- big eye -->
+        <path d="M90 250c70-95 150-140 230-140s160 45 230 140c-70 95-150 140-230 140S160 345 90 250Z" fill="#ffffff" stroke="#c3d9ea" stroke-width="4"/>
+        <circle cx="320" cy="250" r="92" fill="url(#irisG)"/>
+        <circle cx="320" cy="250" r="44" fill="#073d73"/>
+        <circle cx="352" cy="218" r="18" fill="#ffffff"/>
+        <circle cx="292" cy="282" r="9" fill="#ffffff" opacity=".8"/>
+        <!-- specialist figure -->
+        <circle cx="150" cy="420" r="34" fill="#f2c9a4"/>
+        <path d="M150 386c-20 0-34 14-34 32 10-16 24-22 34-22s24 6 34 22c0-18-14-32-34-32Z" fill="#33475c"/>
+        <path d="M104 560c4-56 22-84 46-84s42 28 46 84Z" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>
+        <path d="M132 482l18 34 18-34-18-8Z" fill="#0b5cad"/>
+        <rect x="176" y="500" width="30" height="20" rx="4" fill="#059669"/>
+        <path d="M191 504v12M185 510h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- patient figure -->
+        <circle cx="492" cy="420" r="34" fill="#e8b58c"/>
+        <path d="M492 386c-20 0-34 14-34 32 10-16 24-22 34-22s24 6 34 22c0-18-14-32-34-32Z" fill="#5b3a29"/>
+        <path d="M446 560c4-56 22-84 46-84s42 28 46 84Z" fill="#1283d6"/>
+        <!-- exam light -->
+        <path d="M232 452l120-96" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/>
+        <circle cx="232" cy="452" r="11" fill="#f59e0b"/>
+        <!-- floating chips -->
+        <rect x="52" y="56" width="168" height="52" rx="16" fill="#ffffff" stroke="#dce9f2"/>
+        <circle cx="82" cy="82" r="13" fill="#dcf5ea"/><path d="M76 82l4 4 8-8" stroke="#047857" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="104" y="70" width="92" height="10" rx="5" fill="#073d73"/><rect x="104" y="88" width="64" height="8" rx="4" fill="#b9d2e4"/>
+        <rect x="420" y="56" width="168" height="52" rx="16" fill="#ffffff" stroke="#dce9f2"/>
+        <circle cx="450" cy="82" r="13" fill="#e3f1fc"/><path d="M443 82c3-5 6-7 7-7s4 2 7 7c-3 5-6 7-7 7s-4-2-7-7Z" fill="#0b5cad"/>
+        <rect x="472" y="70" width="92" height="10" rx="5" fill="#073d73"/><rect x="472" y="88" width="64" height="8" rx="4" fill="#b9d2e4"/>
+      </svg>
+      <div class="hero-badge"><b>Patient-First Eye Care</b><span>Demo look &amp; feel · IBRAHIM WEB STUDIO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Trust indicators -->
+<div class="trust" aria-label="Trust indicators">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <span class="trust-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" stroke="#6ee7b7" stroke-width="1.8"/></svg></span>
+        <div><b>Patient-First Care</b><span>Every visitor is guided with patience and respect.</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="#7dd3fc" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" stroke="#7dd3fc" stroke-width="1.8"/></svg></span>
+        <div><b>Complete Eye Checkups</b><span>Vision, pressure and eye-health screening in one visit.</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="#6ee7b7" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#6ee7b7" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div><b>Safe &amp; Hygienic</b><span>Clean instruments and careful, step-by-step procedures.</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.4" stroke="#7dd3fc" stroke-width="1.8"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M16.5 5.4a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.7.7 2.6 2.2 3 4.7" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div><b>For the Whole Family</b><span>Children, adults and seniors — all are welcome here.</span></div>
+      </div>
+    </div>
+    <p class="trust-note">Trust points above are sample demo content — no hospital statistics are claimed on this demo page.</p>
+  </div>
+</div>
+
+<!-- 5. Eye care services -->
+<section class="section" id="services" aria-labelledby="servicesTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Our Services</span>
+      <h2 id="servicesTitle">Eye Care Services</h2>
+      <p>General information about common eye-care services. Tap “Learn more” on any card to expand its details.</p>
+      <span class="sample-note">Sample service descriptions — demo content only</span>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- 6. About -->
+<section class="section alt" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap split">
+    <div class="about-art" role="img" aria-label="Illustration of a modern eye hospital building">
+      <svg viewBox="0 0 640 500" width="100%" aria-hidden="true">
+        <rect width="640" height="500" fill="#eaf5fd"/>
+        <circle cx="540" cy="80" r="46" fill="#fde68a"/>
+        <rect x="0" y="430" width="640" height="70" fill="#dcf5ea"/>
+        <rect x="170" y="120" width="300" height="320" rx="10" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>
+        <rect x="170" y="120" width="300" height="64" rx="10" fill="#0b5cad"/>
+        <path d="M282 152c10-13 24-19 38-19s28 6 38 19c-10 13-24 19-38 19s-28-6-38-19Z" fill="#fff"/>
+        <circle cx="320" cy="152" r="10" fill="#059669"/>
+        <g fill="#bfe0f5">
+          <rect x="196" y="210" width="52" height="44" rx="6"/><rect x="264" y="210" width="52" height="44" rx="6"/><rect x="332" y="210" width="52" height="44" rx="6"/><rect x="400" y="210" width="44" height="44" rx="6"/>
+          <rect x="196" y="272" width="52" height="44" rx="6"/><rect x="264" y="272" width="52" height="44" rx="6"/><rect x="332" y="272" width="52" height="44" rx="6"/><rect x="400" y="272" width="44" height="44" rx="6"/>
+        </g>
+        <rect x="286" y="356" width="68" height="84" rx="8" fill="#073d73"/>
+        <rect x="316" y="356" width="4" height="84" fill="#1283d6"/>
+        <rect x="196" y="356" width="52" height="60" rx="6" fill="#dcf5ea"/><rect x="392" y="356" width="52" height="60" rx="6" fill="#dcf5ea"/>
+        <path d="M222 368v36M204 386h36" stroke="#059669" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="96" cy="392" r="42" fill="#10b981"/><rect x="90" y="420" width="12" height="34" fill="#8a5a3b"/>
+        <circle cx="552" cy="392" r="42" fill="#059669"/><rect x="546" y="420" width="12" height="34" fill="#8a5a3b"/>
+        <rect x="250" y="448" width="140" height="10" rx="5" fill="#b9d2e4"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">About the Hospital</span>
+      <h2 id="aboutTitle" style="font-size:clamp(28px,4vw,40px);line-height:1.15;margin:12px 0;color:var(--blue-dark)">A caring eye hospital for the Fatikchhari community</h2>
+      <p style="color:var(--muted);font-size:16.5px">This demo section shows how a hospital can introduce itself online: who it serves, what it cares about, and why patients can feel confident walking through its doors. Real history, facilities and team details would be added by the hospital before any live launch.</p>
+      <ul class="check-list">
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Clear guidance at every step</b> — from registration to follow-up, patients know what happens next.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Modern examination approach</b> — structured eye checks with patient-friendly explanations.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Family-friendly environment</b> — comfortable waiting areas for patients and attendants.</span></li>
+      </ul>
+      <a class="btn btn-blue" href="#doctors">Meet the Sample Doctors</a>
+      <a class="btn btn-ghost" href="#gallery" style="margin-left:8px">View Facilities</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Why choose us -->
+<section class="section" id="why" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 id="whyTitle">Why Patients Choose This Hospital</h2>
+      <p>Sample reasons a hospital might highlight — final wording would be confirmed with the real hospital team.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="#0b5cad" stroke-width="1.9"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6" stroke="#059669" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <h3>Experienced Care Team</h3>
+        <p>Doctors and staff who explain findings in simple, understandable language.</p>
+      </article>
+      <article class="why">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#0b5cad" stroke-width="1.9"/><path d="M8.5 12h7M12 8.5v7" stroke="#059669" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <h3>Organised Treatment Flow</h3>
+        <p>Registration, examination, advice and follow-up — arranged in a clear order.</p>
+      </article>
+      <article class="why">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#0b5cad" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke="#059669" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <h3>Respect for Your Time</h3>
+        <p>Appointment slots help reduce waiting and make visits predictable.</p>
+      </article>
+      <article class="why">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" stroke="#059669" stroke-width="1.9"/></svg></span>
+        <h3>Compassionate Support</h3>
+        <p>Elderly patients and children receive extra patience and assistance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Specialist doctors (sample profiles) -->
+<section class="section alt" id="doctors" aria-labelledby="doctorsTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Specialist Doctors</span>
+      <h2 id="doctorsTitle">Meet Our Doctors</h2>
+      <p>These are fictional sample profiles showing how doctor cards would look. No real doctor, name or credential is presented here.</p>
+      <span class="sample-note">Sample doctor profiles — demo only, not real people</span>
+    </div>
+    <div class="doc-grid" id="docGrid"></div>
+  </div>
+</section>
+
+<!-- 9. Facilities & gallery -->
+<section class="section" id="gallery" aria-labelledby="galleryTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Facilities &amp; Gallery</span>
+      <h2 id="galleryTitle">Hospital Facilities</h2>
+      <p>Illustrated demo scenes. Tap any image to view it larger with previous / next controls.</p>
+      <span class="sample-note">Illustrations only — not photographs of the real hospital</span>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- 10. Patient testimonials (sample) -->
+<section class="section green" id="testimonials" aria-labelledby="testiTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Patient Stories</span>
+      <h2 id="testiTitle">What Patients Say</h2>
+      <p>Sample testimonials showing layout only — these are not real patient reviews.</p>
+      <span class="sample-note">Sample testimonials — demo content only</span>
+    </div>
+    <div class="testi-grid">
+      <article class="testi">
+        <div class="stars" aria-label="Sample rating: 5 out of 5 stars">★★★★★</div>
+        <p>“The staff explained every step of my eye checkup in simple words. I felt relaxed from registration to the final advice.”</p>
+        <div class="who">
+          <span class="avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="#0b5cad" stroke-width="1.8"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><b>Sample Patient — Demo</b><span>General eye checkup (sample)</span></div>
+        </div>
+      </article>
+      <article class="testi">
+        <div class="stars" aria-label="Sample rating: 5 out of 5 stars">★★★★★</div>
+        <p>“Booking was easy and the waiting area was clean and comfortable for my elderly father. The guidance was very patient.”</p>
+        <div class="who">
+          <span class="avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="#0b5cad" stroke-width="1.8"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><b>Sample Attendant — Demo</b><span>Family visit (sample)</span></div>
+        </div>
+      </article>
+      <article class="testi">
+        <div class="stars" aria-label="Sample rating: 5 out of 5 stars">★★★★★</div>
+        <p>“My glasses prescription was checked carefully and everything was explained clearly. A very organised experience.”</p>
+        <div class="who">
+          <span class="avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="#0b5cad" stroke-width="1.8"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><b>Sample Visitor — Demo</b><span>Refraction &amp; glasses (sample)</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Appointment booking (demo) -->
+<section class="section" id="appointment" aria-labelledby="apptTitle">
+  <div class="wrap appt-grid">
+    <div class="appt-info">
+      <span class="eyebrow">Appointment</span>
+      <h2 id="apptTitle">Book Your Visit</h2>
+      <p>Try the demo booking form. It validates your details and shows a summary — but because this is a demo, <b>no appointment is actually booked or sent anywhere</b>.</p>
+      <ol class="appt-steps">
+        <li><span class="num" aria-hidden="true"></span><span><b>Fill in your details</b> — name, mobile number and the service you need.</span></li>
+        <li><span class="num" aria-hidden="true"></span><span><b>Choose a date &amp; time</b> — pick a future date and a preferred slot.</span></li>
+        <li><span class="num" aria-hidden="true"></span><span><b>Review the summary</b> — in a live site, the hospital would confirm by phone.</span></li>
+      </ol>
+      <p style="font-size:14px;color:var(--faint)">For a real visit, please contact the hospital through its official channels. Demo contact — number not shown on this page.</p>
+    </div>
+    <div class="form-card">
+      <h3>Demo Appointment Form</h3>
+      <p>All fields marked * are required. This demo stores nothing and sends nothing.</p>
+      <form id="apptForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Patient full name *</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Your name">
+            <span class="err" id="eName" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="fPhone">Mobile number *</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+            <span class="err" id="ePhone" role="alert"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fService">Eye service needed *</label>
+          <select id="fService" name="service">
+            <option value="">— Select a service —</option>
+            <option>General Eye Checkup</option>
+            <option>Cataract Consultation</option>
+            <option>Refraction &amp; Glasses</option>
+            <option>Glaucoma Screening</option>
+            <option>Diabetic Eye Care</option>
+            <option>Pediatric Eye Care</option>
+          </select>
+          <span class="err" id="eService" role="alert"></span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fDate">Preferred date *</label>
+            <input id="fDate" name="date" type="date">
+            <span class="err" id="eDate" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="fTime">Preferred time *</label>
+            <select id="fTime" name="time">
+              <option value="">— Select a time —</option>
+              <option>9:00 AM</option>
+              <option>10:30 AM</option>
+              <option>12:00 PM</option>
+              <option>3:00 PM</option>
+              <option>5:00 PM</option>
+              <option>7:00 PM</option>
+            </select>
+            <span class="err" id="eTime" role="alert"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fNote">Note for the hospital (optional)</label>
+          <textarea id="fNote" name="note" rows="3" placeholder="Anything the hospital should know before your visit"></textarea>
+        </div>
+        <button class="btn btn-green" type="submit" style="width:100%">Submit Demo Request</button>
+        <div class="form-result" id="formResult" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 12. FAQ -->
+<section class="section alt" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faqTitle">Frequently Asked Questions</h2>
+      <p>General demo answers. Medical questions should always be discussed directly with a qualified eye doctor.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- 13. Contact & location -->
+<section class="section" id="contact" aria-labelledby="contactTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Contact &amp; Location</span>
+      <h2 id="contactTitle">Visit the Hospital</h2>
+      <p>Demo contact layout — real address, phone and hours would be confirmed by the hospital before launch.</p>
+    </div>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21Z" stroke="#0b5cad" stroke-width="1.9"/><circle cx="12" cy="10.5" r="2.6" stroke="#059669" stroke-width="1.9"/></svg></span>
+        <h3>Location</h3>
+        <p>Fatikchhari, Chattogram<br>(demo location details — exact address not shown)</p>
+        <a class="btn btn-ghost btn-sm" href="#mapBox">See Demo Map</a>
+      </article>
+      <article class="contact-card">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#0b5cad" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
+        <h3>Phone &amp; Serial</h3>
+        <p>Demo contact — number not shown.<br>A live site would display the hospital's official serial number here.</p>
+        <a class="btn btn-ghost btn-sm" href="#appointment">Book Online (Demo)</a>
+      </article>
+      <article class="contact-card">
+        <span class="why-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#0b5cad" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke="#059669" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <h3>Visiting Hours</h3>
+        <p>Sample hours: Saturday–Thursday, 9:00 AM – 8:00 PM (demo).<br>Friday hours would be confirmed by the hospital.</p>
+        <a class="btn btn-ghost btn-sm" href="#faq">Read FAQs</a>
+      </article>
+    </div>
+    <div class="map-box" id="mapBox" role="img" aria-label="Illustrated demo map showing a hospital location in Fatikchhari, Chattogram">
+      <svg viewBox="0 0 1240 420" width="100%" aria-hidden="true">
+        <rect width="1240" height="420" fill="#eaf5fd"/>
+        <path d="M0 300 C260 260 420 330 640 300 S1040 230 1240 280 L1240 420 L0 420Z" fill="#dcf5ea"/>
+        <path d="M0 120 C300 160 560 80 860 130 S1150 180 1240 150" stroke="#ffffff" stroke-width="34" fill="none"/>
+        <path d="M0 120 C300 160 560 80 860 130 S1150 180 1240 150" stroke="#f2d492" stroke-width="4" stroke-dasharray="22 18" fill="none"/>
+        <path d="M620 420 C600 300 640 200 620 60" stroke="#ffffff" stroke-width="28" fill="none"/>
+        <path d="M620 420 C600 300 640 200 620 60" stroke="#f2d492" stroke-width="4" stroke-dasharray="22 18" fill="none"/>
+        <g fill="#cfe8fa"><rect x="120" y="180" width="90" height="64" rx="8"/><rect x="250" y="200" width="70" height="52" rx="8"/><rect x="820" y="190" width="96" height="68" rx="8"/><rect x="960" y="210" width="72" height="54" rx="8"/><rect x="420" y="60" width="80" height="56" rx="8"/></g>
+        <circle cx="180" cy="330" r="34" fill="#10b981"/><circle cx="1050" cy="330" r="38" fill="#059669"/><circle cx="1080" cy="90" r="28" fill="#10b981"/>
+        <g>
+          <path d="M620 96s-44 40-44 72a44 44 0 1 0 88 0c0-32-44-72-44-72Z" fill="#0b5cad"/>
+          <circle cx="620" cy="168" r="30" fill="#ffffff"/>
+          <path d="M620 150v36M602 168h36" stroke="#059669" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <rect x="500" y="232" width="240" height="40" rx="12" fill="#ffffff" stroke="#c3d9ea"/>
+        <text x="620" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#073d73">Eye Hospital (Demo Map)</text>
+      </svg>
+      <span class="map-cap">📍 Fatikchhari, Chattogram — illustrated demo map, not to scale</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<div class="cta-band">
+  <div class="wrap cta-in">
+    <div>
+      <h2>Your vision deserves expert care.</h2>
+      <p>Try the demo appointment form, or explore the eye services above.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-white" href="#appointment">Book Appointment (Demo)</a>
+      <a class="btn btn-outline-w" href="#services">View Services</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- 14. Footer -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#home" aria-label="Back to top — Fatikchhari Eye Hospital demo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24Z" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#0b5cad"/><circle cx="24" cy="24" r="3.6" fill="#059669"/></svg>
+        </span>
+        <span>
+          <span class="name">Fatikchhari <span>Eye Hospital</span></span>
+          <span class="sub">DEMO CONCEPT</span>
+        </span>
+      </a>
+      <p>A premium demo landing page concept for an eye hospital, created for the IBRAHIM WEB STUDIO portfolio. All content is sample/demo only.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h3>Quick Links</h3>
+      <ul class="foot-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About the Hospital</a></li>
+        <li><a href="#doctors">Sample Doctors</a></li>
+        <li><a href="#gallery">Facilities &amp; Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Services">
+      <h3>Eye Services</h3>
+      <ul class="foot-links">
+        <li><a href="#services">General Eye Checkup</a></li>
+        <li><a href="#services">Cataract Consultation</a></li>
+        <li><a href="#services">Refraction &amp; Glasses</a></li>
+        <li><a href="#services">Glaucoma Screening</a></li>
+        <li><a href="#services">Diabetic Eye Care</a></li>
+        <li><a href="#services">Pediatric Eye Care</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Contact (Demo)</h3>
+      <ul class="foot-links">
+        <li>📍 Fatikchhari, Chattogram (demo location)</li>
+        <li>📞 Demo contact — number not shown</li>
+        <li>🕘 Sample hours: Sat–Thu 9 AM – 8 PM</li>
+        <li><a href="#appointment">Book Appointment (Demo)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 IBRAHIM WEB STUDIO — All rights reserved. Fatikchhari Eye Hospital demo concept; all doctors, testimonials and details are sample content.</span>
+    <span>Designed by <a href="https://ibrahim-web-studio.github.io/">IBRAHIM WEB STUDIO</a></span>
+  </div>
+</footer>
+
+<!-- Doctor modal -->
+<div class="overlay" id="docOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="modal-in">
+      <button class="modal-close" id="docClose" aria-label="Close doctor profile">×</button>
+      <span class="role" id="docModalRole"></span>
+      <h3 id="docModalTitle"></h3>
+      <p id="docModalBody"></p>
+      <ul id="docModalList"></ul>
+      <p><span class="sample-note">Fictional sample profile — demo only</span></p>
+      <a class="btn btn-green btn-sm" href="#appointment" id="docBookBtn">Book a Demo Appointment</a>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery lightbox -->
+<div class="overlay" id="galOverlay" hidden>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="galTitle">
+    <div id="galArt"></div>
+    <div class="cap">
+      <div><b id="galTitle"></b><span id="galSub"></span></div>
+      <div class="lb-btns">
+        <button id="galPrev" aria-label="Previous image">‹</button>
+        <button id="galNext" aria-label="Next image">›</button>
+        <button id="galClose" aria-label="Close gallery">×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* ---------- Mobile menu ---------- */
+var menuBtn=$("menuBtn"), mobileMenu=$("mobileMenu");
+function closeMenu(){mobileMenu.hidden=true;menuBtn.setAttribute("aria-expanded","false");menuBtn.setAttribute("aria-label","Open menu");}
+menuBtn.addEventListener("click",function(){
+  var open=mobileMenu.hidden;
+  mobileMenu.hidden=!open;
+  menuBtn.setAttribute("aria-expanded",String(open));
+  menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
+mobileMenu.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu();});
+
+/* ---------- Services ---------- */
+var eyeIco='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="#0b5cad" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" stroke="#059669" stroke-width="1.8"/></svg>';
+var glassesIco='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="14" r="3.6" stroke="#0b5cad" stroke-width="1.8"/><circle cx="17" cy="14" r="3.6" stroke="#059669" stroke-width="1.8"/><path d="M10.6 13.2h2.8M3.6 13 2 8.5M20.4 13 22 8.5" stroke="#0b5cad" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var shieldIco='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="#0b5cad" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var dropIco='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11Z" stroke="#0b5cad" stroke-width="1.8"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.7" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var childIco='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="4.4" stroke="#0b5cad" stroke-width="1.8"/><path d="M9.4 9h.01M14.6 9h.01M9.6 12.2c.7.7 1.5 1 2.4 1s1.7-.3 2.4-1M6 20.5c.8-3.2 3.1-4.8 6-4.8s5.2 1.6 6 4.8" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var lensIco='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="#0b5cad" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#059669" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" stroke="#0b5cad" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+var services=[
+ {icon:eyeIco,tone:"blue",title:"General Eye Checkup",
+  text:"A complete routine examination of vision and overall eye health for adults and seniors.",
+  detail:"A general checkup typically reviews how clearly you see, the health of the front and back of the eye, and whether further tests are needed.",
+  points:["Vision and eye-health review","Guidance on follow-up timing","Suitable for routine yearly visits"]},
+ {icon:lensIco,tone:"green",title:"Cataract Consultation",
+  text:"Assessment and guidance for cloudy vision that may be related to cataract.",
+  detail:"During a cataract consultation, the doctor examines the lens of the eye and discusses options, preparation and recovery in general terms.",
+  points:["Lens examination and discussion","Pre-visit preparation guidance","Follow-up planning after any procedure"]},
+ {icon:glassesIco,tone:"blue",title:"Refraction & Glasses",
+  text:"Accurate power testing to help you see clearly at near and far distances.",
+  detail:"Refraction testing measures the lens power your eyes need so glasses can be prescribed comfortably and correctly.",
+  points:["Near and distance vision testing","Glasses power prescription","Advice on lens choices in general"]},
+ {icon:shieldIco,tone:"green",title:"Glaucoma Screening",
+  text:"Screening checks related to eye pressure and the optic nerve.",
+  detail:"Glaucoma often develops without early symptoms, so regular screening helps detect pressure-related changes earlier.",
+  points:["Eye-pressure measurement","Optic nerve review","Regular monitoring schedule advice"]},
+ {icon:dropIco,tone:"blue",title:"Diabetic Eye Care",
+  text:"Eye monitoring support for people living with diabetes.",
+  detail:"Diabetes can affect the retina over time. Periodic eye examinations help monitor changes and plan timely care with your doctor.",
+  points:["Retina-focused examination","Coordination with your diabetes care","Reminder-based follow-up planning"]},
+ {icon:childIco,tone:"green",title:"Pediatric Eye Care",
+  text:"Gentle, child-friendly eye examinations for young patients.",
+  detail:"Children's vision develops quickly. Friendly screening helps identify squint, lazy eye tendencies or power issues early.",
+  points:["Child-friendly examination approach","School-vision screening guidance","Parent counselling in simple words"]}
+];
+
+var svcGrid=$("svcGrid");
+services.forEach(function(s,i){
+  var card=document.createElement("article");
+  card.className="svc";
+  card.innerHTML=
+    '<span class="svc-ico '+s.tone+'" aria-hidden="true">'+s.icon+'</span>'+
+    "<h3>"+s.title+"</h3><p>"+s.text+"</p>"+
+    '<div class="svc-detail" id="svcDetail'+i+'" hidden><p style="margin:0">'+s.detail+"</p><ul>"+
+    s.points.map(function(p){return "<li>"+p+"</li>";}).join("")+"</ul></div>"+
+    '<button class="svc-toggle" aria-expanded="false" aria-controls="svcDetail'+i+'">Learn more <span class="chev" aria-hidden="true">▾</span></button>';
+  svcGrid.appendChild(card);
+});
+svcGrid.addEventListener("click",function(e){
+  var btn=e.target.closest(".svc-toggle");
+  if(!btn)return;
+  var panel=$(btn.getAttribute("aria-controls"));
+  var open=panel.hidden;
+  /* close others (accordion behaviour) */
+  svcGrid.querySelectorAll(".svc-detail").forEach(function(p){p.hidden=true;});
+  svcGrid.querySelectorAll(".svc-toggle").forEach(function(b){
+    b.setAttribute("aria-expanded","false");
+    b.firstChild.textContent="Learn more ";
+  });
+  if(open){
+    panel.hidden=false;
+    btn.setAttribute("aria-expanded","true");
+    btn.firstChild.textContent="Show less ";
+  }
+});
+
+/* ---------- Doctors (fictional sample profiles) ---------- */
+function docArt(c1,c2){
+  return '<svg viewBox="0 0 220 190" width="190" aria-hidden="true">'+
+  '<circle cx="110" cy="72" r="38" fill="#f2c9a4"/>'+
+  '<path d="M110 34c-22 0-38 16-38 36 12-18 26-24 38-24s26 6 38 24c0-20-16-36-38-36Z" fill="#33475c"/>'+
+  '<path d="M52 190c5-46 28-68 58-68s53 22 58 68Z" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+  '<path d="M92 130l18 30 18-30-18-9Z" fill="'+c1+'"/>'+
+  '<path d="M86 138c0 20 10 32 24 32s24-12 24-32" fill="none" stroke="'+c2+'" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="134" cy="172" r="7" fill="'+c2+'"/></svg>';
+}
+var doctors=[
+ {name:"Sample Doctor Profile 1 — Demo",role:"Eye Specialist (Demo Profile)",c1:"#0b5cad",c2:"#059669",
+  text:"Fictional profile showing how a senior eye specialist card would appear on the live site.",
+  points:["Focus area shown here in the live site","Consultation days shown here","Languages and chamber info shown here"]},
+ {name:"Sample Doctor Profile 2 — Demo",role:"Cataract Surgeon (Demo Profile)",c1:"#059669",c2:"#0b5cad",
+  text:"Fictional profile showing how a cataract surgeon's card would appear on the live site.",
+  points:["Surgical focus shown here in the live site","Operation days shown here","Follow-up guidance shown here"]},
+ {name:"Sample Doctor Profile 3 — Demo",role:"Refraction Specialist (Demo Profile)",c1:"#1283d6",c2:"#047857",
+  text:"Fictional profile showing how a refraction specialist's card would appear on the live site.",
+  points:["Glasses and power testing focus","Vision screening info shown here","Appointment info shown here"]},
+ {name:"Sample Doctor Profile 4 — Demo",role:"Pediatric Eye Specialist (Demo Profile)",c1:"#047857",c2:"#1283d6",
+  text:"Fictional profile showing how a children's eye specialist card would appear on the live site.",
+  points:["Child eye-care focus shown here","Screening days shown here","Parent guidance info shown here"]}
+];
+var docGrid=$("docGrid");
+doctors.forEach(function(d,i){
+  var card=document.createElement("article");
+  card.className="doc";
+  card.innerHTML='<div class="doc-art" aria-hidden="true">'+docArt(d.c1,d.c2)+'</div>'+
+    '<div class="in"><span class="role">'+d.role+"</span><h3>"+d.name+"</h3><p>"+d.text+"</p>"+
+    '<button class="btn btn-blue btn-sm" data-doc="'+i+'">View Profile</button></div>';
+  docGrid.appendChild(card);
+});
+
+var docOverlay=$("docOverlay"),lastFocus=null;
+function openOverlay(ov){lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow="hidden";}
+function closeOverlay(ov){ov.hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+docGrid.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-doc]");
+  if(!btn)return;
+  var d=doctors[Number(btn.getAttribute("data-doc"))];
+  $("docModalRole").textContent=d.role;
+  $("docModalTitle").textContent=d.name;
+  $("docModalBody").textContent=d.text+" Real name, qualifications, experience and chamber schedule would be added by the hospital before launch — nothing on this card describes a real person.";
+  $("docModalList").innerHTML=d.points.map(function(p){return "<li>"+p+"</li>";}).join("");
+  openOverlay(docOverlay);
+  $("docClose").focus();
+});
+$("docClose").addEventListener("click",function(){closeOverlay(docOverlay);});
+$("docBookBtn").addEventListener("click",function(){closeOverlay(docOverlay);});
+docOverlay.addEventListener("click",function(e){if(e.target===docOverlay)closeOverlay(docOverlay);});
+
+/* ---------- Gallery ---------- */
+function scene(bg1,bg2,inner){
+  return '<svg viewBox="0 0 640 420" width="100%" aria-hidden="true">'+
+  '<defs><linearGradient id="g'+bg1.replace("#","")+'" x1="0" y1="0" x2="1" y2="1">'+
+  '<stop offset="0" stop-color="'+bg1+'"/><stop offset="1" stop-color="'+bg2+'"/></linearGradient></defs>'+
+  '<rect width="640" height="420" fill="url(#g'+bg1.replace("#","")+')"/>'+inner+"</svg>";
+}
+var gallery=[
+ {title:"Reception & Registration",sub:"Illustrated demo scene",
+  art:scene("#e8f5fe","#dff7ec",
+   '<rect x="120" y="250" width="400" height="90" rx="14" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<rect x="120" y="250" width="400" height="26" rx="13" fill="#0b5cad"/>'+
+   '<circle cx="320" cy="196" r="34" fill="#f2c9a4"/><path d="M268 252c6-34 26-50 52-50s46 16 52 50Z" fill="#059669"/>'+
+   '<rect x="170" y="64" width="300" height="54" rx="14" fill="#ffffff" stroke="#dce9f2"/>'+
+   '<path d="M232 91c9-12 21-17 33-17s24 5 33 17c-9 12-21 17-33 17s-24-5-33-17Z" fill="#0b5cad"/><circle cx="265" cy="91" r="8" fill="#059669"/>'+
+   '<rect x="316" y="80" width="120" height="10" rx="5" fill="#073d73"/><rect x="316" y="98" width="84" height="8" rx="4" fill="#b9d2e4"/>')},
+ {title:"Eye Examination Room",sub:"Illustrated demo scene",
+  art:scene("#eaf5fd","#e3f1fc",
+   '<rect x="90" y="300" width="460" height="26" rx="10" fill="#c3d9ea"/>'+
+   '<rect x="270" y="180" width="100" height="124" rx="14" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<circle cx="320" cy="222" r="30" fill="#e3f1fc"/><path d="M296 222c7-10 15-14 24-14s17 4 24 14c-7 10-15 14-24 14s-17-4-24-14Z" fill="#0b5cad"/><circle cx="320" cy="222" r="7" fill="#059669"/>'+
+   '<rect x="296" y="264" width="48" height="10" rx="5" fill="#b9d2e4"/>'+
+   '<circle cx="170" cy="210" r="30" fill="#f2c9a4"/><path d="M122 304c5-42 24-62 48-62s43 20 48 62Z" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<circle cx="472" cy="210" r="30" fill="#e8b58c"/><path d="M424 304c5-42 24-62 48-62s43 20 48 62Z" fill="#1283d6"/>'+
+   '<path d="M206 238l66-16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>')},
+ {title:"Vision Testing Area",sub:"Illustrated demo scene",
+  art:scene("#eefaf4","#e8f5fe",
+   '<rect x="220" y="60" width="200" height="270" rx="16" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<text x="320" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="54" font-weight="800" fill="#073d73">E</text>'+
+   '<text x="320" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-size="40" font-weight="800" fill="#0b5cad">F P</text>'+
+   '<text x="320" y="242" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="800" fill="#059669">T O Z</text>'+
+   '<text x="320" y="284" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#4c6478">L P E D</text>'+
+   '<circle cx="120" cy="300" r="30" fill="#f2c9a4"/><path d="M74 380c5-40 23-58 46-58s41 18 46 58Z" fill="#059669"/>'+
+   '<circle cx="524" cy="300" r="30" fill="#e8b58c"/><path d="M478 380c5-40 23-58 46-58s41 18 46 58Z" fill="#0b5cad"/>')},
+ {title:"Operation Theatre (Demo)",sub:"Illustrated demo scene",
+  art:scene("#e3f1fc","#dcf5ea",
+   '<rect x="110" y="286" width="420" height="34" rx="14" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<rect x="150" y="320" width="26" height="60" fill="#b9d2e4"/><rect x="464" y="320" width="26" height="60" fill="#b9d2e4"/>'+
+   '<rect x="150" y="262" width="250" height="28" rx="14" fill="#1283d6"/>'+
+   '<circle cx="180" cy="262" r="20" fill="#f2c9a4"/>'+
+   '<path d="M320 60v70" stroke="#71879a" stroke-width="8" stroke-linecap="round"/>'+
+   '<path d="M262 168a64 64 0 0 1 116 0Z" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<circle cx="292" cy="158" r="11" fill="#fde68a"/><circle cx="320" cy="150" r="11" fill="#fde68a"/><circle cx="348" cy="158" r="11" fill="#fde68a"/>'+
+   '<path d="M292 176l-40 78M320 172v84M348 176l40 78" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" opacity=".55"/>'+
+   '<circle cx="500" cy="230" r="28" fill="#f2c9a4"/><path d="M456 320c5-40 22-58 44-58s39 18 44 58Z" fill="#059669"/>')},
+ {title:"Optical & Glasses Corner",sub:"Illustrated demo scene",
+  art:scene("#eefaf4","#eaf5fd",
+   '<rect x="90" y="110" width="460" height="16" rx="8" fill="#c3d9ea"/><rect x="90" y="230" width="460" height="16" rx="8" fill="#c3d9ea"/><rect x="90" y="340" width="460" height="16" rx="8" fill="#c3d9ea"/>'+
+   '<g fill="none" stroke-width="7"><circle cx="180" cy="86" r="24" stroke="#0b5cad"/><circle cx="244" cy="86" r="24" stroke="#0b5cad"/><path d="M204 82h16" stroke="#0b5cad"/>'+
+   '<circle cx="360" cy="86" r="24" stroke="#059669"/><circle cx="424" cy="86" r="24" stroke="#059669"/><path d="M384 82h16" stroke="#059669"/>'+
+   '<circle cx="180" cy="206" r="24" stroke="#1283d6"/><circle cx="244" cy="206" r="24" stroke="#1283d6"/><path d="M204 202h16" stroke="#1283d6"/>'+
+   '<circle cx="360" cy="206" r="24" stroke="#047857"/><circle cx="424" cy="206" r="24" stroke="#047857"/><path d="M384 202h16" stroke="#047857"/>'+
+   '<circle cx="270" cy="316" r="24" stroke="#073d73"/><circle cx="334" cy="316" r="24" stroke="#073d73"/><path d="M294 312h16" stroke="#073d73"/></g>')},
+ {title:"Patient Waiting Lounge",sub:"Illustrated demo scene",
+  art:scene("#e8f5fe","#eefaf4",
+   '<rect x="80" y="80" width="200" height="150" rx="14" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>'+
+   '<path d="M110 200c22-30 46-44 70-44s48 14 70 44c-22 30-46 44-70 44s-48-14-70-44Z" fill="#e3f1fc"/>'+
+   '<circle cx="180" cy="200" r="24" fill="#0b5cad"/><circle cx="180" cy="200" r="11" fill="#059669"/>'+
+   '<g><rect x="110" y="292" width="120" height="26" rx="12" fill="#1283d6"/><rect x="110" y="258" width="120" height="40" rx="14" fill="#0b5cad"/>'+
+   '<rect x="260" y="292" width="120" height="26" rx="12" fill="#10b981"/><rect x="260" y="258" width="120" height="40" rx="14" fill="#059669"/>'+
+   '<rect x="410" y="292" width="120" height="26" rx="12" fill="#1283d6"/><rect x="410" y="258" width="120" height="40" rx="14" fill="#0b5cad"/></g>'+
+   '<circle cx="170" cy="228" r="22" fill="#f2c9a4"/><circle cx="320" cy="228" r="22" fill="#e8b58c"/><circle cx="470" cy="228" r="22" fill="#f2c9a4"/>'+
+   '<circle cx="560" cy="150" r="34" fill="#10b981"/><rect x="554" y="178" width="12" height="60" fill="#8a5a3b"/><rect x="532" y="234" width="56" height="34" rx="8" fill="#ffffff" stroke="#c3d9ea" stroke-width="3"/>')}
+];
+var galGrid=$("galGrid"),galIndex=0;
+gallery.forEach(function(g,i){
+  var btn=document.createElement("button");
+  btn.className="gal-item";
+  btn.setAttribute("aria-label","View larger: "+g.title);
+  btn.innerHTML="<figure>"+g.art+"<figcaption>"+g.title+"<span>"+g.sub+" · Tap to enlarge</span></figcaption></figure>";
+  btn.addEventListener("click",function(){showGallery(i);openOverlay($("galOverlay"));$("galClose").focus();});
+  galGrid.appendChild(btn);
+});
+function showGallery(i){
+  galIndex=(i+gallery.length)%gallery.length;
+  var g=gallery[galIndex];
+  $("galArt").innerHTML=g.art;
+  $("galTitle").textContent=g.title;
+  $("galSub").textContent=g.sub+" · Image "+(galIndex+1)+" of "+gallery.length;
+}
+$("galPrev").addEventListener("click",function(){showGallery(galIndex-1);});
+$("galNext").addEventListener("click",function(){showGallery(galIndex+1);});
+$("galClose").addEventListener("click",function(){closeOverlay($("galOverlay"));});
+$("galOverlay").addEventListener("click",function(e){if(e.target===$("galOverlay"))closeOverlay($("galOverlay"));});
+
+/* ---------- FAQ ---------- */
+var faqs=[
+ {q:"How do I book an appointment?",
+  a:"On a live website you would fill in the appointment form or call the hospital's official serial number, and the hospital team would confirm your slot. This demo form only validates your details and shows a summary — it does not book anything."},
+ {q:"What should I bring to my first eye checkup?",
+  a:"Bring any previous eye reports, your current glasses, and a list of medicines you take regularly. If you have diabetes or blood-pressure records, bringing those helps the doctor understand your overall health."},
+ {q:"How often should I get my eyes checked?",
+  a:"Many adults benefit from a routine eye examination every one to two years, and more often if a doctor advises it. People with diabetes, a family history of glaucoma, or new vision changes should ask their doctor about a suitable schedule."},
+ {q:"Will my eyes be dilated during the examination?",
+  a:"Sometimes the doctor uses drops to widen the pupil so the back of the eye can be examined properly. Vision may stay blurry for a few hours afterwards, so bringing an attendant or sunglasses can help."},
+ {q:"Do children need eye checkups too?",
+  a:"Yes. Children's vision develops quickly, and early screening can catch power issues, squint or lazy-eye tendencies while treatment works best. If a child squints, sits very close to screens, or complains of headaches, an eye check is a good idea."},
+ {q:"Is this page the hospital's official website?",
+  a:"No. This is a demo concept created by IBRAHIM WEB STUDIO for portfolio purposes. Doctors, testimonials, hours and contact details shown here are sample content, not official hospital information."}
+];
+var faqList=$("faqList");
+faqs.forEach(function(f,i){
+  var item=document.createElement("div");
+  item.className="faq";
+  item.innerHTML='<button class="faq-q" aria-expanded="false" aria-controls="faqA'+i+'"><span>'+f.q+'</span>'+
+    '<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#0b5cad" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>'+
+    '<div class="faq-a" id="faqA'+i+'" hidden><p>'+f.a+"</p></div>";
+  faqList.appendChild(item);
+});
+faqList.addEventListener("click",function(e){
+  var btn=e.target.closest(".faq-q");
+  if(!btn)return;
+  var panel=$(btn.getAttribute("aria-controls"));
+  var open=panel.hidden;
+  faqList.querySelectorAll(".faq-a").forEach(function(p){p.hidden=true;});
+  faqList.querySelectorAll(".faq-q").forEach(function(b){b.setAttribute("aria-expanded","false");});
+  if(open){panel.hidden=false;btn.setAttribute("aria-expanded","true");}
+});
+
+/* ---------- Appointment form ---------- */
+var form=$("apptForm");
+var dateInput=$("fDate");
+var today=new Date();
+var iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+dateInput.min=iso;
+
+function setError(input,errId,msg){
+  var err=$(errId);
+  if(msg){err.textContent=msg;err.classList.add("show");input.setAttribute("aria-invalid","true");return false;}
+  err.textContent="";err.classList.remove("show");input.removeAttribute("aria-invalid");return true;
+}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("fName"),phone=$("fPhone"),service=$("fService"),time=$("fTime"),note=$("fNote");
+  var ok=true,firstBad=null;
+  function check(valid,input){if(!valid){ok=false;if(!firstBad)firstBad=input;}}
+
+  var nameVal=name.value.trim();
+  check(setError(name,"eName",nameVal.length>=3?"":"Please enter the patient's full name (at least 3 characters)."),name);
+
+  var phoneVal=phone.value.replace(/[\s-]/g,"");
+  var phoneOk=/^(\+880|880|0)1[3-9]\d{8}$/.test(phoneVal);
+  check(setError(phone,"ePhone",phoneOk?"":"Please enter a valid Bangladeshi mobile number, e.g. 01XXXXXXXXX."),phone);
+
+  check(setError(service,"eService",service.value?"":"Please select the eye service you need."),service);
+
+  var dateMsg="";
+  if(!dateInput.value)dateMsg="Please choose a preferred date.";
+  else if(dateInput.value<iso)dateMsg="Please choose today or a future date.";
+  check(setError(dateInput,"eDate",dateMsg),dateInput);
+
+  check(setError(time,"eTime",time.value?"":"Please select a preferred time."),time);
+
+  var result=$("formResult");
+  if(!ok){
+    result.hidden=true;
+    if(firstBad)firstBad.focus();
+    return;
+  }
+  var prettyDate=new Date(dateInput.value+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  result.className="form-result ok";
+  result.innerHTML="<b>Demo request received — no appointment was booked.</b>"+
+    "This is a demo form by IBRAHIM WEB STUDIO, so nothing was sent to the hospital and no serial was created. "+
+    "On a live website, the hospital team would call you to confirm. Your entered details:"+
+    "<ul><li><b>Patient:</b> "+esc(nameVal)+"</li>"+
+    "<li><b>Mobile:</b> "+esc(phone.value.trim())+"</li>"+
+    "<li><b>Service:</b> "+esc(service.value)+"</li>"+
+    "<li><b>Preferred date:</b> "+esc(prettyDate)+"</li>"+
+    "<li><b>Preferred time:</b> "+esc(time.value)+"</li>"+
+    (note.value.trim()?"<li><b>Note:</b> "+esc(note.value.trim())+"</li>":"")+"</ul>";
+  result.hidden=false;
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* Clear a field's error as the user fixes it */
+[["fName","eName"],["fPhone","ePhone"],["fService","eService"],["fDate","eDate"],["fTime","eTime"]].forEach(function(pair){
+  $(pair[0]).addEventListener("input",function(){setError($(pair[0]),pair[1],"");});
+  $(pair[0]).addEventListener("change",function(){setError($(pair[0]),pair[1],"");});
+});
+
+/* ---------- Global Esc ---------- */
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  if(!docOverlay.hidden)closeOverlay(docOverlay);
+  else if(!$("galOverlay").hidden)closeOverlay($("galOverlay"));
+  else if(!mobileMenu.hidden)closeMenu();
+});
+})();
+</script>
+<style>.iws-copyright-badge{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(5,10,20,.9);border:1px solid rgba(25,167,255,.6);border-radius:999px;padding:5px 13px 5px 5px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.iws-copyright-badge img{width:34px;height:34px;border-radius:50%;display:block}.iws-copyright-badge span{color:#fff;font:700 10.5px/1.25 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap}@media(max-width:600px){.iws-copyright-badge{bottom:64px;right:10px}}</style>
+<div class="iws-copyright-badge" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="34" height="34"><span>© 2026 IBRAHIM<br>WEB STUDIO</span></div>
+</body>
+</html>

@@ -1,0 +1,1100 @@
+<!doctype html>
+<!--
+  ============================================================
+  © 2026 IBRAHIM WEB STUDIO — All Rights Reserved.
+  BIZPRO is a fictional demo concept created for the
+  IBRAHIM WEB STUDIO portfolio. Statistics, team members,
+  projects and testimonials shown here are sample content.
+  Official website: https://ibrahim-web-studio.github.io/
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="author" content="IBRAHIM WEB STUDIO">
+<meta name="copyright" content="© 2026 IBRAHIM WEB STUDIO — All rights reserved.">
+<meta name="description" content="BIZPRO — a premium corporate business landing page demo concept by IBRAHIM WEB STUDIO. Fictional demo content.">
+<title>BIZPRO — Corporate Business Landing Page Demo | IBRAHIM WEB STUDIO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123bce'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --royal:#123bce; --royal-2:#0b2a8f; --navy:#071633; --ink:#14213d;
+  --muted:#5b6b8c; --line:#dbe4f5; --bg:#ffffff; --soft:#f3f7ff; --soft-2:#eaf1ff;
+  --sky:#38bdf8; --gold:#f5b942; --green:#0e9f6e; --red:#d92d20;
+  --shadow:0 18px 45px rgba(11,42,143,.12); --shadow-sm:0 8px 24px rgba(11,42,143,.10);
+  --radius:20px; --header-h:72px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--royal)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:calc(var(--header-h) + 46px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------- Demo bar ---------- */
+.demo-bar{background:var(--navy);color:#cfe0ff;font-size:.82rem;text-align:center;padding:8px 16px;letter-spacing:.02em}
+.demo-bar strong{color:#fff;letter-spacing:.14em}
+.demo-bar a{color:#9fd8ff;font-weight:600}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.header-in{height:var(--header-h);display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);flex:none}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--royal),var(--royal-2));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.35rem;box-shadow:var(--shadow-sm)}
+.logo-text{line-height:1.05}
+.logo-text b{font-size:1.3rem;letter-spacing:.06em}
+.logo-text b span{color:var(--royal)}
+.logo-text small{display:block;font-size:.62rem;letter-spacing:.3em;color:var(--muted);font-weight:700}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav.main a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:9px 13px;border-radius:10px;white-space:nowrap}
+nav.main a:hover{background:var(--soft-2);color:var(--royal-2)}
+nav.main a.active{background:var(--soft-2);color:var(--royal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;text-decoration:none;
+  font-weight:700;font-size:.96rem;padding:12px 24px;border-radius:12px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:linear-gradient(135deg,var(--royal),var(--royal-2));color:#fff;box-shadow:0 12px 26px rgba(18,59,206,.30)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(18,59,206,.36)}
+.btn-ghost{background:#fff;color:var(--royal-2);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--royal);background:var(--soft)}
+.btn-light{background:#fff;color:var(--royal-2)}
+.btn-light:hover{transform:translateY(-2px)}
+.header-cta{flex:none}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{border-top:1px solid var(--line);background:#fff;padding:10px 0 18px}
+.mobile-menu ul{list-style:none;margin:0;padding:0}
+.mobile-menu a{display:block;padding:13px 6px;text-decoration:none;color:var(--ink);font-weight:600;border-bottom:1px solid var(--soft-2)}
+.mobile-menu .btn{width:100%;margin-top:14px}
+
+/* ---------- Shared section styles ---------- */
+.section{padding:clamp(56px,9vw,104px) 0}
+.section-soft{background:linear-gradient(180deg,var(--soft),#fff)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--royal);font-weight:800;
+  font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px}
+.eyebrow::before{content:"";width:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--royal),var(--sky))}
+h1,h2,h3{color:var(--navy);line-height:1.15;margin:0}
+h2{font-size:clamp(1.75rem,4.4vw,2.7rem);letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:clamp(1rem,2vw,1.13rem);max-width:680px;margin:16px 0 0}
+.section-head{margin-bottom:clamp(32px,5vw,54px)}
+.section-head.center{text-align:center}
+.section-head.center .eyebrow{justify-content:center}
+.section-head.center .lead{margin-inline:auto}
+.sample-note{display:inline-block;margin-top:14px;background:#fff7e6;border:1px solid #f3ddab;color:#7a5a12;
+  font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:999px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 480px at 88% -10%,rgba(56,189,248,.22),transparent 60%),
+  radial-gradient(760px 460px at -10% 30%,rgba(18,59,206,.14),transparent 60%),
+  linear-gradient(180deg,#f6faff,#fff)}
+.hero::after{content:"IBRAHIM WEB STUDIO";position:absolute;right:-18px;top:46%;transform:rotate(90deg);
+  transform-origin:center;font-size:.72rem;font-weight:800;letter-spacing:.5em;color:rgba(11,42,143,.16);pointer-events:none;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:center;
+  padding:clamp(48px,8vw,92px) 0 clamp(56px,8vw,96px)}
+.hero-badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:7px 16px 7px 9px;font-size:.85rem;font-weight:700;color:var(--royal-2);box-shadow:var(--shadow-sm)}
+.hero-badge i{font-style:normal;background:var(--royal);color:#fff;border-radius:999px;padding:2px 10px;font-size:.72rem;letter-spacing:.1em}
+.hero h1{font-size:clamp(2.15rem,5.6vw,3.9rem);letter-spacing:-.02em;margin:20px 0 0}
+.hero h1 .accent{background:linear-gradient(92deg,var(--royal),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:clamp(1.02rem,2.2vw,1.2rem);margin:20px 0 0;max-width:560px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none;color:var(--ink);font-weight:600;font-size:.94rem}
+.hero-points li{display:flex;gap:8px;align-items:center}
+.tick{width:21px;height:21px;flex:none;border-radius:50%;background:#e3f7ee;color:var(--green);
+  display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.hero-visual{position:relative}
+.hero-card{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.hero-card svg{width:100%;height:auto}
+.float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:13px 17px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px)}
+.float-card b{color:var(--navy);display:block;line-height:1.2}
+.float-card small{color:var(--muted);font-size:.8rem}
+.float-1{left:-14px;bottom:34px}
+.float-2{right:-8px;top:26px}
+.float-ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:1.15rem}
+.ic-blue{background:var(--soft-2);color:var(--royal)}
+.ic-gold{background:#fff3da;color:#b57d10}
+
+/* ---------- Intro ---------- */
+.intro-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,64px);align-items:center}
+.intro-visual{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.intro-visual svg{width:100%;height:auto}
+.intro-copy p{color:var(--muted);margin:18px 0 0}
+.check-list{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.check-list li{display:flex;gap:10px;font-weight:600;color:var(--ink);align-items:flex-start}
+.intro-sign{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap}
+.avatar-badge{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--sky));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none}
+.intro-sign b{color:var(--navy);display:block}
+.intro-sign small{color:var(--muted)}
+
+/* ---------- Stats ---------- */
+.stats-band{background:linear-gradient(120deg,var(--royal-2),var(--royal) 60%,#1d5cff);color:#fff;position:relative;overflow:hidden}
+.stats-band::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 300px at 90% 0%,rgba(56,189,248,.4),transparent 60%)}
+.stats-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
+  padding:clamp(44px,6vw,68px) 0;text-align:center}
+.stat .num{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat .num .suffix{color:var(--sky)}
+.stat p{margin:10px 0 0;color:#cfe0ff;font-weight:600;font-size:.95rem}
+.stats-note{position:relative;text-align:center;color:#a9c4ff;font-size:.82rem;padding:0 0 26px;margin:0}
+
+/* ---------- Services ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  box-shadow:0 4px 18px rgba(11,42,143,.05);transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd0fb}
+.service-ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--soft-2),#fff);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--royal);margin-bottom:18px}
+.service-card h3{font-size:1.18rem}
+.service-card>p{color:var(--muted);margin:10px 0 0;font-size:.97rem}
+.service-detail{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.service-detail ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.service-detail li{display:flex;gap:9px;color:var(--ink);font-size:.94rem;align-items:flex-start}
+.service-toggle{margin-top:auto;padding-top:20px}
+.service-toggle button{background:none;border:0;color:var(--royal);font-weight:800;padding:6px 0;
+  display:inline-flex;gap:8px;align-items:center;font-size:.95rem}
+.service-toggle .chev{transition:transform .2s;display:inline-block}
+.service-toggle button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+/* ---------- Why choose us ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;text-align:left}
+.why-num{font-size:.8rem;font-weight:800;letter-spacing:.2em;color:var(--sky)}
+.why-card h3{font-size:1.08rem;margin:12px 0 0}
+.why-card p{color:var(--muted);font-size:.94rem;margin:9px 0 0}
+.process{margin-top:26px;background:var(--navy);border-radius:26px;color:#dbe7ff;padding:clamp(28px,4vw,44px)}
+.process h3{color:#fff;font-size:1.3rem}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:26px}
+.step{border-top:2px solid rgba(56,189,248,.45);padding-top:16px}
+.step b{color:#fff;display:block}
+.step span{color:var(--sky);font-weight:800;font-size:.8rem;letter-spacing:.18em}
+.step p{color:#a9c4ff;font-size:.92rem;margin:8px 0 0}
+
+/* ---------- Projects ---------- */
+.project-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 18px rgba(11,42,143,.05);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.project-thumb{position:relative}
+.project-thumb svg{width:100%;height:auto}
+.project-tag{position:absolute;top:14px;left:14px;background:rgba(7,22,51,.82);color:#fff;font-size:.72rem;
+  font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:999px}
+.project-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.project-body h3{font-size:1.15rem}
+.project-body p{color:var(--muted);font-size:.95rem;margin:9px 0 0}
+.project-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--soft);border:1px solid var(--line);color:var(--royal-2);font-size:.78rem;font-weight:700;
+  padding:4px 11px;border-radius:999px}
+.project-body .btn{margin-top:auto;align-self:flex-start}
+.project-body .btn-wrap{margin-top:20px}
+
+/* ---------- Team ---------- */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.team-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 22px;text-align:center;
+  transition:transform .2s,box-shadow .2s}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-card svg{margin:0 auto}
+.team-card h3{font-size:1.08rem;margin-top:18px}
+.team-card .role{color:var(--royal);font-weight:700;font-size:.88rem;margin:4px 0 0}
+.team-card p{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+
+/* ---------- Testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;
+  display:flex;flex-direction:column;box-shadow:0 4px 18px rgba(11,42,143,.05)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:1rem}
+.testi-card blockquote{margin:16px 0 0;color:var(--ink);font-size:1rem}
+.testi-who{display:flex;gap:13px;align-items:center;margin-top:auto;padding-top:24px}
+.testi-who .avatar-badge{width:48px;height:48px;font-size:.92rem}
+.testi-who b{color:var(--navy);display:block;line-height:1.25}
+.testi-who small{color:var(--muted)}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,60px);align-items:start}
+.contact-info{background:linear-gradient(150deg,var(--royal-2),var(--royal));color:#fff;border-radius:26px;
+  padding:clamp(30px,4vw,44px);box-shadow:var(--shadow)}
+.contact-info h3{color:#fff;font-size:1.45rem}
+.contact-info>p{color:#cfe0ff;margin:14px 0 0}
+.contact-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start}
+.contact-list .ic{width:44px;height:44px;flex:none;border-radius:13px;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;font-size:1.05rem}
+.contact-list b{display:block}
+.contact-list span{color:#cfe0ff;font-size:.93rem}
+.contact-form{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(28px,4vw,42px);box-shadow:var(--shadow-sm)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;color:var(--navy);font-size:.92rem}
+.field label .req{color:var(--red)}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;
+  background:#fbfdff;color:var(--ink);width:100%}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--royal);
+  box-shadow:0 0 0 3px rgba(18,59,206,.16)}
+.field [aria-invalid="true"]{border-color:var(--red)}
+.error{color:var(--red);font-size:.86rem;font-weight:600;margin:0}
+.form-note{color:var(--muted);font-size:.88rem;margin:18px 0 0}
+.form-status{margin-top:20px;border-radius:14px;padding:16px 18px;font-weight:600}
+.form-status.success{background:#e7f8f0;border:1px solid #a7e8c9;color:#065f46}
+.form-status .summary{margin:10px 0 0;padding-left:18px;font-weight:500}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:linear-gradient(120deg,var(--navy),var(--royal-2));border-radius:28px;color:#fff;
+  padding:clamp(36px,6vw,60px);text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 50% -20%,rgba(56,189,248,.45),transparent 65%)}
+.cta-band>*{position:relative}
+.cta-band h2{color:#fff}
+.cta-band p{color:#cfe0ff;max-width:620px;margin:16px auto 0}
+.cta-band .hero-ctas{justify-content:center}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy);color:#a9c4ff}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding:clamp(48px,7vw,72px) 0 40px}
+footer .logo-text b{color:#fff}
+footer .logo-text small{color:#7d97cf}
+.footer-about{margin:18px 0 0;font-size:.95rem;max-width:320px}
+footer h3{color:#fff;font-size:1rem;letter-spacing:.04em;margin-bottom:18px}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.footer-links a{color:#a9c4ff;text-decoration:none;font-size:.95rem}
+.footer-links a:hover{color:#fff}
+.footer-contact p{margin:0 0 11px;font-size:.95rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;flex-wrap:wrap;gap:10px 26px;
+  justify-content:space-between;font-size:.88rem}
+.footer-bottom a{color:#9fd8ff;font-weight:700;text-decoration:none}
+.footer-bottom a:hover{text-decoration:underline}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(7,22,51,.62);backdrop-filter:blur(4px);z-index:150;
+  display:grid;place-items:center;padding:18px;overflow-y:auto}
+.modal{background:#fff;border-radius:24px;max-width:640px;width:100%;box-shadow:var(--shadow);overflow:hidden;
+  animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-thumb svg{width:100%;height:auto}
+.modal-body{padding:28px clamp(22px,4vw,36px) 34px;position:relative}
+.modal-body h3{font-size:1.5rem;padding-right:44px}
+.modal-body .modal-cat{color:var(--royal);font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px}
+.modal-body p.desc{color:var(--muted);margin:14px 0 0}
+.modal-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.modal-facts div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.modal-facts b{color:var(--navy);display:block;font-size:.98rem}
+.modal-facts span{color:var(--muted);font-size:.8rem;font-weight:600}
+.modal-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:1.05rem;color:var(--navy);display:grid;place-items:center}
+.modal-close:hover{background:var(--soft-2)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+body.modal-open{overflow:hidden}
+
+/* ---------- Back to top / reveal ---------- */
+.to-top{position:fixed;right:18px;bottom:18px;z-index:90;width:50px;height:50px;border-radius:50%;border:0;
+  background:linear-gradient(135deg,var(--royal),var(--royal-2));color:#fff;font-size:1.15rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html.js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  nav.main,.header-cta{display:none}
+  .burger{display:flex}
+  .cards,.testi-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .hero-grid,.intro-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:560px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .float-1{left:8px}
+  .float-2{right:8px}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .cards,.testi-grid,.why-grid,.team-grid,.process-steps,.form-grid{grid-template-columns:1fr}
+  .check-list{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%}
+  .cta-band .hero-ctas .btn{width:100%}
+  .modal-facts{grid-template-columns:1fr}
+  .float-card{padding:10px 13px}
+  .float-2{display:none}
+  .demo-bar{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="demo-bar"><strong>DEMO CONCEPT</strong> &nbsp;·&nbsp; BIZPRO is a fictional company created for the IBRAHIM WEB STUDIO portfolio. &nbsp;<a href="https://ibrahim-web-studio.github.io/">Visit IBRAHIM WEB STUDIO</a></div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#home" aria-label="BIZPRO — back to top">
+      <span class="logo-mark" aria-hidden="true">B</span>
+      <span class="logo-text"><b>BIZ<span>PRO</span></b><small>CORPORATE GROUP</small></span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <ul>
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#services" data-nav="services">Services</a></li>
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#team" data-nav="team">Team</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#contact">Free Consultation</a>
+    <button class="burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">Free Consultation</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge"><i>NEW</i> Corporate growth partners for ambitious teams</span>
+      <h1 id="heroTitle">We help companies <span class="accent">grow with confidence</span> and clarity.</h1>
+      <p class="sub">BIZPRO brings strategy, technology and operations together in one accountable team — so your business can plan boldly, execute cleanly and measure every result.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Book a Free Consultation →</a>
+        <a class="btn btn-ghost" href="#services">Explore Our Services</a>
+      </div>
+      <ul class="hero-points">
+        <li><span class="tick" aria-hidden="true">✓</span> No-obligation first session</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Clear, fixed-scope proposals</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Weekly progress reporting</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card" role="img" aria-label="Illustration of a modern corporate skyline with glass office towers">
+        <svg viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#eff6ff"/>
+            </linearGradient>
+            <linearGradient id="glassA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1d5cff"/><stop offset="1" stop-color="#0b2a8f"/>
+            </linearGradient>
+            <linearGradient id="glassB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#123bce"/>
+            </linearGradient>
+            <linearGradient id="glassC" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#3b82f6"/>
+            </linearGradient>
+            <pattern id="win" width="26" height="34" patternUnits="userSpaceOnUse">
+              <rect x="5" y="7" width="15" height="19" rx="2" fill="#ffffff" opacity=".55"/>
+            </pattern>
+            <pattern id="win2" width="22" height="30" patternUnits="userSpaceOnUse">
+              <rect x="4" y="6" width="13" height="16" rx="2" fill="#e0f2fe" opacity=".8"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="520" fill="url(#sky)"/>
+          <circle cx="540" cy="86" r="40" fill="#fde68a"/>
+          <circle cx="540" cy="86" r="58" fill="#fde68a" opacity=".35"/>
+          <ellipse cx="130" cy="92" rx="74" ry="20" fill="#ffffff" opacity=".85"/>
+          <ellipse cx="420" cy="60" rx="58" ry="16" fill="#ffffff" opacity=".7"/>
+          <rect x="36" y="238" width="96" height="236" rx="8" fill="url(#glassC)"/>
+          <rect x="36" y="238" width="96" height="236" rx="8" fill="url(#win2)"/>
+          <rect x="468" y="206" width="112" height="268" rx="8" fill="url(#glassB)"/>
+          <rect x="468" y="206" width="112" height="268" rx="8" fill="url(#win)"/>
+          <rect x="150" y="140" width="150" height="334" rx="10" fill="url(#glassA)"/>
+          <rect x="150" y="140" width="150" height="334" rx="10" fill="url(#win)"/>
+          <polygon points="150,140 225,96 300,140" fill="#0b2a8f"/>
+          <rect x="318" y="186" width="132" height="288" rx="10" fill="#ffffff"/>
+          <rect x="318" y="186" width="132" height="288" rx="10" fill="url(#win2)"/>
+          <rect x="318" y="186" width="132" height="14" rx="7" fill="#123bce"/>
+          <rect x="196" y="404" width="58" height="70" rx="6" fill="#071633"/>
+          <rect x="0" y="474" width="640" height="46" fill="#0b2a8f"/>
+          <rect x="0" y="474" width="640" height="6" fill="#38bdf8"/>
+          <circle cx="86" cy="452" r="20" fill="#22c55e"/><rect x="82" y="462" width="8" height="16" fill="#166534"/>
+          <circle cx="596" cy="452" r="20" fill="#22c55e"/><rect x="592" y="462" width="8" height="16" fill="#166534"/>
+        </svg>
+      </div>
+      <div class="float-card float-1">
+        <span class="float-ic ic-blue" aria-hidden="true">↗</span>
+        <span><b>Growth Roadmap</b><small>Quarterly planning, delivered</small></span>
+      </div>
+      <div class="float-card float-2">
+        <span class="float-ic ic-gold" aria-hidden="true">★</span>
+        <span><b>Enterprise Ready</b><small>Process · People · Technology</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap intro-grid">
+    <div class="intro-visual reveal" role="img" aria-label="Illustration of a corporate headquarters building with a rising growth chart">
+      <svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="aboutBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#123bce"/><stop offset="1" stop-color="#071633"/>
+          </linearGradient>
+          <pattern id="win3" width="30" height="38" patternUnits="userSpaceOnUse">
+            <rect x="6" y="8" width="17" height="21" rx="2" fill="#bae6fd" opacity=".85"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="500" fill="url(#aboutBg)"/>
+        <circle cx="508" cy="78" r="120" fill="#38bdf8" opacity=".18"/>
+        <circle cx="70" cy="440" r="130" fill="#38bdf8" opacity=".12"/>
+        <rect x="92" y="150" width="210" height="300" rx="12" fill="#ffffff" opacity=".96"/>
+        <rect x="92" y="150" width="210" height="300" rx="12" fill="url(#win3)"/>
+        <rect x="92" y="150" width="210" height="16" rx="8" fill="#38bdf8"/>
+        <rect x="170" y="386" width="54" height="64" rx="6" fill="#0b2a8f"/>
+        <rect x="330" y="226" width="150" height="224" rx="12" fill="#dbeafe"/>
+        <rect x="330" y="226" width="150" height="224" rx="12" fill="url(#win3)"/>
+        <polyline points="70,400 190,330 290,352 400,246 520,168" fill="none" stroke="#f5b942" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="520" cy="168" r="13" fill="#f5b942"/>
+        <circle cx="400" cy="246" r="10" fill="#ffffff"/>
+        <circle cx="190" cy="330" r="10" fill="#ffffff"/>
+        <rect x="0" y="450" width="600" height="50" fill="#050f28"/>
+      </svg>
+    </div>
+    <div class="intro-copy reveal">
+      <p class="eyebrow">Who We Are</p>
+      <h2 id="aboutTitle">A corporate partner built for long-term results</h2>
+      <p>BIZPRO is a business consulting and solutions group that helps companies modernise how they plan, sell and operate. We combine senior consultants, product engineers and operations specialists in one team, so decisions made in the boardroom actually reach the front line.</p>
+      <p>From first workshop to final handover, every engagement runs on a written scope, named owners and measurable milestones. You always know what is happening, what it costs and what it delivered.</p>
+      <ul class="check-list">
+        <li><span class="tick" aria-hidden="true">✓</span> Senior-led delivery teams</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Transparent fixed-scope pricing</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Data-backed recommendations</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Training and handover included</li>
+      </ul>
+      <div class="intro-sign">
+        <span class="avatar-badge" aria-hidden="true">AR</span>
+        <span><b>Alex Rahman</b><small>Managing Director, BIZPRO (demo profile)</small></span>
+        <a class="btn btn-ghost" href="#team">Meet the Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band" id="stats" aria-labelledby="statsTitle">
+  <div class="wrap">
+    <h2 id="statsTitle" hidden>Business statistics</h2>
+    <div class="stats-grid">
+      <div class="stat"><div class="num"><span data-count="250">0</span><span class="suffix">+</span></div><p>Projects Delivered</p></div>
+      <div class="stat"><div class="num"><span data-count="120">0</span><span class="suffix">+</span></div><p>Corporate Clients</p></div>
+      <div class="stat"><div class="num"><span data-count="15">0</span><span class="suffix">+</span></div><p>Years of Experience</p></div>
+      <div class="stat"><div class="num"><span data-count="98">0</span><span class="suffix">%</span></div><p>Client Satisfaction</p></div>
+    </div>
+    <p class="stats-note">Sample figures shown for demonstration purposes only — BIZPRO is a fictional demo brand.</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services" aria-labelledby="servicesTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Services &amp; Solutions</p>
+      <h2 id="servicesTitle">Everything your business needs to move forward</h2>
+      <p class="lead">Six practice areas, one accountable team. Tap “View details” on any service to see exactly what is included.</p>
+    </div>
+    <div class="cards" id="serviceCards"><!-- rendered by script --></div>
+    <noscript><p class="lead">Service details need JavaScript enabled. Core services: Business Consulting, Digital Transformation, Financial Advisory, HR &amp; Talent Solutions, Marketing Strategy and IT &amp; Cloud Services.</p></noscript>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="section section-soft" id="why" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Why Choose Us</p>
+      <h2 id="whyTitle">Enterprise discipline, human partnership</h2>
+      <p class="lead">We are measured by the outcomes we leave behind — clearer processes, stronger teams and numbers that keep improving after we leave.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal"><span class="why-num">01</span><h3>Proven Methodology</h3><p>A tested four-stage framework — discover, design, deliver, improve — refined across hundreds of engagements.</p></article>
+      <article class="why-card reveal"><span class="why-num">02</span><h3>Senior Specialists Only</h3><p>No hand-offs to juniors. The consultants you meet in the first meeting are the people who do the work.</p></article>
+      <article class="why-card reveal"><span class="why-num">03</span><h3>Transparent Reporting</h3><p>Weekly dashboards show progress, spend and risks in plain language — no surprises at invoice time.</p></article>
+      <article class="why-card reveal"><span class="why-num">04</span><h3>Support After Launch</h3><p>Training, documentation and a 90-day optimisation window are built into every engagement.</p></article>
+    </div>
+    <div class="process reveal">
+      <h3>How an engagement runs</h3>
+      <div class="process-steps">
+        <div class="step"><span>STEP 1</span><b>Discover</b><p>We audit your current operation, market and numbers to find the real constraints.</p></div>
+        <div class="step"><span>STEP 2</span><b>Design</b><p>You approve a written roadmap with scope, owners, timeline and fixed pricing.</p></div>
+        <div class="step"><span>STEP 3</span><b>Deliver</b><p>Weekly sprints with demos you can see, test and comment on as work progresses.</p></div>
+        <div class="step"><span>STEP 4</span><b>Improve</b><p>We measure results against the baseline and tune until targets are met.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects" aria-labelledby="projectsTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Featured Projects</p>
+      <h2 id="projectsTitle">Recent work, measurable outcomes</h2>
+      <p class="lead">Open any project to see the challenge, the approach and the result in detail.</p>
+      <span class="sample-note">Sample portfolio — project names and results are demo content.</span>
+    </div>
+    <div class="cards" id="projectCards"><!-- rendered by script --></div>
+    <noscript><p class="lead">Project details need JavaScript enabled.</p></noscript>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="section section-soft" id="team" aria-labelledby="teamTitle">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Our Team</p>
+      <h2 id="teamTitle">Meet the people behind BIZPRO</h2>
+      <p class="lead">A compact senior team across strategy, technology, finance and people operations.</p>
+      <span class="sample-note">Demo profiles — these team members are fictional.</span>
+    </div>
+    <div class="team-grid" id="teamGrid"><!-- rendered by script --></div>
+    <noscript><p class="lead">Team profiles need JavaScript enabled.</p></noscript>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" id="testimonials" aria-labelledby="testiTitle">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Client Testimonials</p>
+      <h2 id="testiTitle">What partners say about working with us</h2>
+      <span class="sample-note">Sample testimonials written for this demo — not real client reviews.</span>
+    </div>
+    <div class="testi-grid" id="testiGrid"><!-- rendered by script --></div>
+    <noscript><p class="lead">Testimonials need JavaScript enabled.</p></noscript>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section section-soft" id="contact" aria-labelledby="contactTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Contact &amp; Consultation</p>
+      <h2 id="contactTitle">Tell us where your business wants to go</h2>
+      <p class="lead">Share a few details and we will reply with next steps and a consultation time. Fields marked * are required.</p>
+    </div>
+    <div class="contact-grid">
+      <aside class="contact-info reveal" aria-label="Contact information (demo)">
+        <h3>Talk to a consultant</h3>
+        <p>Prefer a conversation first? Reach the demo office through any channel below.</p>
+        <ul class="contact-list">
+          <li><span class="ic" aria-hidden="true">✉</span><span><b>Email</b><span>hello@bizpro.example</span></span></li>
+          <li><span class="ic" aria-hidden="true">☎</span><span><b>Phone</b><span>+880 1XXX-XXXXXX (demo number)</span></span></li>
+          <li><span class="ic" aria-hidden="true">⌖</span><span><b>Office</b><span>Corporate Avenue, Business District (demo address)</span></span></li>
+          <li><span class="ic" aria-hidden="true">◷</span><span><b>Hours</b><span>Sunday – Thursday, 9:00 AM – 6:00 PM</span></span></li>
+        </ul>
+      </aside>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="eName">
+            <p class="error" id="eName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fEmail">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="eEmail">
+            <p class="error" id="eEmail" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fCompany">Company</label>
+            <input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="Company name (optional)">
+          </div>
+          <div class="field">
+            <label for="fService">Service needed <span class="req" aria-hidden="true">*</span></label>
+            <select id="fService" name="service" aria-describedby="eService">
+              <option value="">Select a service…</option>
+              <option>Business Consulting</option>
+              <option>Digital Transformation</option>
+              <option>Financial Advisory</option>
+              <option>HR &amp; Talent Solutions</option>
+              <option>Marketing Strategy</option>
+              <option>IT &amp; Cloud Services</option>
+              <option>Not sure yet</option>
+            </select>
+            <p class="error" id="eService" hidden></p>
+          </div>
+          <div class="field full">
+            <label for="fMessage">How can we help? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="fMessage" name="message" placeholder="Briefly describe your goal or challenge (at least 20 characters)…" aria-describedby="eMessage"></textarea>
+            <p class="error" id="eMessage" hidden></p>
+          </div>
+        </div>
+        <p class="form-note">This is a demo form. Your details are validated in your browser only — nothing is sent to a server.</p>
+        <div style="margin-top:20px"><button class="btn btn-primary" type="submit" style="width:100%">Request Consultation →</button></div>
+        <div class="form-status success" id="formStatus" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+    <div style="margin-top:clamp(40px,6vw,64px)" class="cta-band reveal">
+      <h2>Ready to build a stronger business?</h2>
+      <p>Start with a free, no-obligation consultation. We will review your goals, identify the highest-impact next step and give you a clear written proposal.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#contact">Book Your Free Consultation</a>
+        <a class="btn btn-ghost" href="#projects" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">See Featured Projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="#home" aria-label="BIZPRO — back to top">
+        <span class="logo-mark" aria-hidden="true">B</span>
+        <span class="logo-text"><b>BIZ<span>PRO</span></b><small>CORPORATE GROUP</small></span>
+      </a>
+      <p class="footer-about">BIZPRO helps companies plan, modernise and grow with senior consultants, clear reporting and measurable outcomes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#team">Our Team</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Services</h3>
+      <ul class="footer-links">
+        <li><a href="#services">Business Consulting</a></li>
+        <li><a href="#services">Digital Transformation</a></li>
+        <li><a href="#services">Financial Advisory</a></li>
+        <li><a href="#services">Marketing Strategy</a></li>
+        <li><a href="#services">IT &amp; Cloud Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>hello@bizpro.example</p>
+      <p>+880 1XXX-XXXXXX (demo)</p>
+      <p>Corporate Avenue, Business District (demo address)</p>
+      <p><a href="#contact" style="color:#9fd8ff;font-weight:700">Request a consultation →</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 IBRAHIM WEB STUDIO — All rights reserved. BIZPRO is a fictional demo concept; all content is sample content.</span>
+    <a href="https://ibrahim-web-studio.github.io/">ibrahim-web-studio.github.io</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="projectModal">
+    <div class="modal-thumb" id="modalThumb"></div>
+    <div class="modal-body">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">✕</button>
+      <p class="modal-cat" id="modalCat"></p>
+      <h3 id="modalTitle"></h3>
+      <p class="desc" id="modalDesc"></p>
+      <div class="modal-facts">
+        <div><span>Industry</span><b id="modalIndustry"></b></div>
+        <div><span>Timeline</span><b id="modalTimeline"></b></div>
+        <div><span>Outcome</span><b id="modalOutcome"></b></div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="#contact" id="modalCta">Start a Similar Project</a>
+        <button class="btn btn-ghost" type="button" id="modalClose2">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  'use strict';
+
+  /* ---------------- Data (fictional demo content) ---------------- */
+  var ICONS = {
+    strategy: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+    digital: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 2.5 2.5L16 8"/></svg>',
+    finance: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+    people: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 5.9M21 20c0-2.8-1.9-4.8-4.5-5.3"/></svg>',
+    marketing: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l4 1 2 5h2.5L9.8 15 21 19V4L7 10H3z"/><path d="M21 8a4 4 0 0 1 0 7"/></svg>',
+    cloud: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18z"/></svg>'
+  };
+
+  var SERVICES = [
+    { icon: 'strategy', title: 'Business Consulting',
+      text: 'Clear strategy, sharper priorities and an operating plan your whole leadership team can execute.',
+      points: ['Market and competitor analysis', 'Growth and expansion roadmaps', 'Operating model redesign', 'Quarterly strategy reviews'] },
+    { icon: 'digital', title: 'Digital Transformation',
+      text: 'Modernise manual processes with the right tools, automation and staff training — step by step.',
+      points: ['Process audit and automation plan', 'CRM and ERP selection support', 'Paperless workflow rollout', 'Change management and training'] },
+    { icon: 'finance', title: 'Financial Advisory',
+      text: 'Understand your numbers, control cash flow and plan investment with confidence.',
+      points: ['Budgeting and cash-flow forecasting', 'Cost structure review', 'Pricing and margin analysis', 'Investor-ready reporting'] },
+    { icon: 'people', title: 'HR & Talent Solutions',
+      text: 'Hire better, onboard faster and build a team structure that supports your growth stage.',
+      points: ['Org structure and role design', 'Hiring process setup', 'Performance review systems', 'Leadership coaching programmes'] },
+    { icon: 'marketing', title: 'Marketing Strategy',
+      text: 'Position your brand clearly and turn marketing spend into a predictable pipeline.',
+      points: ['Brand positioning and messaging', 'Digital campaign planning', 'Content and funnel strategy', 'Campaign performance reporting'] },
+    { icon: 'cloud', title: 'IT & Cloud Services',
+      text: 'Secure, reliable technology foundations that scale with your business, not against it.',
+      points: ['Cloud migration planning', 'Cybersecurity basics audit', 'Backup and recovery setup', 'Managed IT support plans'] }
+  ];
+
+  function thumbSVG(id, c1, c2, variant) {
+    var shapes = '', extra = '';
+    if (variant === 0) {
+      shapes = '<rect x="60" y="90" width="90" height="150" rx="6"/>' +
+        '<rect x="170" y="50" width="110" height="190" rx="6"/>' +
+        '<rect x="300" y="110" width="80" height="130" rx="6"/>';
+    } else if (variant === 1) {
+      shapes = '<polygon points="90,240 150,60 210,240"/>' +
+        '<rect x="240" y="100" width="130" height="140" rx="6"/>' +
+        '<rect x="60" y="170" width="60" height="70" rx="6"/>';
+    } else {
+      shapes = '<rect x="70" y="130" width="180" height="110" rx="8"/>' +
+        '<rect x="270" y="70" width="90" height="170" rx="6"/>';
+      extra = '<circle cx="360" cy="60" r="26" fill="#fde68a"/>';
+    }
+    return '<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs><linearGradient id="tg' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
+      '<pattern id="tw' + id + '" width="24" height="30" patternUnits="userSpaceOnUse">' +
+      '<rect x="5" y="6" width="13" height="16" rx="2" fill="#123bce" opacity=".38"/></pattern></defs>' +
+      '<rect width="440" height="260" fill="url(#tg' + id + ')"/>' + extra +
+      '<g fill="#eaf2ff" opacity=".95">' + shapes + '</g>' +
+      '<g fill="url(#tw' + id + ')">' + shapes + '</g>' +
+      '<rect x="0" y="240" width="440" height="20" fill="#071633" opacity=".55"/></svg>';
+  }
+
+  var PROJECTS = [
+    { title: 'Retail Group Operations Overhaul', cat: 'Operations', industry: 'Retail', timeline: '5 months', outcome: '−28% operating cost',
+      short: 'Unified inventory, purchasing and reporting across 14 store locations for a regional retail group.',
+      desc: 'A growing retail group was running each store on separate spreadsheets, causing stock-outs and slow month-end reporting. BIZPRO mapped every core process, introduced a single inventory system and trained store managers on weekly reporting. Within two quarters, stock-outs fell sharply and head office gained one live view of sales and margins across all locations.',
+      chips: ['Process Design', 'Inventory Systems', 'Training'], c1: '#123bce', c2: '#38bdf8', v: 0 },
+    { title: 'Fintech Platform Launch Strategy', cat: 'Digital', industry: 'Financial Services', timeline: '4 months', outcome: '3× faster onboarding',
+      short: 'Go-to-market strategy and digital onboarding redesign for a new payments platform.',
+      desc: 'A payments startup needed to launch against established competitors. We defined the target segment, rebuilt the onboarding journey from nine steps to three, and set up analytics to measure every drop-off point. The platform reached its first-year activation target two months early.',
+      chips: ['Go-To-Market', 'UX Strategy', 'Analytics'], c1: '#0b2a8f', c2: '#1d5cff', v: 1 },
+    { title: 'Manufacturing Cost Optimisation', cat: 'Finance', industry: 'Manufacturing', timeline: '6 months', outcome: '+11% gross margin',
+      short: 'Cost structure review and supplier renegotiation programme for a mid-size manufacturer.',
+      desc: 'Rising input costs were compressing margins. Our finance team built a product-level cost model, identified the five largest cost drivers and supported supplier renegotiations. Combined with a revised pricing policy, gross margin recovered by eleven points without losing key accounts.',
+      chips: ['Cost Modelling', 'Procurement', 'Pricing'], c1: '#1e40af', c2: '#60a5fa', v: 2 },
+    { title: 'Healthcare Network HR Transformation', cat: 'People', industry: 'Healthcare', timeline: '7 months', outcome: '−40% hiring time',
+      short: 'Standardised hiring, onboarding and performance reviews across a multi-site clinic network.',
+      desc: 'Each clinic hired differently, creating inconsistent quality and long vacancies. We designed one hiring pipeline, role scorecards and a 30-60-90 onboarding plan, then coached clinic managers through the first two hiring cycles. Average time-to-hire dropped by forty percent.',
+      chips: ['HR Systems', 'Onboarding', 'Coaching'], c1: '#0369a1', c2: '#38bdf8', v: 0 },
+    { title: 'Corporate Brand & Demand Engine', cat: 'Marketing', industry: 'Professional Services', timeline: '3 months', outcome: '2.4× qualified leads',
+      short: 'Repositioning and a content-led demand programme for a B2B services firm.',
+      desc: 'A capable services firm was invisible to its ideal clients. We clarified the positioning, rebuilt the messaging around client outcomes and launched a monthly content and webinar programme. Qualified enquiries more than doubled within one quarter.',
+      chips: ['Positioning', 'Content Strategy', 'Campaigns'], c1: '#123bce', c2: '#7c3aed', v: 1 },
+    { title: 'Cloud Migration for Logistics Group', cat: 'Technology', industry: 'Logistics', timeline: '5 months', outcome: '99.9% system uptime',
+      short: 'Planned and supervised migration of core systems to the cloud with zero downtime.',
+      desc: 'A logistics group depended on ageing on-site servers that failed during peak season. We audited every system, sequenced the migration to avoid peak weeks, and set up automated backups and monitoring. The group now runs on cloud infrastructure with near-perfect uptime.',
+      chips: ['Cloud Migration', 'Security', 'Support'], c1: '#0b2a8f', c2: '#0ea5e9', v: 2 }
+  ];
+
+  var TEAM = [
+    { initials: 'AR', name: 'Alex Rahman', role: 'Managing Director', bio: 'Former operations chief with 15 years leading growth programmes across retail and services.', c1: '#123bce', c2: '#38bdf8' },
+    { initials: 'SK', name: 'Sara Karim', role: 'Head of Strategy', bio: 'Turns market research into roadmaps leadership teams actually follow, quarter after quarter.', c1: '#0b2a8f', c2: '#1d5cff' },
+    { initials: 'DT', name: 'David Tan', role: 'Technology Director', bio: 'Leads digital transformation and cloud programmes with a focus on security and uptime.', c1: '#0369a1', c2: '#38bdf8' },
+    { initials: 'MN', name: 'Maya Noor', role: 'Finance & People Lead', bio: 'Connects the numbers to the team — budgeting, hiring systems and performance culture.', c1: '#1e40af', c2: '#60a5fa' }
+  ];
+
+  var TESTIMONIALS = [
+    { quote: 'BIZPRO gave us one clear plan instead of ten opinions. Weekly reporting meant our board always knew exactly where the programme stood.', name: 'Sample Client A', role: 'Chief Operating Officer, Retail Group (demo)', initials: 'CA' },
+    { quote: 'The team worked alongside our managers, not above them. By handover, our own staff were running the new systems with confidence.', name: 'Sample Client B', role: 'HR Director, Clinic Network (demo)', initials: 'CB' },
+    { quote: 'Fixed scope, fixed price, delivered on the date promised. The cost model they built still guides our pricing decisions today.', name: 'Sample Client C', role: 'Managing Director, Manufacturing (demo)', initials: 'CC' }
+  ];
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ---------------- Services (expandable cards) ---------------- */
+  var serviceCards = document.getElementById('serviceCards');
+  serviceCards.innerHTML = SERVICES.map(function (s, i) {
+    return '<article class="service-card reveal">' +
+      '<div class="service-ic">' + ICONS[s.icon] + '</div>' +
+      '<h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
+      '<div class="service-detail" id="svcDetail' + i + '" hidden><ul>' +
+        s.points.map(function (p) { return '<li><span class="tick" aria-hidden="true">✓</span>' + esc(p) + '</li>'; }).join('') +
+      '</ul></div>' +
+      '<div class="service-toggle"><button type="button" aria-expanded="false" aria-controls="svcDetail' + i + '" data-svc="' + i + '">' +
+      '<span class="lbl">View details</span> <span class="chev" aria-hidden="true">▾</span></button></div>' +
+      '</article>';
+  }).join('');
+
+  serviceCards.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-svc]');
+    if (!btn) return;
+    var detail = document.getElementById(btn.getAttribute('aria-controls'));
+    var willOpen = detail.hidden;
+    // Accordion behaviour: close any other open service.
+    serviceCards.querySelectorAll('.service-detail').forEach(function (d) { d.hidden = true; });
+    serviceCards.querySelectorAll('[data-svc]').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      b.querySelector('.lbl').textContent = 'View details';
+    });
+    if (willOpen) {
+      detail.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      btn.querySelector('.lbl').textContent = 'Hide details';
+    }
+  });
+
+  /* ---------------- Projects + modal ---------------- */
+  var projectCards = document.getElementById('projectCards');
+  projectCards.innerHTML = PROJECTS.map(function (p, i) {
+    return '<article class="project-card reveal">' +
+      '<div class="project-thumb">' + thumbSVG('p' + i, p.c1, p.c2, p.v) +
+      '<span class="project-tag">' + esc(p.cat.toUpperCase()) + '</span></div>' +
+      '<div class="project-body"><h3>' + esc(p.title) + '</h3><p>' + esc(p.short) + '</p>' +
+      '<div class="project-meta">' + p.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
+      '<div class="btn-wrap"><button class="btn btn-ghost" type="button" data-project="' + i + '" aria-haspopup="dialog">View Project Details →</button></div>' +
+      '</div></article>';
+  }).join('');
+
+  var backdrop = document.getElementById('modalBackdrop');
+  var modalClose = document.getElementById('modalClose');
+  var lastFocus = null;
+
+  function openProject(i) {
+    var p = PROJECTS[i];
+    document.getElementById('modalThumb').innerHTML = thumbSVG('m' + i, p.c1, p.c2, p.v);
+    document.getElementById('modalCat').textContent = p.cat + ' · Demo Project';
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalIndustry').textContent = p.industry;
+    document.getElementById('modalTimeline').textContent = p.timeline;
+    document.getElementById('modalOutcome').textContent = p.outcome;
+    lastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.body.classList.add('modal-open');
+    modalClose.focus();
+  }
+  function closeProject() {
+    if (backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  projectCards.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-project]');
+    if (btn) openProject(Number(btn.getAttribute('data-project')));
+  });
+  modalClose.addEventListener('click', closeProject);
+  document.getElementById('modalClose2').addEventListener('click', closeProject);
+  document.getElementById('modalCta').addEventListener('click', closeProject);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeProject(); });
+  // Keep Tab focus inside the modal while it is open.
+  backdrop.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var focusables = backdrop.querySelectorAll('button, a[href]');
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------------- Team ---------------- */
+  document.getElementById('teamGrid').innerHTML = TEAM.map(function (m, i) {
+    return '<article class="team-card reveal">' +
+      '<svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Avatar with initials ' + esc(m.initials) + '">' +
+      '<defs><linearGradient id="av' + i + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + m.c1 + '"/><stop offset="1" stop-color="' + m.c2 + '"/></linearGradient></defs>' +
+      '<circle cx="48" cy="48" r="46" fill="url(#av' + i + ')"/>' +
+      '<circle cx="48" cy="48" r="46" fill="none" stroke="#dbe4f5" stroke-width="2"/>' +
+      '<text x="48" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">' + esc(m.initials) + '</text></svg>' +
+      '<h3>' + esc(m.name) + '</h3><p class="role">' + esc(m.role) + '</p><p>' + esc(m.bio) + '</p></article>';
+  }).join('');
+
+  /* ---------------- Testimonials ---------------- */
+  document.getElementById('testiGrid').innerHTML = TESTIMONIALS.map(function (t) {
+    return '<article class="testi-card reveal">' +
+      '<div class="stars" role="img" aria-label="Rated 5 out of 5 stars (sample)">★★★★★</div>' +
+      '<blockquote>“' + esc(t.quote) + '”</blockquote>' +
+      '<div class="testi-who"><span class="avatar-badge" aria-hidden="true">' + esc(t.initials) + '</span>' +
+      '<span><b>' + esc(t.name) + '</b><small>' + esc(t.role) + '</small></span></div></article>';
+  }).join('');
+
+  /* ---------------- Mobile menu ---------------- */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function setMenu(open) {
+    mobileMenu.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+  burger.addEventListener('click', function () { setMenu(mobileMenu.hidden); });
+  mobileMenu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeProject(); setMenu(false); }
+  });
+
+  /* ---------------- Animated counters ---------------- */
+  var counters = document.querySelectorAll('[data-count]');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el) {
+    var target = Number(el.getAttribute('data-count'));
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1600;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (c) { cio.observe(c); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* ---------------- Reveal on scroll + active nav ---------------- */
+  if ('IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var navLinks = {};
+    document.querySelectorAll('[data-nav]').forEach(function (a) { navLinks[a.getAttribute('data-nav')] = a; });
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && navLinks[en.target.id]) {
+          Object.values(navLinks).forEach(function (a) { a.classList.remove('active'); });
+          navLinks[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['home', 'about', 'services', 'projects', 'team', 'contact'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) nio.observe(s);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------------- Back to top ---------------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  /* ---------------- Contact form validation ---------------- */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  var fields = [
+    { id: 'fName', err: 'eName', test: function (v) { return v.trim().length >= 2; },
+      msg: 'Please enter your full name (at least 2 characters).' },
+    { id: 'fEmail', err: 'eEmail', test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+      msg: 'Please enter a valid email address, e.g. you@company.com.' },
+    { id: 'fService', err: 'eService', test: function (v) { return v !== ''; },
+      msg: 'Please select the service you are interested in.' },
+    { id: 'fMessage', err: 'eMessage', test: function (v) { return v.trim().length >= 20; },
+      msg: 'Please describe your goal in at least 20 characters so we can prepare properly.' }
+  ];
+  function validateField(f) {
+    var input = document.getElementById(f.id);
+    var err = document.getElementById(f.err);
+    var ok = f.test(input.value);
+    err.textContent = ok ? '' : f.msg;
+    err.hidden = ok;
+    input.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  fields.forEach(function (f) {
+    var input = document.getElementById(f.id);
+    input.addEventListener('blur', function () { if (input.value !== '') validateField(f); });
+    input.addEventListener('input', function () {
+      if (input.getAttribute('aria-invalid') === 'true') validateField(f);
+    });
+    input.addEventListener('change', function () { validateField(f); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.hidden = true;
+    var firstBad = null;
+    fields.forEach(function (f) {
+      if (!validateField(f) && !firstBad) firstBad = document.getElementById(f.id);
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    var name = document.getElementById('fName').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var company = document.getElementById('fCompany').value.trim();
+    var service = document.getElementById('fService').value;
+    status.innerHTML = '<strong>Thank you, ' + esc(name) + ' — your consultation request passed validation.</strong>' +
+      '<ul class="summary">' +
+      '<li>Service: ' + esc(service) + '</li>' +
+      (company ? '<li>Company: ' + esc(company) + '</li>' : '') +
+      '<li>Reply email: ' + esc(email) + '</li></ul>' +
+      '<p style="margin:10px 0 0">Demo notice: this is a portfolio demo, so nothing was sent to a server and no email was delivered. ' +
+      'To build a real corporate website like this, contact IBRAHIM WEB STUDIO.</p>';
+    status.hidden = false;
+    status.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    form.reset();
+    fields.forEach(function (f) { document.getElementById(f.id).removeAttribute('aria-invalid'); });
+  });
+})();
+</script>
+<style>.iws-copyright-badge{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(5,10,20,.9);border:1px solid rgba(25,167,255,.6);border-radius:999px;padding:5px 13px 5px 5px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.iws-copyright-badge img{width:34px;height:34px;border-radius:50%;display:block}.iws-copyright-badge span{color:#fff;font:700 10.5px/1.25 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap}@media(max-width:600px){.iws-copyright-badge{bottom:64px;right:10px}}</style>
+<div class="iws-copyright-badge" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="34" height="34"><span>© 2026 IBRAHIM<br>WEB STUDIO</span></div>
+</body>
+</html>

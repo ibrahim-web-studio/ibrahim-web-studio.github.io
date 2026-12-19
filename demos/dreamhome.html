@@ -1,0 +1,1059 @@
+<!doctype html>
+<!--
+  ============================================================
+  © 2026 IBRAHIM WEB STUDIO — All Rights Reserved.
+  DreamHome is a fictional DEMO CONCEPT created for the
+  IBRAHIM WEB STUDIO portfolio. All listings, prices, agents
+  and testimonials are sample demo data.
+  Official website: https://ibrahim-web-studio.github.io/
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<meta name="author" content="IBRAHIM WEB STUDIO">
+<meta name="copyright" content="© 2026 IBRAHIM WEB STUDIO — All rights reserved. Unauthorized copying, modification or reuse is strictly prohibited.">
+<meta name="description" content="DreamHome — a premium real estate landing page demo concept by IBRAHIM WEB STUDIO. Luxury black and gold property presentation with search, filters, favorites and schedule-a-visit. All listings and prices are sample demo data.">
+<title>DreamHome — Premium Real Estate Demo | IBRAHIM WEB STUDIO</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --black:#0a0908; --coal:#12100d; --panel:#171410; --panel2:#1e1a14;
+  --gold:#c9a227; --gold-bright:#e8c766; --gold-soft:#f3e2ac;
+  --white:#faf7f0; --muted:#c9c2b2; --faint:#9a927f;
+  --line:rgba(201,162,39,.22); --line2:rgba(201,162,39,.42);
+  --radius:18px; --radius-lg:26px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{scroll-margin-top:96px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#111;padding:10px 18px;z-index:200;font-weight:700}
+.skip:focus{left:12px;top:12px}
+
+/* demo pill */
+.demo-pill{position:fixed;left:14px;bottom:14px;z-index:90;background:rgba(10,9,8,.9);border:1px solid var(--line2);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.14em;padding:8px 14px;border-radius:999px;pointer-events:none}
+.demo-pill b{color:var(--gold-bright)}
+
+/* top bar */
+.topbar{background:linear-gradient(90deg,#171208,#241a08,#171208);border-bottom:1px solid var(--line);font-size:13px;color:var(--gold-soft)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.topbar b{letter-spacing:.18em;color:var(--gold-bright)}
+
+/* header */
+header{position:sticky;top:0;z-index:80;background:rgba(10,9,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:70px}
+.logo{text-decoration:none;line-height:1;flex:none}
+.logo .name{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.02em}
+.logo .name span{color:var(--gold-bright)}
+.logo .sub{display:block;font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--muted);margin-top:3px}
+nav.main{display:flex;gap:4px;margin:0 auto}
+nav.main a{text-decoration:none;font-size:14.5px;font-weight:600;color:#e6dfd0;padding:9px 12px;border-radius:10px;white-space:nowrap}
+nav.main a:hover{color:var(--gold-bright);background:rgba(201,162,39,.1)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--white);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.icon-btn:hover{border-color:var(--gold)}
+.fav-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:#171208;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none}
+.mobile-menu{border-top:1px solid var(--line);padding-top:10px;padding-bottom:16px}
+.mobile-menu a{display:block;text-decoration:none;font-weight:600;padding:12px 4px;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 26px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a1405;box-shadow:0 12px 30px rgba(201,162,39,.3)}
+.btn-gold:hover{background:linear-gradient(135deg,#f3d98a,var(--gold-bright))}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-soft)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 88% -10%,rgba(201,162,39,.3),transparent 60%),
+  radial-gradient(700px 460px at -10% 110%,rgba(146,110,20,.25),transparent 60%),
+  linear-gradient(180deg,#100d09,#0a0908)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding-top:64px;padding-bottom:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.26em;color:var(--gold-bright);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:1.06;margin:18px 0;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--gold-bright)}
+.hero p.lead{color:var(--muted);font-size:17.5px;max-width:52ch;margin:0 0 30px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-points div b{display:block;font-size:16px;color:var(--gold-soft)}
+.hero-points div span{font-size:13px;color:var(--faint)}
+.hero-art{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(10,9,8,.88);border:1px solid var(--line2);border-radius:14px;padding:12px 16px}
+.hero-badge b{display:block;font-size:15px;color:var(--gold-soft)}
+.hero-badge span{font-size:12.5px;color:var(--muted)}
+.hero-tag{position:absolute;top:16px;right:16px;background:var(--gold);color:#1a1405;font-size:11px;font-weight:800;letter-spacing:.16em;padding:7px 12px;border-radius:999px}
+
+/* sections */
+.section{padding-top:72px;padding-bottom:72px}
+.section.alt{background:var(--coal);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:12px 0 0}
+.sec-head h2 em{font-style:italic;color:var(--gold-bright)}
+.sec-head p{color:var(--muted);max-width:56ch;margin:10px 0 0}
+.sample-note{font-size:13px;color:var(--gold-soft);border:1px dashed var(--line2);border-radius:999px;padding:7px 14px;white-space:nowrap}
+
+/* search */
+.search-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow)}
+.search-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;align-items:end}
+.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:#0d0b08;border:1px solid var(--line2);border-radius:12px;color:var(--white);padding:12px 14px;font-size:15px}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field .err{display:none;color:#ff9d9d;font-size:13px;margin-top:6px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#e05252}
+.field.invalid .err{display:block}
+.search-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}
+.link-btn{background:none;border:0;color:var(--gold-bright);font-weight:700;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* chips */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line2);background:var(--panel);color:var(--white);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+.chip:hover{border-color:var(--gold-bright)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a1405;border-color:transparent}
+
+/* property cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.card .art{position:relative;cursor:pointer}
+.card .art svg{width:100%;height:auto}
+.status{position:absolute;top:12px;left:12px;background:rgba(10,9,8,.88);border:1px solid var(--line2);color:var(--gold-soft);font-size:11px;font-weight:800;letter-spacing:.12em;padding:6px 11px;border-radius:999px;text-transform:uppercase}
+.fav-btn{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,9,8,.85);color:var(--white);font-size:18px;display:flex;align-items:center;justify-content:center}
+.fav-btn[aria-pressed="true"]{color:#ff5d73;border-color:#ff5d73}
+.card .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .loc{font-size:13px;color:var(--gold-soft);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-family:var(--serif);font-size:21px;margin:0;line-height:1.25}
+.specs{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.price{font-size:20px;font-weight:800;color:var(--gold-bright)}
+.price small{font-size:12px;color:var(--faint);font-weight:600}
+.card-actions{display:flex;gap:10px;margin-top:6px}
+.card-actions .btn{flex:1;padding:11px 14px;font-size:14px}
+.empty{border:1px dashed var(--line2);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
+.empty b{color:var(--white);display:block;font-size:18px;margin-bottom:6px}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat-card{text-align:left;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;color:var(--white);transition:transform .2s,border-color .2s}
+.cat-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.cat-card .ic{font-size:30px;color:var(--gold-bright)}
+.cat-card h3{font-family:var(--serif);font-size:21px;margin:12px 0 6px}
+.cat-card p{color:var(--muted);font-size:14px;margin:0}
+.cat-card .count{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--gold-soft);text-transform:uppercase}
+
+/* about / why */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:12px 0 16px}
+.split h2 em{font-style:italic;color:var(--gold-bright)}
+.split p{color:var(--muted);margin:0 0 16px}
+.check-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.check-list li{display:flex;gap:12px;color:var(--muted)}
+.check-list b{color:var(--white)}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(201,162,39,.16);border:1px solid var(--line2);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.art-frame{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.why-card .ic{font-size:28px;color:var(--gold-bright)}
+.why-card h3{font-family:var(--serif);font-size:20px;margin:12px 0 8px}
+.why-card p{color:var(--muted);font-size:14.5px;margin:0}
+
+/* agents / testimonials */
+.people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;text-align:center}
+.avatar{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(145deg,var(--gold-bright),#8a6d14);color:#1a1405;font-family:var(--serif);font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid rgba(232,199,102,.35)}
+.person h3{font-family:var(--serif);font-size:20px;margin:0 0 4px}
+.person .role{color:var(--gold-soft);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.person p{color:var(--muted);font-size:14px;margin:12px 0 0}
+.demo-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold-soft);border:1px dashed var(--line2);border-radius:999px;padding:5px 11px}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.stars{color:var(--gold-bright);letter-spacing:3px;font-size:16px}
+.review p{color:var(--muted);margin:14px 0}
+.review b{color:var(--white)}
+
+/* faq */
+.faq-list{display:grid;gap:12px;max-width:860px;margin:0 auto}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;color:var(--white);text-align:left;font-weight:700;font-size:16px;padding:18px 22px}
+.faq .chev{color:var(--gold-bright);transition:transform .2s;flex:none}
+.faq button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.faq .panel{padding:0 22px 20px;color:var(--muted)}
+.faq .panel p{margin:0}
+
+/* visit form */
+.visit-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+.contact-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--radius-lg);padding:30px}
+.contact-card h3{font-family:var(--serif);font-size:26px;margin:0 0 14px}
+.contact-card p{color:var(--muted);margin:0 0 18px}
+.contact-line{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--muted)}
+.contact-line b{color:var(--white);min-width:96px}
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-msg{display:none;margin-top:18px;border-radius:14px;padding:16px 18px;font-size:14.5px}
+.form-msg.show{display:block}
+.form-msg.ok{background:rgba(201,162,39,.12);border:1px solid var(--line2);color:var(--gold-soft)}
+.form-msg ul{margin:8px 0 0;padding-left:18px}
+
+/* footer */
+footer{background:#070605;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-top:56px;padding-bottom:40px}
+.foot-grid h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 16px}
+.foot-grid p,.foot-grid a{color:var(--muted);font-size:14.5px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-grid a{text-decoration:none}
+.foot-grid a:hover{color:var(--gold-bright)}
+.foot-grid button{background:none;border:0;color:var(--muted);font-size:14.5px;padding:0;text-align:left}
+.foot-grid button:hover{color:var(--gold-bright)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:22px;padding-bottom:30px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+.foot-bottom a{color:var(--gold-soft)}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:var(--coal);border:1px solid var(--line2);border-radius:var(--radius-lg);max-width:880px;width:100%;max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr}
+.modal-art{position:relative;min-height:320px}
+.modal-art svg{width:100%;height:100%;object-fit:cover}
+.modal-in{padding:30px}
+.modal-in .loc{font-size:13px;color:var(--gold-soft);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.modal-in h3{font-family:var(--serif);font-size:30px;margin:8px 0;line-height:1.2}
+.modal-in p{color:var(--muted)}
+.feat-list{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;color:var(--muted);font-size:14.5px}
+.feat-list li::before{content:"◆ ";color:var(--gold-bright);font-size:11px}
+.modal-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,9,8,.88);color:var(--white);font-size:19px;z-index:2}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:130;background:#1c1710;border:1px solid var(--line2);color:var(--white);border-radius:999px;padding:12px 22px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:transform .25s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast b{color:var(--gold-bright)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1080px){
+  nav.main{display:none}
+  .hamburger{display:inline-flex}
+  .search-grid{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid,.why-grid,.people-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;padding-top:44px;padding-bottom:54px;gap:34px}
+  .split,.visit-grid,.modal-grid{grid-template-columns:1fr}
+  .modal-art{min-height:240px}
+  .review-grid{grid-template-columns:1fr}
+  .section{padding-top:54px;padding-bottom:54px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .search-grid,.form-grid{grid-template-columns:1fr}
+  .cat-grid,.why-grid,.people-grid{grid-template-columns:1fr}
+  .hero-points{gap:18px}
+  .foot-grid{grid-template-columns:1fr}
+  .demo-pill{font-size:10px;left:10px;bottom:10px}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .search-card,.form-card,.contact-card{padding:22px}
+  .feat-list{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+  .logo .name{font-size:21px}
+  .logo .sub{font-size:8px;letter-spacing:.22em}
+  .nav{gap:8px}
+  .icon-btn{width:38px;height:38px}
+  .card-actions{flex-direction:column}
+  .sample-note{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#listings">Skip to property listings</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><b>DEMO CONCEPT</b> · DreamHome is a fictional brand — all listings &amp; prices are sample demo data</span>
+    <span>Demo contact — number not shown · Dhaka, Bangladesh (sample)</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="DreamHome home">
+      <span class="name">Dream<span>Home</span></span>
+      <span class="sub">LUXURY REAL ESTATE · DEMO</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#search">Search</a>
+      <a href="#featured">Featured</a>
+      <a href="#categories">Categories</a>
+      <a href="#listings">Listings</a>
+      <a href="#agents">Agents</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">Schedule a Visit</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="favNavBtn" type="button" aria-label="View favorite properties">
+        <span aria-hidden="true">♥</span>
+        <span class="fav-count" id="favCount" aria-live="polite">0</span>
+      </button>
+      <button class="icon-btn hamburger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-menu wrap" id="mobileMenu" aria-label="Mobile" hidden>
+    <a href="#home">Home</a>
+    <a href="#search">Search</a>
+    <a href="#featured">Featured</a>
+    <a href="#categories">Categories</a>
+    <a href="#listings">Listings</a>
+    <a href="#about">About</a>
+    <a href="#agents">Agents</a>
+    <a href="#faq">FAQ</a>
+    <a href="#visit">Schedule a Visit</a>
+  </nav>
+</header>
+
+<main id="home">
+  <!-- HERO -->
+  <section class="hero" aria-label="DreamHome luxury real estate demo">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Premium Real Estate · Demo Concept</span>
+        <h1>Find the home your <em>life deserves</em></h1>
+        <p class="lead">DreamHome presents luxury apartments, villas and penthouses with an elegant black-and-gold experience — a portfolio demo concept by IBRAHIM WEB STUDIO. Every listing and price shown is sample demo data.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#listings">Browse Listings</a>
+          <a class="btn btn-ghost" href="#visit">Schedule a Visit</a>
+        </div>
+        <div class="hero-points">
+          <div><b>Curated Listings</b><span>Sample luxury portfolio</span></div>
+          <div><b>Trusted Guidance</b><span>Demo agent profiles</span></div>
+          <div><b>Private Viewings</b><span>Visit booking demo</span></div>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a luxury residence at dusk with golden lights">
+        <span class="hero-tag">DEMO CONCEPT</span>
+        <svg viewBox="0 0 640 720" aria-hidden="true">
+          <defs>
+            <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a08"/><stop offset=".55" stop-color="#171208"/><stop offset="1" stop-color="#0a0908"/></linearGradient>
+            <linearGradient id="heroGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2ac"/><stop offset="1" stop-color="#c9a227"/></linearGradient>
+          </defs>
+          <rect width="640" height="720" fill="url(#heroSky)"/>
+          <circle cx="508" cy="118" r="46" fill="#e8c766" opacity=".9"/>
+          <circle cx="508" cy="118" r="78" fill="#e8c766" opacity=".14"/>
+          <g fill="#f3e2ac"><circle cx="90" cy="90" r="2.4"/><circle cx="170" cy="150" r="1.8"/><circle cx="300" cy="80" r="2"/><circle cx="420" cy="170" r="1.6"/><circle cx="60" cy="220" r="1.8"/></g>
+          <path d="M70 720V430l120-70 120 70v290z" fill="#1e1a14" stroke="#c9a227" stroke-opacity=".45"/>
+          <path d="M190 330l150-92 150 92v390H190z" fill="#262017" stroke="#e8c766" stroke-opacity=".6"/>
+          <path d="M340 238l150 92h-300z" fill="#171208"/>
+          <g fill="url(#heroGlass)">
+            <rect x="228" y="386" width="52" height="74" rx="4"/><rect x="312" y="386" width="52" height="74" rx="4"/><rect x="396" y="386" width="52" height="74" rx="4"/>
+            <rect x="228" y="492" width="52" height="74" rx="4" opacity=".75"/><rect x="396" y="492" width="52" height="74" rx="4" opacity=".85"/>
+            <rect x="108" y="470" width="40" height="58" rx="4" opacity=".8"/><rect x="108" y="560" width="40" height="58" rx="4" opacity=".55"/>
+          </g>
+          <rect x="306" y="586" width="68" height="134" rx="6" fill="#0d0b08" stroke="#c9a227"/>
+          <circle cx="362" cy="656" r="4" fill="#e8c766"/>
+          <path d="M0 720h640v-26c-120-20-220 8-320 0S90 678 0 694z" fill="#080706"/>
+          <path d="M470 720c10-90 6-160-14-224M456 496c-34-26-70-30-104-16M458 520c30-34 66-46 104-40" stroke="#3d3423" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-badge"><b>The Gold Collection</b><span>Sample luxury listings · Demo data</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="section" id="search" aria-label="Property search">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Property Search</span>
+          <h2>Search your <em>dream address</em></h2>
+          <p>Filter the sample listings by keyword, category, budget and bedrooms. The search works live on the demo data below.</p>
+        </div>
+        <span class="sample-note">Sample listings — demo data</span>
+      </div>
+      <form class="search-card reveal" id="searchForm" novalidate>
+        <div class="search-grid">
+          <div class="field">
+            <label for="q">Keyword / Area</label>
+            <input id="q" type="search" placeholder="e.g. Gulshan, villa, sky…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="catSel">Category</label>
+            <select id="catSel">
+              <option value="All">All categories</option>
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Penthouse</option>
+              <option>Duplex</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priceSel">Max sample price</label>
+            <select id="priceSel">
+              <option value="0">Any budget</option>
+              <option value="100">Up to ৳1 crore</option>
+              <option value="200">Up to ৳2 crore</option>
+              <option value="500">Up to ৳5 crore</option>
+              <option value="1000">Up to ৳10 crore</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bedSel">Bedrooms</label>
+            <select id="bedSel">
+              <option value="0">Any</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5+</option>
+            </select>
+          </div>
+          <button class="btn btn-gold" type="submit">Search</button>
+        </div>
+        <div class="search-meta">
+          <span id="resultCount" aria-live="polite"></span>
+          <button class="link-btn" type="button" id="clearSearch">Clear all filters</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section alt" id="featured" aria-label="Featured properties">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Featured Properties</span>
+          <h2>Signature <em>residences</em></h2>
+          <p>A hand-picked selection from the sample portfolio. Prices are demo figures, not real offers.</p>
+        </div>
+        <span class="sample-note">Sample prices — demo data</span>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories" aria-label="Property categories">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Property Categories</span>
+          <h2>Browse by <em>lifestyle</em></h2>
+          <p>Choose a category to filter the premium listings instantly.</p>
+        </div>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt" id="about" aria-label="About the agency">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">About the Agency</span>
+        <h2>A demo agency with a <em>luxury standard</em></h2>
+        <p>DreamHome is a fictional real-estate brand created to demonstrate how IBRAHIM WEB STUDIO presents premium property businesses online — elegant typography, rich imagery and a search experience that feels effortless.</p>
+        <p>In a real client project, this section would carry the agency's verified story, office details and service areas. Here, everything is clearly sample content.</p>
+        <ul class="check-list">
+          <li><span class="tick">✓</span><span><b>Curated presentation</b> — every sample listing is showcased like a flagship property.</span></li>
+          <li><span class="tick">✓</span><span><b>Transparent demo data</b> — sample prices and profiles are labelled, never disguised.</span></li>
+          <li><span class="tick">✓</span><span><b>Mobile-first viewing</b> — browse, favorite and book a visit from any phone.</span></li>
+        </ul>
+      </div>
+      <div class="art-frame reveal" role="img" aria-label="Illustration of an elegant agency lounge with city view">
+        <svg viewBox="0 0 640 520" aria-hidden="true">
+          <defs><linearGradient id="aboutBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2010"/><stop offset="1" stop-color="#12100d"/></linearGradient></defs>
+          <rect width="640" height="520" fill="url(#aboutBg)"/>
+          <rect x="60" y="56" width="520" height="300" rx="14" fill="#0d0b08" stroke="#c9a227" stroke-opacity=".5"/>
+          <g fill="#1e1a14" stroke="#c9a227" stroke-opacity=".35">
+            <rect x="96" y="196" width="64" height="160"/><rect x="184" y="140" width="76" height="216"/><rect x="286" y="220" width="56" height="136"/><rect x="366" y="116" width="84" height="240"/><rect x="474" y="188" width="62" height="168"/>
+          </g>
+          <g fill="#e8c766">
+            <rect x="112" y="220" width="12" height="16"/><rect x="132" y="256" width="12" height="16"/><rect x="204" y="170" width="13" height="17"/><rect x="228" y="214" width="13" height="17"/><rect x="204" y="268" width="13" height="17"/>
+            <rect x="390" y="150" width="14" height="18"/><rect x="418" y="196" width="14" height="18"/><rect x="390" y="252" width="14" height="18"/><rect x="492" y="224" width="12" height="16"/>
+          </g>
+          <circle cx="512" cy="104" r="24" fill="#e8c766"/>
+          <rect x="0" y="356" width="640" height="164" fill="#0a0908"/>
+          <path d="M120 452h400l-34 44H154z" fill="#262017" stroke="#c9a227" stroke-opacity=".5"/>
+          <rect x="196" y="408" width="248" height="46" rx="14" fill="#1e1a14" stroke="#c9a227" stroke-opacity=".45"/>
+          <rect x="220" y="392" width="200" height="30" rx="12" fill="#2c2417"/>
+          <path d="M320 356v36" stroke="#c9a227" stroke-width="4"/>
+          <path d="M286 356h68l-12-34h-44z" fill="#e8c766"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why" aria-label="Why choose us">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Why Choose Us</span>
+          <h2>The DreamHome <em>difference</em></h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal"><div class="ic" aria-hidden="true">◆</div><h3>Curated Portfolio</h3><p>Only residences that meet a strict presentation standard make the sample collection.</p></article>
+        <article class="why-card reveal"><div class="ic" aria-hidden="true">◎</div><h3>Honest Guidance</h3><p>Clear sample pricing and labelled demo data — the same transparency a real client site deserves.</p></article>
+        <article class="why-card reveal"><div class="ic" aria-hidden="true">⬢</div><h3>Private Viewings</h3><p>Schedule-a-visit flow designed for calm, personal property tours.</p></article>
+        <article class="why-card reveal"><div class="ic" aria-hidden="true">✦</div><h3>End-to-End Support</h3><p>From first search to final signature, one dedicated point of contact.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section class="section alt" id="listings" aria-label="Premium property listings">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Premium Listings</span>
+          <h2>All sample <em>properties</em></h2>
+          <p>Use the search above or the category chips — results update instantly. Tap a card for full demo details, tap the heart to save a favorite.</p>
+        </div>
+        <span class="sample-note">Sample listings — demo data</span>
+      </div>
+      <div class="chips" id="chipRow" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="listingGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <b>No sample properties match your filters</b>
+        Try a different area, category or budget — or clear the filters to see the full demo portfolio.
+        <div style="margin-top:16px"><button class="btn btn-gold" type="button" id="emptyClear">Clear filters</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="section" id="agents" aria-label="Our agents">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Our Agents</span>
+          <h2>Meet the <em>demo team</em></h2>
+          <p>Fictional sample profiles showing how agent cards would appear on a real agency website.</p>
+        </div>
+        <span class="sample-note">Fictional profiles — demo</span>
+      </div>
+      <div class="people-grid" id="agentGrid"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section alt" id="testimonials" aria-label="Customer testimonials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Testimonials</span>
+          <h2>Sample client <em>stories</em></h2>
+          <p>Illustrative demo quotes only — not real customer reviews.</p>
+        </div>
+        <span class="sample-note">Sample testimonials — demo</span>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-label="Frequently asked questions">
+    <div class="wrap">
+      <div class="sec-head reveal" style="justify-content:center;text-align:center">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions, <em>answered</em></h2>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section alt" id="visit" aria-label="Contact and schedule a visit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Schedule a Visit</span>
+          <h2>Book a private <em>viewing</em></h2>
+          <p>Try the demo booking flow. Nothing is sent anywhere — this page has no backend.</p>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <aside class="contact-card reveal">
+          <h3>DreamHome Demo Office</h3>
+          <p>Contact details on a real client site would be verified before publishing. This demo intentionally shows no real phone number or address.</p>
+          <div class="contact-line"><b>Office</b><span>Gulshan Avenue area, Dhaka (sample location)</span></div>
+          <div class="contact-line"><b>Phone</b><span>Demo contact — number not shown</span></div>
+          <div class="contact-line"><b>Email</b><span>Demo inbox — address not shown</span></div>
+          <div class="contact-line"><b>Hours</b><span>Sat–Thu, 10 AM – 8 PM (sample hours)</span></div>
+          <div style="margin-top:22px"><a class="btn btn-ghost" href="#listings">Back to Listings</a></div>
+        </aside>
+        <form class="form-card reveal" id="visitForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="vName">Your name</label>
+              <input id="vName" type="text" placeholder="Full name" autocomplete="name">
+              <span class="err" id="eName">Please enter your name (at least 3 characters).</span>
+            </div>
+            <div class="field">
+              <label for="vPhone">Mobile number</label>
+              <input id="vPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+              <span class="err" id="ePhone">Enter a valid Bangladeshi mobile number (01 followed by 9 digits).</span>
+            </div>
+            <div class="field full">
+              <label for="vProperty">Property</label>
+              <select id="vProperty"></select>
+              <span class="err" id="eProperty">Please choose a sample property.</span>
+            </div>
+            <div class="field">
+              <label for="vDate">Visit date</label>
+              <input id="vDate" type="date">
+              <span class="err" id="eDate">Choose a date from today onwards.</span>
+            </div>
+            <div class="field">
+              <label for="vTime">Preferred time</label>
+              <select id="vTime">
+                <option value="">Select a time</option>
+                <option>10:00 AM</option><option>12:00 PM</option><option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option>
+              </select>
+              <span class="err" id="eTime">Please select a preferred time.</span>
+            </div>
+            <div class="field full">
+              <label for="vNote">Note (optional)</label>
+              <textarea id="vNote" rows="3" placeholder="Anything the demo agent should know…"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:20px">
+            <button class="btn btn-gold" type="submit" style="width:100%">Request Visit (Demo)</button>
+          </div>
+          <div class="form-msg" id="visitMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#home"><span class="name">Dream<span>Home</span></span><span class="sub">LUXURY REAL ESTATE · DEMO</span></a>
+      <p style="margin-top:16px">A premium real-estate landing page demo concept by IBRAHIM WEB STUDIO. DreamHome is fictional; all listings, prices, agents and testimonials are sample demo data.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#search">Property Search</a></li>
+        <li><a href="#featured">Featured Properties</a></li>
+        <li><a href="#listings">Premium Listings</a></li>
+        <li><a href="#agents">Our Agents</a></li>
+        <li><a href="#visit">Schedule a Visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Categories</h3>
+      <ul id="footCats"></ul>
+    </div>
+    <div>
+      <h3>Demo Credit</h3>
+      <ul>
+        <li><a href="https://ibrahim-web-studio.github.io/" target="_blank" rel="noopener">IBRAHIM WEB STUDIO</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#about">About the Agency</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 IBRAHIM WEB STUDIO — All rights reserved. DreamHome is a fictional demo concept.</span>
+    <span>Sample listings &amp; prices — demo data only.</span>
+  </div>
+</footer>
+
+<div class="demo-pill"><b>DEMO CONCEPT</b> · © IBRAHIM WEB STUDIO</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- property detail modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-grid">
+      <div class="modal-art" id="modalArt">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close property details">✕</button>
+      </div>
+      <div class="modal-in">
+        <span class="loc" id="modalLoc"></span>
+        <h3 id="modalTitle"></h3>
+        <div class="specs" id="modalSpecs"></div>
+        <p id="modalDesc"></p>
+        <ul class="feat-list" id="modalFeats"></ul>
+        <div class="price-row">
+          <span class="price" id="modalPrice"></span>
+          <small style="color:var(--faint)">Sample price — demo data</small>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-gold" type="button" id="modalVisit">Schedule a Visit</button>
+          <button class="btn btn-ghost" type="button" id="modalFav">♥ Favorite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+/* ---------- demo data (all fictional sample data) ---------- */
+const PROPERTIES=[
+ {id:1,name:"The Aurelia Penthouse",cat:"Penthouse",area:"Gulshan",beds:4,baths:5,sqft:4200,price:850,priceLabel:"৳8.5 crore",status:"For Sale",featured:true,c1:"#2c2417",c2:"#171208",glow:"#e8c766",desc:"A crown-level penthouse concept with wraparound terraces, a private lounge level and skyline views in every direction.",feats:["Private terrace","Sky lounge","Smart home system","2 car parks","Concierge service","Lake-facing view"]},
+ {id:2,name:"Villa Serenità",cat:"Villa",area:"Bashundhara",beds:5,baths:6,sqft:6800,price:1250,priceLabel:"৳12.5 crore",status:"For Sale",featured:true,c1:"#262017",c2:"#12100d",glow:"#f3e2ac",desc:"A resort-style villa concept with a courtyard pool, double-height living space and a landscaped private garden.",feats:["Private pool","Home theatre","Garden courtyard","Staff quarters","Solar-ready roof","3 car parks"]},
+ {id:3,name:"Banani Sky Residence",cat:"Apartment",area:"Banani",beds:3,baths:4,sqft:2650,price:320,priceLabel:"৳3.2 crore",status:"For Sale",featured:true,c1:"#241c10",c2:"#100d09",glow:"#e8c766",desc:"A refined family apartment concept with floor-to-ceiling glass, a chef's kitchen and a calm neutral palette.",feats:["Floor-to-ceiling glass","Chef's kitchen","Gym & pool access","2 car parks","24/7 security","Generator backup"]},
+ {id:4,name:"Dhanmondi Lakeview Duplex",cat:"Duplex",area:"Dhanmondi",beds:4,baths:4,sqft:3400,price:460,priceLabel:"৳4.6 crore",status:"For Sale",featured:false,c1:"#2a2010",c2:"#14100a",glow:"#f3e2ac",desc:"A two-level duplex concept overlooking the lake, with a sculptural staircase and a family lounge on the upper floor.",feats:["Lake view","Double-height lounge","Study room","2 car parks","Rooftop access","Lift backup"]},
+ {id:5,name:"Uttara Garden Apartment",cat:"Apartment",area:"Uttara",beds:3,baths:3,sqft:1850,price:145,priceLabel:"৳1.45 crore",status:"For Sale",featured:false,c1:"#221a0e",c2:"#100d09",glow:"#e8c766",desc:"A bright, practical apartment concept beside green open space — ideal first luxury step for a growing family.",feats:["Garden-facing balcony","Community hall","Children's play area","1 car park","Gas & lift","Near schools"]},
+ {id:6,name:"Gulshan Avenue Commercial Suite",cat:"Commercial",area:"Gulshan",beds:0,baths:3,sqft:5200,price:980,priceLabel:"৳9.8 crore",status:"For Sale",featured:false,c1:"#1e1a14",c2:"#0d0b08",glow:"#f3e2ac",desc:"A flagship commercial floor concept for a headquarters or private office, with boardroom and client lounge zones.",feats:["Boardroom","Client lounge","Dedicated lift lobby","6 car parks","Server room","Signage rights"]},
+ {id:7,name:"Baridhara Diplomatic Villa",cat:"Villa",area:"Baridhara",beds:5,baths:7,sqft:8200,price:6,priceLabel:"৳6 lakh / month",status:"For Rent",featured:false,c1:"#2c2417",c2:"#171208",glow:"#e8c766",desc:"An ambassador-grade rental villa concept with formal reception rooms, a pool deck and complete privacy.",feats:["Pool deck","Formal reception","Guest wing","4 car parks","Full security","Furnished option"]},
+ {id:8,name:"Mirpur Riverside Apartment",cat:"Apartment",area:"Mirpur",beds:2,baths:2,sqft:1250,price:78,priceLabel:"৳78 lakh",status:"For Sale",featured:false,c1:"#241c10",c2:"#100d09",glow:"#f3e2ac",desc:"A smart starter apartment concept with river breeze, efficient layout and honest, family-friendly spaces.",feats:["River-facing","Efficient layout","Community space","1 car park","Lift & generator","Market nearby"]},
+ {id:9,name:"Bashundhara Crown Duplex",cat:"Duplex",area:"Bashundhara",beds:4,baths:5,sqft:3900,price:540,priceLabel:"৳5.4 crore",status:"For Sale",featured:false,c1:"#262017",c2:"#12100d",glow:"#e8c766",desc:"A grand duplex concept with a private family floor, entertainment level and a terrace made for evening tea.",feats:["Entertainment level","Private terrace","Family floor","2 car parks","Home office","Rooftop garden"]},
+ {id:10,name:"Banani Executive Penthouse",cat:"Penthouse",area:"Banani",beds:3,baths:4,sqft:3100,price:3.5,priceLabel:"৳3.5 lakh / month",status:"For Rent",featured:false,c1:"#2a2010",c2:"#14100a",glow:"#f3e2ac",desc:"A serviced penthouse rental concept for executives — hotel calm, residential warmth, zero maintenance worry.",feats:["Serviced living","Rooftop deck","Housekeeping option","2 car parks","Gym & pool","Airport transfers"]}
+];
+const CATEGORIES=[
+ {name:"Apartment",icon:"▦",blurb:"Refined city residences with hotel-grade amenities."},
+ {name:"Villa",icon:"⌂",blurb:"Private estates with gardens, pools and calm."},
+ {name:"Penthouse",icon:"✦",blurb:"Crown-level living above the skyline."},
+ {name:"Duplex",icon:"⬢",blurb:"Two-level family homes with room to breathe."},
+ {name:"Commercial",icon:"◆",blurb:"Flagship floors for headquarters and brands."}
+];
+const AGENTS=[
+ {name:"Sample Agent One",role:"Luxury Sales · Demo",bio:"Fictional profile showing how a senior consultant card would present specialty areas and languages."},
+ {name:"Sample Agent Two",role:"Rentals · Demo",bio:"Fictional profile for executive rentals, relocation support and serviced residences."},
+ {name:"Sample Agent Three",role:"Villas & Estates · Demo",bio:"Fictional profile for private villa tours and discreet off-market presentations."},
+ {name:"Sample Agent Four",role:"Commercial · Demo",bio:"Fictional profile for office floors, flagship retail and investment guidance."}
+];
+const REVIEWS=[
+ {text:"The demo search made shortlisting feel effortless — filters, favorites and visit booking in one calm flow.",who:"Sample Client A",meta:"Demo testimonial"},
+ {text:"Property pages look like a luxury magazine, yet every price is clearly labelled as sample data. Honest and beautiful.",who:"Sample Client B",meta:"Demo testimonial"},
+ {text:"On my phone everything was one thumb away. This is exactly how a premium agency site should feel.",who:"Sample Client C",meta:"Demo testimonial"}
+];
+const FAQS=[
+ {q:"Is DreamHome a real real-estate agency?",a:"No. DreamHome is a fictional demo concept created by IBRAHIM WEB STUDIO for its portfolio. All listings, prices, agents and testimonials are sample demo data."},
+ {q:"Are the property prices real offers?",a:"No. Every price is a sample figure shown only to demonstrate layout and filtering. They are labelled as demo data throughout the page."},
+ {q:"Does the Schedule a Visit form book a real viewing?",a:"No. The form validates your input and shows a summary, but nothing is sent to a server and no visit is booked. A real client site would connect this form to the agency's booking system."},
+ {q:"How do favorites work in this demo?",a:"Tap the heart on any property card. Your favorites are counted in the header and saved in your browser's local storage on this device only."},
+ {q:"Can IBRAHIM WEB STUDIO build a site like this for my agency?",a:"Yes — this demo shows the design and interaction standard. Real listings, verified contact details and a working booking flow would be added for an actual client project."},
+ {q:"Which areas do the sample listings cover?",a:"Sample locations include Gulshan, Banani, Dhanmondi, Uttara, Bashundhara, Baridhara and Mirpur — used only as realistic demo data."}
+];
+
+/* ---------- svg art ---------- */
+function art(p,uid){
+  const wins=[];let seed=p.id*37;
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){seed=(seed*17+11)%97;if(seed%3!==0)wins.push(`<rect x="${196+c*62}" y="${150+r*62}" width="34" height="42" rx="3" fill="${p.glow}" opacity="${0.45+(seed%5)*0.12}"/>`);}
+  return `<svg viewBox="0 0 640 480" role="img" aria-label="Illustration of ${p.name}">
+    <defs><linearGradient id="sky${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
+    <rect width="640" height="480" fill="url(#sky${uid})"/>
+    <circle cx="528" cy="82" r="34" fill="${p.glow}" opacity=".9"/><circle cx="528" cy="82" r="58" fill="${p.glow}" opacity=".14"/>
+    <g fill="#f3e2ac"><circle cx="80" cy="70" r="2.2"/><circle cx="170" cy="110" r="1.7"/><circle cx="300" cy="60" r="1.9"/><circle cx="420" cy="120" r="1.5"/></g>
+    <path d="M40 480V300l70-42 70 42v180z" fill="#14100a" stroke="#c9a227" stroke-opacity=".35"/>
+    <path d="M460 480V280l70-46 70 46v200z" fill="#14100a" stroke="#c9a227" stroke-opacity=".35"/>
+    <rect x="168" y="104" width="304" height="376" fill="#1e1a14" stroke="#e8c766" stroke-opacity=".55"/>
+    <path d="M150 104h340l-26-38H176z" fill="#100d09" stroke="#c9a227" stroke-opacity=".5"/>
+    ${wins.join("")}
+    <rect x="292" y="392" width="56" height="88" rx="5" fill="#0d0b08" stroke="#c9a227"/>
+    <rect x="0" y="452" width="640" height="28" fill="#080706"/>
+    <path d="M96 452c4-44 2-78-8-110M88 342c-20-16-42-18-62-10M90 356c18-20 40-27 62-23" stroke="#3d3423" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M548 452c4-44 2-78-8-110M540 342c-20-16-42-18-62-10M542 356c18-20 40-27 62-23" stroke="#3d3423" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* ---------- state ---------- */
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem("dreamhome-favs")||"[]"));}catch(e){favs=new Set();}
+const state={q:"",cat:"All",maxPrice:0,minBeds:0,showFavs:false};
+let toastTimer=null;
+function toast(html){const t=$("#toast");t.innerHTML=html;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
+function saveFavs(){try{localStorage.setItem("dreamhome-favs",JSON.stringify([...favs]));}catch(e){}$("#favCount").textContent=favs.size;}
+
+/* ---------- cards ---------- */
+function specs(p){
+  const bed=p.beds?`<span>🛏 ${p.beds} Beds</span>`:`<span>▦ Open floor</span>`;
+  return `${bed}<span>🛁 ${p.baths} Baths</span><span>⬢ ${p.sqft.toLocaleString()} sqft</span>`;
+}
+function card(p,uid){
+  const fav=favs.has(p.id);
+  return `<article class="card reveal in" data-id="${p.id}">
+    <div class="art" data-open="${p.id}" role="button" tabindex="0" aria-label="View details of ${p.name}">
+      ${art(p,uid)}
+      <span class="status">${p.status} · ${p.cat}</span>
+      <button class="fav-btn" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav?"Remove":"Add"} ${p.name} ${fav?"from":"to"} favorites">${fav?"♥":"♡"}</button>
+    </div>
+    <div class="in">
+      <span class="loc">◎ ${p.area}, Dhaka · Sample listing</span>
+      <h3>${p.name}</h3>
+      <div class="specs">${specs(p)}</div>
+      <div class="price-row"><span class="price">${p.priceLabel}</span><small>Sample price — demo</small></div>
+      <div class="card-actions">
+        <button class="btn btn-gold" type="button" data-open="${p.id}">View Details</button>
+        <button class="btn btn-ghost" type="button" data-visit="${p.id}">Schedule Visit</button>
+      </div>
+    </div>
+  </article>`;
+}
+function filtered(){
+  return PROPERTIES.filter(p=>{
+    if(state.showFavs&&!favs.has(p.id))return false;
+    if(state.cat!=="All"&&p.cat!==state.cat)return false;
+    if(state.maxPrice&&p.price>state.maxPrice)return false;
+    if(state.minBeds&&p.beds<state.minBeds)return false;
+    if(state.q){const hay=(p.name+" "+p.area+" "+p.cat+" "+p.status).toLowerCase();if(!hay.includes(state.q.toLowerCase()))return false;}
+    return true;
+  });
+}
+function renderListings(){
+  const list=filtered();
+  $("#listingGrid").innerHTML=list.map((p,i)=>card(p,"L"+p.id+"_"+i)).join("");
+  $("#emptyState").hidden=list.length>0;
+  $("#listingGrid").hidden=list.length===0;
+  $("#resultCount").textContent=state.showFavs
+    ?`Showing ${list.length} favorite sample ${list.length===1?"property":"properties"}.`
+    :`Showing ${list.length} of ${PROPERTIES.length} sample properties.`;
+  $$("#chipRow .chip").forEach(ch=>ch.setAttribute("aria-pressed",String(ch.dataset.cat===state.cat&&!state.showFavs)));
+}
+function renderFeatured(){
+  $("#featuredGrid").innerHTML=PROPERTIES.filter(p=>p.featured).map(p=>card(p,"F"+p.id)).join("");
+}
+function renderCategories(){
+  $("#catGrid").innerHTML=CATEGORIES.map(c=>{
+    const n=PROPERTIES.filter(p=>p.cat===c.name).length;
+    return `<button class="cat-card reveal in" type="button" data-cat-card="${c.name}" aria-label="Filter listings by ${c.name}">
+      <div class="ic" aria-hidden="true">${c.icon}</div><h3>${c.name}</h3><p>${c.blurb}</p>
+      <span class="count">${n} sample ${n===1?"listing":"listings"} →</span></button>`;
+  }).join("");
+  $("#chipRow").innerHTML=["All",...CATEGORIES.map(c=>c.name)].map(c=>
+    `<button class="chip" type="button" data-cat="${c}" aria-pressed="${c==="All"}">${c==="All"?"All Properties":c}</button>`).join("");
+  $("#footCats").innerHTML=CATEGORIES.map(c=>`<li><button type="button" data-cat-card="${c.name}">${c.name}</button></li>`).join("");
+}
+function renderPeople(){
+  $("#agentGrid").innerHTML=AGENTS.map(a=>{
+    const initials=a.name.split(" ").map(w=>w[0]).slice(0,2).join("");
+    return `<article class="person reveal in"><div class="avatar" aria-hidden="true">${initials}</div>
+      <h3>${a.name}</h3><div class="role">${a.role}</div><p>${a.bio}</p>
+      <span class="demo-tag">FICTIONAL DEMO PROFILE</span></article>`;
+  }).join("");
+  $("#reviewGrid").innerHTML=REVIEWS.map(r=>`<article class="review reveal in">
+    <div class="stars" aria-label="5 out of 5 sample rating">★★★★★</div><p>“${r.text}”</p>
+    <b>${r.who}</b><div style="color:var(--faint);font-size:13px">${r.meta} — not a real review</div></article>`).join("");
+}
+function renderFaqs(){
+  $("#faqList").innerHTML=FAQS.map((f,i)=>`<div class="faq">
+    <button type="button" aria-expanded="false" aria-controls="faqPanel${i}" id="faqBtn${i}">${f.q}<span class="chev" aria-hidden="true">▾</span></button>
+    <div class="panel" id="faqPanel${i}" role="region" aria-labelledby="faqBtn${i}" hidden><p>${f.a}</p></div>
+  </div>`).join("");
+  $$("#faqList .faq button").forEach(btn=>btn.addEventListener("click",()=>{
+    const open=btn.getAttribute("aria-expanded")==="true";
+    $$("#faqList .faq button").forEach(b=>{b.setAttribute("aria-expanded","false");$("#"+b.getAttribute("aria-controls")).hidden=true;});
+    if(!open){btn.setAttribute("aria-expanded","true");$("#"+btn.getAttribute("aria-controls")).hidden=false;}
+  }));
+}
+
+/* ---------- modal ---------- */
+let modalId=null,lastFocus=null;
+function openModal(id){
+  const p=PROPERTIES.find(x=>x.id===id);if(!p)return;
+  modalId=id;lastFocus=document.activeElement;
+  $("#modalArt").querySelectorAll("svg").forEach(s=>s.remove());
+  $("#modalArt").insertAdjacentHTML("beforeend",art(p,"M"+p.id));
+  $("#modalLoc").textContent=`◎ ${p.area}, Dhaka · ${p.cat} · ${p.status} · Sample listing`;
+  $("#modalTitle").textContent=p.name;
+  $("#modalSpecs").innerHTML=specs(p);
+  $("#modalDesc").textContent=p.desc;
+  $("#modalFeats").innerHTML=p.feats.map(f=>`<li>${f}</li>`).join("");
+  $("#modalPrice").textContent=p.priceLabel;
+  updateModalFav();
+  $("#modalBackdrop").hidden=false;
+  document.body.style.overflow="hidden";
+  $("#modalClose").focus();
+}
+function closeModal(){
+  $("#modalBackdrop").hidden=true;document.body.style.overflow="";modalId=null;
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function updateModalFav(){
+  const fav=favs.has(modalId);
+  $("#modalFav").textContent=fav?"♥ Favorited":"♡ Favorite";
+  $("#modalFav").setAttribute("aria-pressed",String(fav));
+}
+function toggleFav(id){
+  const p=PROPERTIES.find(x=>x.id===id);
+  if(favs.has(id)){favs.delete(id);toast(`Removed <b>${p.name}</b> from favorites`);}
+  else{favs.add(id);toast(`Saved <b>${p.name}</b> to favorites ♥`);}
+  saveFavs();renderFeatured();renderListings();
+  if(modalId===id)updateModalFav();
+}
+function goVisit(id){
+  const p=PROPERTIES.find(x=>x.id===id);
+  if(p)$("#vProperty").value=String(id);
+  closeModal();
+  document.getElementById("visit").scrollIntoView({behavior:"smooth"});
+  if(p)toast(`Visit form ready for <b>${p.name}</b> (demo)`);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const favBtn=e.target.closest("[data-fav]");
+  if(favBtn){e.stopPropagation();toggleFav(Number(favBtn.dataset.fav));return;}
+  const visitBtn=e.target.closest("[data-visit]");
+  if(visitBtn){goVisit(Number(visitBtn.dataset.visit));return;}
+  const openEl=e.target.closest("[data-open]");
+  if(openEl){openModal(Number(openEl.dataset.open));return;}
+  const catCard=e.target.closest("[data-cat-card]");
+  if(catCard){setCategory(catCard.dataset.catCard);document.getElementById("listings").scrollIntoView({behavior:"smooth"});return;}
+  const chip=e.target.closest("#chipRow .chip");
+  if(chip){setCategory(chip.dataset.cat);return;}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(!$("#modalBackdrop").hidden)closeModal();
+    if(!$("#mobileMenu").hidden)toggleMenu(false);
+  }
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".card .art[data-open]")){
+    e.preventDefault();openModal(Number(e.target.dataset.open));
+  }
+});
+$("#modalClose").addEventListener("click",closeModal);
+$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
+$("#modalFav").addEventListener("click",()=>{if(modalId)toggleFav(modalId);});
+$("#modalVisit").addEventListener("click",()=>{if(modalId)goVisit(modalId);});
+$("#favNavBtn").addEventListener("click",()=>{
+  state.showFavs=!state.showFavs;renderListings();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+  toast(state.showFavs?`Showing your <b>${favs.size}</b> favorite sample properties`:"Showing all sample properties");
+});
+
+/* menu */
+function toggleMenu(force){
+  const menu=$("#mobileMenu"),btn=$("#menuBtn");
+  const open=typeof force==="boolean"?force:menu.hidden;
+  menu.hidden=!open;btn.setAttribute("aria-expanded",String(open));
+  btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+}
+$("#menuBtn").addEventListener("click",()=>toggleMenu());
+$$("#mobileMenu a").forEach(a=>a.addEventListener("click",()=>toggleMenu(false)));
+
+/* search */
+function setCategory(cat){
+  state.cat=cat;state.showFavs=false;$("#catSel").value=cat;renderListings();
+}
+function applySearch(){
+  state.q=$("#q").value.trim();
+  state.cat=$("#catSel").value;
+  state.maxPrice=Number($("#priceSel").value);
+  state.minBeds=Number($("#bedSel").value);
+  state.showFavs=false;
+  renderListings();
+}
+function clearSearch(){
+  $("#q").value="";$("#catSel").value="All";$("#priceSel").value="0";$("#bedSel").value="0";
+  state.q="";state.cat="All";state.maxPrice=0;state.minBeds=0;state.showFavs=false;
+  renderListings();
+}
+$("#searchForm").addEventListener("submit",e=>{
+  e.preventDefault();applySearch();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+});
+["q","catSel","priceSel","bedSel"].forEach(id=>{
+  $("#"+id).addEventListener(id==="q"?"input":"change",applySearch);
+});
+$("#clearSearch").addEventListener("click",clearSearch);
+$("#emptyClear").addEventListener("click",clearSearch);
+
+/* visit form */
+function setInvalid(id,bad){
+  const input=$("#"+id);input.closest(".field").classList.toggle("invalid",bad);
+  input.setAttribute("aria-invalid",String(bad));return !bad;
+}
+["vName","vPhone","vProperty","vDate","vTime"].forEach(id=>{
+  $("#"+id).addEventListener("input",()=>setInvalid(id,false));
+  $("#"+id).addEventListener("change",()=>setInvalid(id,false));
+});
+$("#visitForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#vName").value.trim();
+  const phone=$("#vPhone").value.replace(/[\s-]/g,"");
+  const propId=$("#vProperty").value;
+  const dateVal=$("#vDate").value;
+  const time=$("#vTime").value;
+  const today=new Date();today.setHours(0,0,0,0);
+  const chosen=dateVal?new Date(dateVal+"T00:00:00"):null;
+  const checks=[
+    setInvalid("vName",name.length<3),
+    setInvalid("vPhone",!/^01\d{9}$/.test(phone)),
+    setInvalid("vProperty",!propId),
+    setInvalid("vDate",!chosen||chosen<today),
+    setInvalid("vTime",!time)
+  ];
+  const msg=$("#visitMsg");
+  if(checks.includes(false)){
+    msg.className="form-msg";msg.textContent="";
+    const firstBad=$(".field.invalid input,.field.invalid select");
+    if(firstBad)firstBad.focus();
+    toast("Please fix the highlighted fields");
+    return;
+  }
+  const p=PROPERTIES.find(x=>x.id===Number(propId));
+  const niceDate=chosen.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  msg.className="form-msg ok show";
+  msg.innerHTML=`<b>Demo only — no visit was booked.</b> This page has no backend, so nothing was sent anywhere. In a real agency site, this request would now reach the team.<ul>
+    <li><b>Name:</b> ${name.replace(/</g,"&lt;")}</li>
+    <li><b>Property:</b> ${p.name} (${p.area}) — sample listing</li>
+    <li><b>Date &amp; time:</b> ${niceDate}, ${time}</li></ul>`;
+  toast("Demo visit request validated — <b>nothing was booked</b>");
+});
+
+/* reveal on scroll */
+function initReveal(){
+  const els=$$(".reveal:not(.in)");
+  if(!("IntersectionObserver" in window)){els.forEach(el=>el.classList.add("in"));return;}
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+  },{threshold:.12});
+  els.forEach(el=>io.observe(el));
+  /* fallback: never leave in-viewport content faded */
+  setTimeout(()=>{els.forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add("in");});},1200);
+}
+
+/* init */
+(function init(){
+  renderCategories();renderFeatured();renderListings();renderPeople();renderFaqs();
+  $("#vProperty").innerHTML=`<option value="">Choose a sample property</option>`+
+    PROPERTIES.map(p=>`<option value="${p.id}">${p.name} — ${p.area} (${p.cat}, sample)</option>`).join("");
+  const today=new Date();
+  const iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  $("#vDate").min=iso;
+  saveFavs();initReveal();
+})();
+</script>
+<style>.iws-copyright-badge{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(5,10,20,.9);border:1px solid rgba(25,167,255,.6);border-radius:999px;padding:5px 13px 5px 5px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}.iws-copyright-badge img{width:34px;height:34px;border-radius:50%;display:block}.iws-copyright-badge span{color:#fff;font:700 10.5px/1.25 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap}@media(max-width:600px){.iws-copyright-badge{bottom:64px;right:10px}}</style>
+<div class="iws-copyright-badge" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="34" height="34"><span>© 2026 IBRAHIM<br>WEB STUDIO</span></div>
+</body>
+</html>
