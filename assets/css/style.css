@@ -1326,3 +1326,11 @@ body.lang-bn .rd-lead,body.lang-bn .rd-hero p,body.lang-bn .rd-work p,body.lang-
 .rd-list li{color:#52657c;line-height:1.55;padding-left:24px;position:relative}
 .rd-list li::before{content:"✓";position:absolute;left:0;color:#0b8cff;font-weight:900}
 @media(max-width:760px){.rd-proj-grid{grid-template-columns:1fr}}
+
+/* ===== Demo Projects grid (5 live demos) ===== */
+.rd-demo-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rd-demo-cat{font-size:11px;letter-spacing:1.2px;font-weight:800;color:#0a1626;background:#e3f0fd;border:1px solid #c4def8;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+#demos .rd-work{transition:transform .2s,border-color .2s,box-shadow .2s}
+#demos .rd-work:hover{transform:translateY(-3px);border-color:#0b8cff;box-shadow:0 14px 34px rgba(11,140,255,.16)}
+#demos .rd-work-links .rd-btn{color:#fff;padding:11px 20px;font-size:14px}
+@media(prefers-reduced-motion:reduce){#demos .rd-work{transition:none}}
