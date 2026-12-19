@@ -6,6 +6,14 @@
   "use strict";
 
   var BN = {
+"Security Note: Website security is completely FREE with our service — our cyber team will always protect your website.":"নিরাপত্তা নোট: আমাদের সার্ভিসের সাথে ওয়েবসাইটের নিরাপত্তা সম্পূর্ণ ফ্রি — আমাদের সাইবার টিম সবসময় আপনাদের ওয়েবসাইটের নিরাপত্তা দিয়ে থাকবে।",
+"Developer":"ডেভেলপার",
+"DARK IBRAHIM builds professional websites and practical cybersecurity tools for businesses and defenders. IBRAHIM WEB STUDIO is founded and led by DARK IBRAHIM.":"DARK IBRAHIM ব্যবসা ও ডিফেন্ডারদের জন্য পেশাদার ওয়েবসাইট ও কার্যকর সাইবার সিকিউরিটি টুল তৈরি করেন। IBRAHIM WEB STUDIO-র প্রতিষ্ঠাতা ও পরিচালনায় DARK IBRAHIM।",
+"GitHub profile":"GitHub প্রোফাইল",
+"Personal website":"ব্যক্তিগত ওয়েবসাইট",
+"Telegram @Hunter_1B4H14":"টেলিগ্রাম @Hunter_1B4H14",
+"DEVELOPED BY":"তৈরি করেছেন",
+"Bug Bounty Hunter & Cyber Security Expert":"বাগ বাউন্টি হান্টার ও সাইবার সিকিউরিটি বিশেষজ্ঞ",
 "IBRAHIM WEB STUDIO — Professional Web Development & Digital Solutions. Founded and led by DARK IBRAHIM.":"IBRAHIM WEB STUDIO — পেশাদার ওয়েব ডেভেলপমেন্ট ও ডিজিটাল সমাধান। প্রতিষ্ঠাতা ও পরিচালনায় DARK IBRAHIM।",
 "Real Projects, Live on the Web":"আসল প্রজেক্ট, ওয়েবে লাইভ",
 "Completed client websites, studio products and security tools you can open and check yourself. Demonstration work is always clearly labelled as a demo.":"সম্পূর্ণ client ওয়েবসাইট, স্টুডিও প্রোডাক্ট ও সিকিউরিটি টুল — নিজে খুলে যাচাই করতে পারবেন। Demo কাজ সবসময় স্পষ্টভাবে demo হিসেবে চিহ্নিত।",
