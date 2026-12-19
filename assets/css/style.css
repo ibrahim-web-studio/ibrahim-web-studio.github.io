@@ -1334,3 +1334,25 @@ body.lang-bn .rd-lead,body.lang-bn .rd-hero p,body.lang-bn .rd-work p,body.lang-
 #demos .rd-work:hover{transform:translateY(-3px);border-color:#0b8cff;box-shadow:0 14px 34px rgba(11,140,255,.16)}
 #demos .rd-work-links .rd-btn{color:#fff;padding:11px 20px;font-size:14px}
 @media(prefers-reduced-motion:reduce){#demos .rd-work{transition:none}}
+
+/* ===== Developer profile card (footer, below Powered by) — big profile like ProfitPilot Settings ===== */
+.rd-devcard{flex-basis:100%;position:relative;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:32px;align-items:center;width:100%;max-width:980px;margin:26px auto 10px;padding:28px;background:linear-gradient(135deg,rgba(11,140,255,.20),rgba(2,10,24,.94) 48%,rgba(255,43,43,.14));border:1px solid rgba(93,180,255,.60);border-radius:28px;color:#fff;box-shadow:0 24px 64px rgba(0,140,255,.30),inset 0 1px 0 rgba(255,255,255,.18);text-align:left;overflow:hidden}
+.rd-devcard::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 260px at 8% 0%,rgba(93,180,255,.34),transparent 60%),radial-gradient(520px 300px at 102% 112%,rgba(255,43,43,.26),transparent 60%);pointer-events:none}
+.rd-devcard>*{position:relative}
+.rd-devcard img{width:100%;height:auto;align-self:center;justify-self:center;max-width:380px;aspect-ratio:760/600;object-fit:cover;object-position:center;border-radius:22px;border:2px solid rgba(255,255,255,.55);background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.50)}
+.rd-devcard-text{display:flex;flex-direction:column;min-width:0}
+.rd-devcard-text small{font-size:12px;font-weight:900;letter-spacing:3.6px;color:#5db4ff;text-transform:uppercase}
+.rd-devcard-text strong{font-size:clamp(32px,5vw,46px);font-weight:900;letter-spacing:.4px;line-height:1.08;color:#fff;margin:8px 0 4px;text-shadow:0 3px 18px rgba(0,140,255,.45)}
+.rd-devcard-title{font-size:17px;font-weight:900;color:#ff4d4d;line-height:1.4}
+.rd-devcard-bio{font-size:15px;color:#cfe6ff;line-height:1.7;margin:14px 0 0}
+.rd-devcard-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rd-devcard-links a{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;background:rgba(11,140,255,.18);border:1px solid rgba(93,180,255,.60);color:#eaf5ff;font-size:14px;font-weight:800;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.rd-devcard-links a:hover{transform:translateY(-2px);background:rgba(11,140,255,.34);border-color:#5db4ff}
+.rd-devcard-links a.rd-devcard-primary{background:linear-gradient(135deg,#0b8cff,#ff2b2b);border-color:transparent;color:#fff;box-shadow:0 12px 28px rgba(255,43,43,.32)}
+@media(max-width:700px){.rd-devcard{grid-template-columns:1fr;gap:20px;padding:18px 18px 24px;text-align:center}.rd-devcard img{max-width:100%;width:100%;aspect-ratio:760/600;object-position:center;margin:0 auto}.rd-devcard-links{justify-content:center}.rd-devcard-text strong{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.rd-devcard-links a{transition:none}}
+
+/* ===== Security note (footer, above developer profile) ===== */
+.rd-secnote{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:12px;max-width:920px;width:100%;margin:22px auto 0;padding:16px 22px;background:linear-gradient(135deg,rgba(0,200,140,.16),rgba(11,140,255,.14));border:1px solid rgba(0,200,140,.55);border-radius:16px;color:#d9fff1;font-size:15.5px;font-weight:700;line-height:1.55;text-align:center;box-shadow:0 12px 32px rgba(0,200,140,.16)}
+.rd-secnote svg{width:26px;height:26px;flex:none;color:#2ee6a8}
+@media(max-width:520px){.rd-secnote{font-size:14px;padding:14px 16px;text-align:left}}
