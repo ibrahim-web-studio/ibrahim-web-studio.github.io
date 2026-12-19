@@ -6,6 +6,17 @@
   "use strict";
 
   var BN = {
+"DARK IBRAHIM builds":"DARK IBRAHIM তৈরি করেন",
+"professional websites":"পেশাদার ওয়েবসাইট",
+"and practical":"ও কার্যকর",
+"cybersecurity tools":"সাইবার সিকিউরিটি টুল",
+"for businesses and defenders. IBRAHIM WEB STUDIO is":"ব্যবসা ও ডিফেন্ডারদের জন্য। IBRAHIM WEB STUDIO-র",
+"founded and led by DARK IBRAHIM":"প্রতিষ্ঠাতা ও পরিচালনায় DARK IBRAHIM।",
+"Security Note:":"নিরাপত্তা নোট:",
+"Website security is":"আমাদের সার্ভিসের সাথে ওয়েবসাইটের নিরাপত্তা",
+"completely FREE":"সম্পূর্ণ ফ্রি",
+"with our service —":"—",
+"our cyber team will always protect your website.":"আমাদের সাইবার টিম সবসময় আপনাদের ওয়েবসাইটের নিরাপত্তা দিয়ে থাকবে।",
 "Security Note: Website security is completely FREE with our service — our cyber team will always protect your website.":"নিরাপত্তা নোট: আমাদের সার্ভিসের সাথে ওয়েবসাইটের নিরাপত্তা সম্পূর্ণ ফ্রি — আমাদের সাইবার টিম সবসময় আপনাদের ওয়েবসাইটের নিরাপত্তা দিয়ে থাকবে।",
 "Developer":"ডেভেলপার",
 "DARK IBRAHIM builds professional websites and practical cybersecurity tools for businesses and defenders. IBRAHIM WEB STUDIO is founded and led by DARK IBRAHIM.":"DARK IBRAHIM ব্যবসা ও ডিফেন্ডারদের জন্য পেশাদার ওয়েবসাইট ও কার্যকর সাইবার সিকিউরিটি টুল তৈরি করেন। IBRAHIM WEB STUDIO-র প্রতিষ্ঠাতা ও পরিচালনায় DARK IBRAHIM।",
