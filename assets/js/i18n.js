@@ -422,6 +422,8 @@
 "Eye hospital demo concept with services, sample doctor profiles, gallery, FAQ and appointment form. Not the live client website.":"চক্ষু হাসপাতাল ডেমো কনসেপ্ট — সার্ভিস, নমুনা ডাক্তার প্রোফাইল, গ্যালারি, FAQ আর অ্যাপয়েন্টমেন্ট ফর্ম। এটি লাইভ ক্লায়েন্ট ওয়েবসাইট নয়।",
 "Matte black and blood-red agency demo with services, portfolio filter, testimonial slider, packages and contact form.":"ম্যাট ব্ল্যাক ও ব্লাড-রেড এজেন্সি ডেমো — সার্ভিস, পোর্টফোলিও ফিল্টার, মতামত স্লাইডার, প্যাকেজ আর যোগাযোগ ফর্ম।",
 "Luxury real estate demo with property search and filters, favourites, property details and schedule-a-visit form.":"লাক্সারি রিয়েল এস্টেট ডেমো — প্রপার্টি সার্চ ও ফিল্টার, ফেভারিট, প্রপার্টি ডিটেইল আর ভিজিট বুকিং ফর্ম।",
+"Gadget E-commerce":"গ্যাজেট ই-কমার্স",
+"Bangladeshi gadget and electronics shop demo with flash sale, search, cart and cash-on-delivery order flow — no database needed.":"বাংলাদেশি গ্যাজেট ও ইলেকট্রনিক্স শপ ডেমো — ফ্ল্যাশ সেল, সার্চ, কার্ট আর ক্যাশ অন ডেলিভারি অর্ডার ফ্লো, ডাটাবেজ ছাড়াই চলবে।",
 "Delivery":"ডেলিভারি",
 "Demo Project":"ডেমো প্রজেক্ট",
 "Demo Project — E-Commerce":"ডেমো প্রজেক্ট — ই-কমার্স",
