@@ -101,6 +101,7 @@
 "STUDIO PRODUCT":"স্টুডিও প্রোডাক্ট",
 "Smart Business Growth Partner — profit, orders and inventory in one dashboard.":"স্মার্ট বিজনেস গ্রোথ পার্টনার — এক ড্যাশবোর্ডে লাভ, অর্ডার ও ইনভেন্টরি।",
 "CLIENT PROJECT":"ক্লায়েন্ট প্রজেক্ট",
+"Premium bilingual executive portfolio for an entrepreneur leading five organisations across healthcare, technology, retail, hospitality and child development.":"পাঁচটি প্রতিষ্ঠানের নেতৃত্ব দেওয়া একজন উদ্যোক্তার প্রিমিয়াম দ্বিভাষিক এক্সিকিউটিভ পোর্টফোলিও — স্বাস্থ্যসেবা, প্রযুক্তি, খুচরা, আতিথেয়তা ও শিশু বিকাশ খাতে।",
 "Complete hospital website with doctor schedules and patient guidance — live for real patients.":"ডাক্তারদের সময়সূচি ও রোগীদের নির্দেশনাসহ সম্পূর্ণ হাসপাতাল ওয়েবসাইট — প্রকৃত রোগীদের জন্য লাইভ।",
 "Visit Website":"ওয়েবসাইট দেখুন",
 "DARK IBRAHIM — Founder & Lead Developer":"DARK IBRAHIM — প্রতিষ্ঠাতা ও প্রধান ডেভেলপার",
